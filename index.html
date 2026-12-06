@@ -161,6 +161,8 @@
       }
       .lab-modal h2{font-size:16px;margin:0}
       .lab-modal pre,.lab-modal p{margin-top:10px;white-space:pre-wrap;color:#e2e8ff;line-height:1.55}
+      .problem-statement-box{margin-top:12px;padding:12px;border:1px solid #64748b66;border-radius:15px;background:linear-gradient(155deg,#111b2d,#0a1422);box-shadow:inset 0 1px 0 #ffffff0b}
+      .problem-statement-box p{margin:0!important;white-space:pre-wrap;color:#e2e8ff;line-height:1.6}
       .ide.fullscreen .lab-fs-bar{
         display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;
         background:#0d1230;border-top:1px solid rgba(255,255,255,.09);
@@ -2166,23 +2168,6 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
         });
         return errors;
       }
-      function contractNotes(solution) {
-        const variables = new Set();
-        const methods = [];
-        const decl = /\b(String|int|double|float|long|short|byte|char|boolean)\s*(\[\s*\])?\s+([A-Za-z_$][\w$]*)\s*(?==|;|,|\[)/g;
-        let m;
-        while ((m = decl.exec(solution))) variables.add(`${m[1]}${m[2] ? "[]" : ""} ${m[3]}`);
-        const methodRx = /\b(public|private|protected)?\s*(static\s+)?(void|int|double|float|long|short|byte|char|boolean|String|[A-Z]\w*)\s+([A-Za-z_$]\w*)\s*\(([^)]*)\)/g;
-        while ((m = methodRx.exec(solution))) {
-          if (m[4] === "if" || m[4] === "for" || m[4] === "while" || m[4] === "switch") continue;
-          methods.push(`${m[3]} ${m[4]}(${m[5].trim() || "no parameters"})`);
-        }
-        let html = `<div class="card" style="margin-top:10px;padding:12px"><b>Exact Java type and method requirements</b>`;
-        html += variables.size ? `<p class="mut" style="margin-top:6px">Variable types used in the reference solution: ${[...variables].map(esc).join(", ")}.</p>` : "";
-        html += methods.length ? `<p class="mut" style="margin-top:6px">Method contracts (return type, name, and parameter types): ${methods.map(esc).join("; ")}.</p>` : `<p class="mut" style="margin-top:6px">This task uses statements in main and does not require an additional custom method. The main method has return type void and parameter String[] args.</p>`;
-        html += `<p class="mut" style="margin-top:6px">Use the exact operation and output rules in the specifications above. Always use explicit curly braces { } for every for loop, while loop, if block, else-if block, and else block, even when the block contains only one statement. Put calculations on separate, readable lines. When the task asks for repetition, either for or while is accepted; use if/else or switch when either can express the stated decision.</p></div>`;
-        return html;
-      }
       // Keep teaching/reference examples in the standard index-based loop form.
       function normalizeIndexLoops(code) {
         let count = 0;
@@ -2307,7 +2292,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
 <div class="lab-modal-backdrop" id="modalProb" role="dialog" aria-modal="true" aria-label="Problem statement">
   <div class="lab-modal">
     <div class="row sp"><h2>Problem statement</h2><button type="button" class="tb" id="modalProbClose" aria-label="Close">${ic("x")}</button></div>
-    <p style="white-space:pre-wrap;color:#e2e8ff;line-height:1.55;margin-top:10px">${esc(k.sit || "No problem statement for this challenge.")}</p>${contractNotes(k.sol || "")}
+    <div class="problem-statement-box"><p>${esc(k.sit || "No problem statement for this challenge.")}</p></div>
   </div>
 </div>
 <div class="lab-modal-backdrop" id="modalReview" role="dialog" aria-modal="true" aria-label="Line-by-line code review">
