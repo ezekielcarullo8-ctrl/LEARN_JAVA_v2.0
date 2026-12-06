@@ -92,6 +92,16 @@
         .ide.fullscreen textarea.src,.ide.fullscreen .syntax-highlight{font-size:15px;line-height:1.65}
       }
       /* Problem / Expected floating modals */
+      .challenge-actions{align-items:center;gap:8px;flex-wrap:nowrap!important}
+      .challenge-more{position:relative;flex:0 0 auto}
+      .challenge-more summary{list-style:none;display:grid;place-items:center;width:46px;height:44px;padding:0;font-size:27px;line-height:1;cursor:pointer;user-select:none;border:1px solid #aeb8c6!important;border-radius:12px!important;background:linear-gradient(135deg,#687384,#424b59)!important;color:#f5f7fa!important;box-shadow:0 3px 0 #252d38,0 0 13px #9aa7b833,inset 0 1px 0 #ffffff55!important}
+      .challenge-more summary::-webkit-details-marker{display:none}
+      .challenge-more summary:hover{filter:brightness(1.12);box-shadow:0 0 16px #aab5c477!important}
+      .challenge-more summary:active{transform:scale(.98)}
+      .challenge-more[open] summary{border-color:#d1d5db!important;background:linear-gradient(135deg,#7b8491,#505966)!important;box-shadow:0 3px 0 #252d38,0 0 13px #aab5c477!important}
+      .challenge-more-menu{position:absolute;left:0;bottom:calc(100% + 9px);z-index:30;display:flex;flex-direction:column;gap:7px;min-width:190px;padding:9px;border:1px solid #83b5dc88;border-radius:14px;background:linear-gradient(155deg,#14243a,#0a1020);box-shadow:0 14px 34px #000c,0 0 20px #22d3ee22}
+      .challenge-more-menu .btn{width:100%;justify-content:flex-start;white-space:nowrap;padding:10px 12px;font-size:12px}
+      @media(max-width:600px){.challenge-more summary{width:42px;height:42px}.challenge-actions>.btn{min-height:44px}}
       .lab-panels{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px;align-items:center}
       .lab-panels .tb{
         flex:0 1 auto;
@@ -245,7 +255,45 @@
       .map-node .nd{clip-path:polygon(50% 0,89% 17%,100% 50%,84% 88%,50% 100%,13% 84%,0 50%,16% 13%);border-radius:0;transform:none;background:linear-gradient(145deg,#c1d4c9,#587a79);border:2px solid #f4e8c4;box-shadow:0 5px 14px #0009,inset 0 0 0 2px #25414c,inset 0 2px 0 #ffffff99}
       .map-node:nth-child(even) .nd{transform:none}.map-node .nd.done{background:linear-gradient(145deg,#a9db9e,#297d66);color:#efffe3}.map-node .nd.ready{background:linear-gradient(145deg,#c9d0c0,#637b75)}.map-node .nd.open{background:linear-gradient(145deg,#fff3b1,#d98644);color:#432619;animation:avatar-node-pulse 1.8s ease-in-out infinite;box-shadow:0 0 0 4px #f6d7894a,0 6px 18px #020617a8,inset 0 0 0 2px #7a4c2c,inset 0 2px 0 #ffffffa8}
       .map-avatar{right:-7px;top:-25px}.map-world-icon{background:#07111c66;border-color:#f4e8c455}.map-world-score{background:#06111bbd}
-      #course{position:relative;isolation:isolate;background:linear-gradient(180deg,#050a16ba,#070b18dd 75%),url("course-world.png") center/cover fixed;border-radius:24px;padding:10px}
+      #path{position:relative;isolation:isolate;background:linear-gradient(180deg,#050a16ba,#070b18dd 75%),url("course-world.png") center/cover fixed;border-radius:24px;padding:10px}
+      #illustrations{position:relative;isolation:isolate;padding:12px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#050a16a8,#070b18c9 75%),url("course-world.png") center/cover scroll;box-shadow:inset 0 1px 0 #ffffff42,0 14px 34px #0007}
+      #illustrations:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 8%,#8be9ff30,transparent 28%),radial-gradient(circle at 90% 82%,#fbbf2430,transparent 25%)}
+      #illustrations .card{border-color:#dbeafe55;background:linear-gradient(145deg,#102b46c9,#101a35c4 55%,#3a2148c4);backdrop-filter:blur(4px)}
+      .illustration-hero{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid #dbeafe55;border-radius:18px;background:linear-gradient(120deg,#091725df,#162440d9 60%,#311a23d9)}
+      .illustration-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#e3c888,#b47a49);flex:0 0 auto}.illustration-mark svg{width:34px;height:34px;display:block}
+      .illustration-hero p{margin-top:4px;color:#dbe7f3;font-size:12px}
+      .ill-topic{padding:12px;border:1px solid #a5f3fc44;border-radius:14px;background:#071824bb;text-align:left}
+      .ill-topic.on{border-color:#a5f3fc;background:#0c718066}
+      .ill-topic b,.ill-topic small{display:block}.ill-topic small{color:#dbe7f3;font-size:11px}
+      .ill-stage{min-height:150px;display:grid;place-items:center;margin:12px 0;padding:16px;border:1px solid #a5f3fc44;border-radius:16px;background:radial-gradient(circle,#16415a,#07111e 72%);text-align:center}
+      .ill-stage button,.ill-control{padding:9px 13px;border:1px solid #a5f3fc66;border-radius:11px;background:#12314b;color:#fff;font-weight:700}
+      .ill-storage{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.ill-box{min-width:75px;padding:12px;border:2px solid #a5f3fc77;border-radius:12px;background:#102b46}
+      .ill-box b{display:block;font-size:12px}.ill-box span{font-size:18px;color:#a5f3fc}
+      .ill-track{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:10px}.ill-step{padding:10px;border-radius:10px;background:#1d3150;border:1px solid #ffffff30}
+      .ill-step.active{background:#0d766e;border-color:#6ee7b7}
+      .ill-stage pre{width:100%;text-align:left}
+      .ill-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}
+      #illustrations .mut{color:#e0e7ff}
+
+      .ill-vector{width:100%;max-width:620px;margin:0 auto 12px;padding:8px;border:1px solid #a5f3fc44;border-radius:14px;background:#07182499}
+      .ill-vector svg{display:block;width:100%;height:auto;max-height:170px}
+      .ill-review{margin-top:14px;padding:12px;border:1px solid #a5f3fc55;border-radius:15px;background:#071824b8}
+      .ill-code-list{max-height:250px;overflow:auto;margin:10px 0;border:1px solid #ffffff22;border-radius:10px;background:#07111e}
+      .ill-code-line{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-bottom:1px solid #ffffff0d;cursor:pointer;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+      .ill-code-line.active{background:#0e6670;border-left:3px solid #67e8f9;color:#fff}
+      .ill-line-no{min-width:20px;color:#93a4b8;text-align:right;user-select:none}
+      .ill-code-line code{font:inherit;color:inherit}
+      .ill-line-explanation{padding:11px;border-radius:10px;background:#12314b;border:1px solid #a5f3fc44}
+      .ill-line-explanation p{margin-top:5px;color:#e0e7ff;line-height:1.5}
+      .ill-control:disabled{opacity:.4;cursor:not-allowed}
+      .review-walkthrough{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+      .review-active-line{padding:12px;border:1px solid #67e8f9;border-left:4px solid #67e8f9;border-radius:12px;background:#0d3448}
+      .review-active-line pre{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+      .review-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+      .review-nav .tb{min-width:104px}
+      .review-progress{color:#c5d8eb;font-size:12px;font-weight:700}
+      @media(max-width:600px){.ill-review{padding:9px}.ill-code-line{font-size:11px;padding:7px}.ill-vector{padding:4px}}
+      @media(max-width:600px){#illustrations{padding:8px;border-radius:17px}.illustration-hero{padding:11px}.ill-topic{padding:9px}}
       /* Shared elemental-realms treatment for every learning surface. */
       #home,#learn,#prog,#quiz{position:relative;isolation:isolate;padding:12px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#06101b66,#070b183f 78%),url("practice-world.png") center/cover scroll;box-shadow:inset 0 1px 0 #ffffff42,0 14px 34px #0007,0 0 30px #22d3ee18}
       #learn{background-image:linear-gradient(180deg,#07131b5c,#080b1838 78%),url("lessons-world.png")}
@@ -281,33 +329,33 @@
       #learn .les pre,#prog .bar{border-color:#dbeafe2c}
       #learn .les h2,#prog .card b,#home h1,#learn h1,#prog .big{ text-shadow:0 2px 12px #000b}
       #quiz .back{margin-top:2px}
-      .course-hero{padding:17px;border-radius:24px;border:1px solid #dbeafe38;background:linear-gradient(120deg,#091725d9,#162440bf 60%,#311a23c9);box-shadow:inset 0 1px 0 #ffffff2a,0 16px 36px #0006;backdrop-filter:blur(3px)}
-      .course-hero-top{display:flex;align-items:center;gap:12px}.course-sigil{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#e3c888,#b47a49);border:1px solid #fff3c577;box-shadow:0 6px 18px #0006;font-size:24px}.course-hero h1{font-size:23px}.course-hero p{margin-top:3px;color:#dbe7f3;font-size:12px}.course-hero .bar{height:8px;margin-top:13px;background:#ffffff2b}.course-hero .bar i{background:linear-gradient(90deg,#73d0c4,#a8d68a,#f0b66d)}
-      .course-progress{display:flex;align-items:center;gap:10px;margin-top:10px}.course-hero .course-progress .bar{flex:1;margin:0}.course-progress b{font-size:11px;white-space:nowrap;color:#f8e9bf}.course-legend{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:9px;color:#d8e2e8;font-size:10px}.course-region h2{margin:0;font-size:16px;color:#f5e8ca}.course-region-head p{margin:3px 0 0;color:#c8d5dd;font-size:10px}.course-quests{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-      .course-quest.boss{grid-column:1/-1}.quest-arrow{display:none}.course-quest .quest-copy{min-width:0;flex:1}.course-quest .quest-copy b{font-size:12px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.course-quest .quest-copy small{font-size:9px}
-      .course-region{position:relative;overflow:hidden;padding:13px;border:1px solid #dbeafe38;border-radius:25px 17px 25px 17px;background:linear-gradient(145deg,#07131dd6,#10202ac4 52%,#07111bdb);box-shadow:inset 0 1px 0 #ffffff28,0 12px 26px #0005;backdrop-filter:blur(3px)}
-      .course-region:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.27;background:radial-gradient(ellipse at 100% 0,#a5f3fc55,transparent 55%),radial-gradient(ellipse at 0 100%,#fbbf2440,transparent 48%)}
-      .course-region.r1:before{background:radial-gradient(ellipse at 100% 0,#67e8f955,transparent 56%),radial-gradient(ellipse at 0 100%,#60a5fa45,transparent 52%)}.course-region.r2:before{background:radial-gradient(ellipse at 100% 0,#bef26455,transparent 56%),radial-gradient(ellipse at 0 100%,#a3e63544,transparent 52%)}.course-region.r3:before{background:radial-gradient(ellipse at 100% 0,#fb923c55,transparent 56%),radial-gradient(ellipse at 0 100%,#ef444444,transparent 52%)}
-      .course-region-head{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:2px 2px 12px;border-bottom:1px solid #ffffff24;margin-bottom:7px}.course-element{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#ffffff1c;border:1px solid #ffffff36;font-size:21px}.course-region-head b{display:block;font-size:14px}.course-region-head small{display:block;color:#cbd5e1c9;font-size:10px}.course-count{margin-left:auto;color:#fff4d5;background:#0307127d;border:1px solid #ffffff2e;border-radius:99px;padding:5px 8px;font-size:10px;font-weight:800;white-space:nowrap}
-      .course-quest{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:8px 8px;margin:0;border-radius:14px;border:1px solid #ffffff1d;background:linear-gradient(100deg,#07111a8c,#17223870);transition:transform .16s,border-color .16s,background .16s;min-height:64px}.course-quest:active{transform:scale(.985)}.course-quest.open{border-color:#f7d38c9c;background:linear-gradient(100deg,#8f623944,#22304b88);box-shadow:0 0 0 2px #f6d7891c}.course-quest.done{border-color:#74d6ae55}.course-quest.lock{opacity:.72}
-      .quest-rune{flex:none;width:42px;height:42px;display:grid;place-items:center;clip-path:polygon(50% 0,89% 17%,100% 50%,84% 88%,50% 100%,13% 84%,0 50%,16% 13%);background:linear-gradient(145deg,#a8c7bd,#486b72);box-shadow:inset 0 0 0 2px #f5e8ca;color:#f8fafc;font-weight:900;font-size:13px}.course-quest.open .quest-rune{background:linear-gradient(145deg,#ffe49a,#bd7048);color:#321e1b}.course-quest.done .quest-rune{background:linear-gradient(145deg,#b8e49d,#258770);color:#f0fff0}.course-quest.lock .quest-rune{background:linear-gradient(145deg,#8993a1,#475569)}
-      .quest-copy{min-width:0;flex:1}.quest-copy small{display:block;color:#d7e3edab;font-size:9px;letter-spacing:.1em;font-weight:800}.quest-copy b{display:block;color:#f8fafc;font-size:13px;line-height:1.25}.quest-stars{display:block;margin-top:2px;color:#ffd785;font-size:11px;letter-spacing:1.5px}.quest-state{flex:none;color:#e6d6b5;font-size:10px;font-weight:800}.course-quest.lock .quest-state{color:#cbd5e1a6}.course-quest.done .quest-state{color:#8fe0bc}
-      @media(max-width:390px){#course{padding:7px}.course-hero{padding:14px}.course-region{padding:10px}.quest-copy b{font-size:12px}}
+      .path-hero{padding:17px;border-radius:24px;border:1px solid #dbeafe38;background:linear-gradient(120deg,#091725d9,#162440bf 60%,#311a23c9);box-shadow:inset 0 1px 0 #ffffff2a,0 16px 36px #0006;backdrop-filter:blur(3px)}
+      .path-hero-top{display:flex;align-items:center;gap:12px}.path-sigil{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#e3c888,#b47a49);border:1px solid #fff3c577;box-shadow:0 6px 18px #0006;font-size:24px}.path-hero h1{font-size:23px}.path-hero p{margin-top:3px;color:#dbe7f3;font-size:12px}.path-hero .bar{height:8px;margin-top:13px;background:#ffffff2b}.path-hero .bar i{background:linear-gradient(90deg,#73d0c4,#a8d68a,#f0b66d)}
+      .path-progress{display:flex;align-items:center;gap:10px;margin-top:10px}.path-hero .path-progress .bar{flex:1;margin:0}.path-progress b{font-size:11px;white-space:nowrap;color:#f8e9bf}.path-legend{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:9px;color:#d8e2e8;font-size:10px}.path-region h2{margin:0;font-size:16px;color:#f5e8ca}.path-region-head p{margin:3px 0 0;color:#c8d5dd;font-size:10px}.path-quests{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+      .path-quest.boss{grid-column:1/-1}.quest-arrow{display:none}.path-quest .quest-copy{min-width:0;flex:1}.path-quest .quest-copy b{font-size:12px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.path-quest .quest-copy small{font-size:9px}
+      .path-region{position:relative;overflow:hidden;padding:13px;border:1px solid #dbeafe38;border-radius:25px 17px 25px 17px;background:linear-gradient(145deg,#07131dd6,#10202ac4 52%,#07111bdb);box-shadow:inset 0 1px 0 #ffffff28,0 12px 26px #0005;backdrop-filter:blur(3px)}
+      .path-region:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.27;background:radial-gradient(ellipse at 100% 0,#a5f3fc55,transparent 55%),radial-gradient(ellipse at 0 100%,#fbbf2440,transparent 48%)}
+      .path-region.r1:before{background:radial-gradient(ellipse at 100% 0,#67e8f955,transparent 56%),radial-gradient(ellipse at 0 100%,#60a5fa45,transparent 52%)}.path-region.r2:before{background:radial-gradient(ellipse at 100% 0,#bef26455,transparent 56%),radial-gradient(ellipse at 0 100%,#a3e63544,transparent 52%)}.path-region.r3:before{background:radial-gradient(ellipse at 100% 0,#fb923c55,transparent 56%),radial-gradient(ellipse at 0 100%,#ef444444,transparent 52%)}
+      .path-region-head{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:2px 2px 12px;border-bottom:1px solid #ffffff24;margin-bottom:7px}.path-element{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#ffffff1c;border:1px solid #ffffff36;font-size:21px}.path-region-head b{display:block;font-size:14px}.path-region-head small{display:block;color:#cbd5e1c9;font-size:10px}.path-count{margin-left:auto;color:#fff4d5;background:#0307127d;border:1px solid #ffffff2e;border-radius:99px;padding:5px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+      .path-quest{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:8px 8px;margin:0;border-radius:14px;border:1px solid #ffffff1d;background:linear-gradient(100deg,#07111a8c,#17223870);transition:transform .16s,border-color .16s,background .16s;min-height:64px}.path-quest:active{transform:scale(.985)}.path-quest.open{border-color:#f7d38c9c;background:linear-gradient(100deg,#8f623944,#22304b88);box-shadow:0 0 0 2px #f6d7891c}.path-quest.done{border-color:#74d6ae55}.path-quest.lock{opacity:.72}
+      .quest-rune{flex:none;width:42px;height:42px;display:grid;place-items:center;clip-path:polygon(50% 0,89% 17%,100% 50%,84% 88%,50% 100%,13% 84%,0 50%,16% 13%);background:linear-gradient(145deg,#a8c7bd,#486b72);box-shadow:inset 0 0 0 2px #f5e8ca;color:#f8fafc;font-weight:900;font-size:13px}.path-quest.open .quest-rune{background:linear-gradient(145deg,#ffe49a,#bd7048);color:#321e1b}.path-quest.done .quest-rune{background:linear-gradient(145deg,#b8e49d,#258770);color:#f0fff0}.path-quest.lock .quest-rune{background:linear-gradient(145deg,#8993a1,#475569)}
+      .quest-copy{min-width:0;flex:1}.quest-copy small{display:block;color:#d7e3edab;font-size:9px;letter-spacing:.1em;font-weight:800}.quest-copy b{display:block;color:#f8fafc;font-size:13px;line-height:1.25}.quest-stars{display:block;margin-top:2px;color:#ffd785;font-size:11px;letter-spacing:1.5px}.quest-state{flex:none;color:#e6d6b5;font-size:10px;font-weight:800}.path-quest.lock .quest-state{color:#cbd5e1a6}.path-quest.done .quest-state{color:#8fe0bc}
+      @media(max-width:390px){#path{padding:7px}.path-hero{padding:14px}.path-region{padding:10px}.quest-copy b{font-size:12px}}
 
       /* ===== RESPONSIVE MOBILE OVERFLOW FIX (global) ===== */
       html,body{width:100%;max-width:100%;overflow-x:hidden}
       body{min-width:0}
       main{min-width:0;width:100%;max-width:100%;padding-left:clamp(8px,3.5vw,18px);padding-right:clamp(8px,3.5vw,18px)}
-      .tab,.card,.row,.course-hero,.course-region,.map-journey,.map-world,.map-hero,.ide,.ed,
-      pre,.code,.cons,.topics,.tp,.course-quest,.quest-copy{min-width:0;max-width:100%}
+      .tab,.card,.row,.path-hero,.path-region,.map-journey,.map-world,.map-hero,.ide,.ed,
+      pre,.code,.cons,.topics,.tp,.path-quest,.quest-copy{min-width:0;max-width:100%}
       pre,.code,textarea.src{max-width:100%}
       img,svg,video,canvas{max-width:100%}
       .card{overflow-wrap:anywhere}
       .row{flex-wrap:wrap}
       .btn{max-width:100%;white-space:normal}
-      .course-hero-top,.map-hero-top,.map-world-head,.course-region-head{min-width:0;flex-wrap:wrap}
-      .course-hero-top>*,.map-hero-top>*,.map-world-head>*,.course-region-head>*{min-width:0}
-      .course-quest{max-width:100%}
+      .path-hero-top,.map-hero-top,.map-world-head,.path-region-head{min-width:0;flex-wrap:wrap}
+      .path-hero-top>*,.map-hero-top>*,.map-world-head>*,.path-region-head>*{min-width:0}
+      .path-quest{max-width:100%}
       .quest-copy{overflow-wrap:anywhere}
       .ed{width:100%;max-width:100%;min-width:0}
       textarea.src{min-width:0;width:0;flex:1 1 0;resize:none}
@@ -336,15 +384,15 @@
         .tp small{font-size:11px}
         .btn{padding:11px 12px;font-size:14px}
         .seg button{padding:8px 4px;font-size:12px}
-        .course-hero{padding:13px}
-        .course-hero-top{gap:8px}
-        .course-sigil{width:40px;height:40px;border-radius:13px;font-size:20px}
-        .course-hero h1{font-size:clamp(18px,5.6vw,23px)}
-        .course-region{padding:9px}
-        .course-region-head{gap:7px;padding-bottom:9px}
-        .course-element{width:34px;height:34px;font-size:18px}
-        .course-count{margin-left:auto;max-width:100%}
-        .course-quest{gap:8px;padding:8px 6px}
+        .path-hero{padding:13px}
+        .path-hero-top{gap:8px}
+        .path-sigil{width:40px;height:40px;border-radius:13px;font-size:20px}
+        .path-hero h1{font-size:clamp(18px,5.6vw,23px)}
+        .path-region{padding:9px}
+        .path-region-head{gap:7px;padding-bottom:9px}
+        .path-element{width:34px;height:34px;font-size:18px}
+        .path-count{margin-left:auto;max-width:100%}
+        .path-quest{gap:8px;padding:8px 6px}
         .quest-rune{width:36px;height:36px}
         .quest-copy b{font-size:12px}
         .quest-state{font-size:9px}
@@ -362,7 +410,7 @@
         .map-node .nd{width:clamp(32px,10vw,44px);height:clamp(32px,10vw,44px)}
         .map-title{max-width:clamp(48px,15vw,66px);font-size:8px}
         .map-avatar{right:-5px;top:-21px}
-        #home,#learn,#prog,#quiz,#lab,#course{padding:8px;border-radius:17px}
+        #home,#learn,#prog,#quiz,#lab,#path,#illustrations{padding:8px;border-radius:17px}
         #lab .ide{border-radius:12px}
         .ftab{padding:6px 8px;font-size:11px;flex-wrap:wrap}
         .tb{padding:5px 7px;font-size:11px}
@@ -399,7 +447,7 @@
         .map-body{height:148px}
         .map-node .nd{width:31px;height:31px}
         .map-title{font-size:7.5px;max-width:48px}
-        .course-quest{gap:6px}
+        .path-quest{gap:6px}
         .quest-rune{width:32px;height:32px}
       }
       @media(max-height:620px) and (max-width:600px){
@@ -529,8 +577,8 @@
 
 
       /* ===== Requested UI refinement pack =====
-         Reassign backgrounds: course uses the app/practice world, progress uses the former course art. */
-      #course{background-image:linear-gradient(180deg,#06101b66,#070b183f 78%),url("course-world.png")!important;background-position:center!important;background-size:cover!important;background-attachment:scroll!important}
+         Reassign backgrounds: path uses the app/practice world, progress uses the former path art. */
+      #path{background-image:linear-gradient(180deg,#06101b66,#070b183f 78%),url("course-world.png")!important;background-position:center!important;background-size:cover!important;background-attachment:scroll!important}
       #prog{background-image:linear-gradient(180deg,#120d1b55,#080b1838 78%),url("progress-world.png")!important;background-position:center!important;background-size:cover!important;background-attachment:scroll!important}
       /* Quiz: center the task content in the upper-middle of the screen, with compact spacing. */
       #quiz{justify-content:center!important;align-items:center!important;padding-top:clamp(14px,7vh,62px)!important;padding-bottom:calc(105px + env(safe-area-inset-bottom,0px))!important;gap:10px!important}
@@ -592,7 +640,7 @@
       .library-content{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px!important}
       .library-topic.lib-grid-item{padding:0!important;border:0!important;background:none!important;min-width:0!important}
       .lib-topic-tile{width:100%;min-height:74px;padding:12px 11px;border-radius:15px;border:1px solid #7dd3fc70;background:linear-gradient(145deg,#123b59,#18264a 60%,#35244d);color:#e6faff;font:800 14px/1.35 system-ui,sans-serif;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:inset 0 1px 0 #ffffff2a,0 6px 16px #0005;transition:transform .14s,box-shadow .14s,border-color .14s;cursor:pointer}
-      .lib-topic-tile:after{content:'↗';font-size:17px;color:#67e8f9;flex:none}
+      .lib-topic-tile:after{content:'';width:9px;height:9px;border-top:2px solid #67e8f9;border-right:2px solid #67e8f9;transform:rotate(45deg);flex:none}
       .lib-topic-tile:hover,.lib-topic-tile:focus-visible{border-color:#67e8f9;box-shadow:0 0 0 2px #22d3ee40,0 8px 20px #0007;outline:none}
       .lib-topic-tile:active{transform:scale(.97);background:linear-gradient(145deg,#15577a,#28346a 60%,#493166)}
       .lib-detail-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));background:#02040bea;backdrop-filter:blur(12px)}
@@ -644,7 +692,7 @@
       #lab .syntax-highlight{background-image:none!important;background-color:transparent!important}
       #lab .editor-hint{display:inline-flex!important;align-items:center;justify-content:center;min-width:46px;max-width:56px;flex:0 0 auto;padding:10px!important;border:1px solid #ffe18b!important;border-radius:12px!important;background:linear-gradient(135deg,#ffc94f,#d99022)!important;color:#261707!important;box-shadow:0 3px 0 #7b4a13,0 0 13px #ffc94f66,inset 0 1px 0 #fff7d0!important}
       #lab #rst,#lab #sol{background:linear-gradient(145deg,#243c59,#1b2a43)!important;border:1px solid #83b5dc88!important;box-shadow:0 3px 0 #0a1220,0 0 10px #3d83c133!important;color:#f1f7ff!important;opacity:1!important}
-      #lab #run{background:linear-gradient(135deg,#7563ef,#2abfe4)!important;border:1px solid #a5edff!important;box-shadow:0 3px 0 #1a3e78,0 0 15px #4ccaff55!important;color:#fff!important}
+      #lab #run{background:linear-gradient(135deg,#22c55e,#16a34a 48%,#0d9488)!important;border:1px solid #86efac!important;box-shadow:0 3px 0 #14532d,0 0 15px #22c55e66,inset 0 1px 0 #ffffff55!important;color:#fff!important}
       #lab .keys{order:0!important;margin:0!important;border-bottom:1px solid #41566b!important;border-top:0!important;background:#182537!important}
       #lab .ed{order:1!important}
       #lab .editor-hint:active,#lab #rst:active,#lab #sol:active,#lab #run:active{transform:translateY(2px)!important;filter:brightness(1.12)}
@@ -822,8 +870,8 @@
       .map-journey .map-world-foot{font-size:8px!important}
       .map-journey .map-portal{width:min(64px,20vw)!important;margin:4px auto 2px!important}
       .map-journey .map-lock-badge{font-size:11px!important;padding:8px 12px!important}
-      .course-quests{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
-      .course-quest.boss{grid-column:1/-1!important}
+      .path-quests{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+      .path-quest.boss{grid-column:1/-1!important}
 
 
       /* Library BG image */
@@ -908,6 +956,7 @@
         filter:drop-shadow(0 3px 6px #000a)
       }
       .talisman-core{
+        position:relative;z-index:1;
         width:100%;height:100%;
         display:grid;place-items:center;
         font:800 14px/1 "Segoe UI",system-ui,sans-serif;
@@ -942,6 +991,7 @@
       }
       /* States */
       .talisman.done .talisman-core{
+        position:relative;z-index:1;color:#ecfdf5;
         background:radial-gradient(circle at 35% 28%,#d1fae5,transparent 45%),linear-gradient(145deg,#6ee7b7,#059669 50%,#064e3b);
         color:#ecfdf5;text-shadow:0 1px 2px #064e3b;
         box-shadow:inset 0 2px 0 #a7f3d0,inset 0 -3px 6px #064e3b88,inset 0 0 0 2px #047857,inset 0 0 0 4px #34d399
@@ -962,8 +1012,8 @@
         50%{filter:brightness(1.12);box-shadow:inset 0 2px 0 #fff7ed,inset 0 -3px 6px #92400e88,inset 0 0 0 2px #b45309,inset 0 0 0 4px #fbbf24,0 0 12px #fbbf2488}
       }
 
-      .course-region{padding:8px!important;border-radius:16px!important}
-      .course-quest{min-height:44px!important;padding:5px 6px!important}
+      .path-region{padding:8px!important;border-radius:16px!important}
+      .path-quest{min-height:44px!important;padding:5px 6px!important}
       .quest-rune{width:28px!important;height:28px!important;font-size:10px!important}
       .quest-copy b{font-size:11px!important}
 
@@ -1081,6 +1131,33 @@
       #lab:has(.ide) .ide{background-image:linear-gradient(180deg,rgba(9,13,22,.64),rgba(12,17,28,.58) 75%),url("codelab-world.png") center/cover!important}
       #lab:has(.ide) .ed{background:rgba(7,11,19,.56)!important}
       #lab:has(.ide) .ftab{background:rgba(22,35,53,.86)!important}
+
+      /* Code Lab action color refinements */
+      #lab #reviewCode{
+        background:linear-gradient(135deg,#8b5cf6,#4f8cff 50%,#22d3ee)!important;
+        color:#fff!important;
+        border:1px solid #a5edff!important;
+        box-shadow:0 3px 0 #1a3e78,0 0 15px #4ccaff55,inset 0 1px 0 #ffffff55!important;
+      }
+      #lab #reviewCode:hover{filter:brightness(1.12)}
+      #lab #reviewCode:active{transform:translateY(1px);filter:brightness(.96)}
+      #lab .lab-panels #btnProb{
+        background:linear-gradient(145deg,#245a9a,#173c70)!important;
+        border:1px solid #68a9f5!important;
+        color:#f4f9ff!important;
+        box-shadow:0 3px 0 #102849,0 0 10px #3185e533,inset 0 1px 0 #ffffff26!important;
+      }
+      #lab .lab-panels #btnOut{
+        background:linear-gradient(145deg,#24764b,#155637)!important;
+        border:1px solid #64d69a!important;
+        color:#f2fff7!important;
+        box-shadow:0 3px 0 #103d28,0 0 10px #2dbb7055,inset 0 1px 0 #ffffff26!important;
+      }
+      #lab .lab-panels #btnProb:hover,
+      #lab .lab-panels #btnOut:hover{filter:brightness(1.12)}
+      #lab .lab-panels #btnProb:active,
+      #lab .lab-panels #btnOut:active{transform:translateY(1px);filter:brightness(.96)}
+
 </style>
   </head>
   <body>
@@ -1122,7 +1199,23 @@
       <button type="button" id="evc-mark" aria-label="About JavaLab and creator">@EVC</button>
     </header>
     <main>
-      <section class="tab" id="course"></section>
+      <section class="tab" id="illustrations">
+  <div class="illustration-hero">
+    <div class="illustration-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="Java concept diagram"><rect x="5" y="7" width="38" height="34" rx="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M15 17h18M15 24h12M15 31h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="31" r="3" fill="#fff"/></svg></div>
+    <div><h1>Java Illustrations</h1><p class="mut">Explore Java fundamentals through interactive real-life examples.</p></div>
+  </div>
+  <div class="card">
+    <div class="row sp"><h2>Choose a concept</h2><span class="mut">Tap to explore</span></div>
+    <div class="topics" id="illustrationTopics"></div>
+  </div>
+  <div class="card" id="illustrationDetail" aria-live="polite"></div>
+  <div class="card">
+    <h2>Continue your learning path</h2>
+    <p class="mut" style="margin:6px 0 12px">Your existing guided challenges, lessons and quizzes are still available.</p>
+    <button class="btn" id="openPath" style="width:100%">Open 30-day learning path</button>
+  </div>
+</section>
+<section class="tab" id="path"></section>
       <section class="tab" id="home"></section>
       <section class="tab" id="quiz"></section>
       <section class="tab on" id="lab"></section>
@@ -1131,12 +1224,12 @@
       <section class="tab" id="worm"></section>
     </main>
     <nav>
-      <button data-go="course">
+      <button data-go="illustrations">
         <span
           ><svg class="i" viewBox="0 0 24 24">
             <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" />
             <path d="M9 4v14M15 6v14" /></svg></span
-        >Course</button
+        >Illustrations</button
       ><button data-go="home">
         <span
           ><svg class="i" viewBox="0 0 24 24">
@@ -1165,7 +1258,7 @@
       class="library-launch"
       id="libraryLaunch"
       aria-label="Open Java fundamentals library">
-      📚
+      
     </button>
     <section class="library-overlay" id="libraryOverlay" aria-hidden="true">
       <div
@@ -1256,8 +1349,13 @@ double total = calculateTotal(50.00, 3);</div>
             <h3>8. Modular Design with Public Methods</h3>
             <p>Keep main focused on setup and printing. Move repeated logic into public static helper methods (applyBulkDiscount, computeGrandTotal, etc.).</p>
             <div class="lib-syntax">public static double applyBulkDiscount(double amount) {
-  if (amount &gt;= 200.00) return amount * 0.85;
-  return amount;
+  if (amount &gt;= 200.00) {
+    double discountRate = 0.85;
+    double discountedAmount = amount * discountRate;
+    return discountedAmount;
+  } else {
+    return amount;
+  }
 }</div>
             <small>Pass data in, get a result out. This makes programs easier to test and reuse.</small>
           </article>
@@ -1351,7 +1449,7 @@ if (hasActiveID == false) {
   System.out.println("Invalid ID. Cannot claim rewards.");
 } else if (studentPoints >= 100) {
   System.out.println("Gold Tier: Free Full Meal!");
-} else if (studentPoints >= 50 && studentPoints < 100) {
+} else if (studentPoints >= 50) {
   System.out.println("Silver Tier: Free Bottled Drink!");
 } else {
   System.out.println("Bronze Tier: Keep ordering to earn rewards!");
@@ -1779,7 +1877,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
           t: "Student Loyalty Tier Evaluator",
           f: "CampusEatsLoyalty",
           lv: "Easy",
-          sit: "Create a Java program named CampusEatsLoyalty that determines a student's reward tier and freebie based on their accumulated points.\n\nSPECIFICATIONS:\n1. Declare variables: studentPoints (int) = 75 and hasActiveID (boolean) = true.\n2. Use conditional statements (if, else if, else) to evaluate the reward:\n   - If hasActiveID is false, print \"Invalid ID. Cannot claim rewards.\"\n   - Else if studentPoints >= 100, print \"Gold Tier: Free Full Meal!\"\n   - Else if studentPoints >= 50 && studentPoints < 100, print \"Silver Tier: Free Bottled Drink!\"\n   - Else, print \"Bronze Tier: Keep ordering to earn rewards!\"\n3. Print the current studentPoints before displaying the tier result.",
+          sit: "Create a Java program named CampusEatsLoyalty that determines a student's reward tier and freebie based on their accumulated points.\n\nSPECIFICATIONS:\n1. Declare variables: studentPoints (int) = 75 and hasActiveID (boolean) = true.\n2. Use conditional statements (if, else if, else) to evaluate the reward:\n   - If hasActiveID is false, print \"Invalid ID. Cannot claim rewards.\"\n   - Else if studentPoints >= 100, print \"Gold Tier: Free Full Meal!\"\n   - Else if studentPoints >= 50, print \"Silver Tier: Free Bottled Drink!\"\n   - Else, print \"Bronze Tier: Keep ordering to earn rewards!\"\n3. Print the current studentPoints before displaying the tier result.",
           out: "Current Points: 75\nSilver Tier: Free Bottled Drink!",
           steps: [
             ["Declare studentPoints and hasActiveID", "int studentPoints = 75; boolean hasActiveID = true;", [/int\s+studentPoints\s*=\s*75\s*;/, /boolean\s+hasActiveID\s*=\s*true\s*;/]],
@@ -1787,7 +1885,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
             ["Print points then the tier message", "System.out.println(\"Current Points: \" + studentPoints); followed by the tier line.", [/Current Points:/, /Silver Tier/]],
           ],
           start: "public class CampusEatsLoyalty {\n  public static void main(String[] args) {\n    // STEP 1: declare variables\n    // STEP 2: if / else if / else\n    // STEP 3: print points and tier\n\n  }\n}",
-          sol: 'public class CampusEatsLoyalty {\n  public static void main(String[] args) {\n    int studentPoints = 75;\n    boolean hasActiveID = true;\n    System.out.println("Current Points: " + studentPoints);\n    if (hasActiveID == false) {\n      System.out.println("Invalid ID. Cannot claim rewards.");\n    } else if (studentPoints >= 100) {\n      System.out.println("Gold Tier: Free Full Meal!");\n    } else if (studentPoints >= 50 && studentPoints < 100) {\n      System.out.println("Silver Tier: Free Bottled Drink!");\n    } else {\n      System.out.println("Bronze Tier: Keep ordering to earn rewards!");\n    }\n  }\n}',
+          sol: 'public class CampusEatsLoyalty {\n  public static void main(String[] args) {\n    int studentPoints = 75;\n    boolean hasActiveID = true;\n    System.out.println("Current Points: " + studentPoints);\n    if (hasActiveID == false) {\n      System.out.println("Invalid ID. Cannot claim rewards.");\n    } else if (studentPoints >= 100) {\n      System.out.println("Gold Tier: Free Full Meal!");\n    } else if (studentPoints >= 50) {\n      System.out.println("Silver Tier: Free Bottled Drink!");\n    } else {\n      System.out.println("Bronze Tier: Keep ordering to earn rewards!");\n    }\n  }\n}',
         },
         {
           t: "Countdown & Queue Ticket Printer",
@@ -1798,7 +1896,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
           steps: [
             ["Declare startingVouchers", "int startingVouchers = 6;", /int\s+startingVouchers\s*=\s*6\s*;/],
             ["Write the downward for loop", "for (int count = startingVouchers; count >= 1; count--) { }", /for\s*\(\s*int\s+\w+\s*=\s*startingVouchers\s*;\s*\w+\s*>=\s*1\s*;\s*\w+--\s*\)/],
-            ["Add the low-stock if inside the loop", "if (count <= 2) print the LOW STOCK ALERT line, else the normal line.", [/LOW STOCK ALERT/, /Remaining Vouchers:/]],
+            ["Add the low-stock if inside the loop", "Write if (count <= 2) { ... } to print the LOW STOCK ALERT line. Add an else { ... } block to print the normal line. Always put braces around both blocks.", [/LOW STOCK ALERT/, /Remaining Vouchers:/]],
             ["Print the final message after the loop", "System.out.println(\"All lunch vouchers have been distributed.\");", /All lunch vouchers have been distributed/],
           ],
           start: "public class CampusEatsQueue {\n  public static void main(String[] args) {\n    // STEP 1: declare startingVouchers\n    // STEP 2-3: for loop with if / else\n    // STEP 4: final message\n\n  }\n}",
@@ -1813,7 +1911,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
           steps: [
             ["Declare the parallel arrays and budget", "String[] mealNames = {...}; double[] mealPrices = {...}; double studentBudget = 60.00;", [/String\s*\[\s*\]\s*mealNames\s*=/, /double\s*\[\s*\]\s*mealPrices\s*=/, /studentBudget\s*=\s*60/]],
             ["Write the for loop over the arrays", "for (int i = 0; i < mealNames.length; i++) { }", /for\s*\(\s*int\s+\w+\s*=\s*0\s*;\s*\w+\s*<\s*mealNames\.length/],
-            ["Filter and print meals within budget", "if (mealPrices[i] <= studentBudget) print the meal name and price.", [/mealPrices\s*\[\s*\w+\s*\]\s*<=\s*studentBudget/, /Lugaw|Egg Sandwich/]],
+            ["Filter and print meals within budget", "Use if (mealPrices[i] <= studentBudget) { ... } with curly braces around the statements that print the meal name and price.", [/mealPrices\s*\[\s*\w+\s*\]\s*<=\s*studentBudget/, /Lugaw|Egg Sandwich/]],
           ],
           start: "public class CampusEatsBudget {\n  public static void main(String[] args) {\n    // STEP 1: parallel arrays + studentBudget\n    // STEP 2-3: for loop that prints only affordable meals\n\n  }\n}",
           sol: 'public class CampusEatsBudget {\n  public static void main(String[] args) {\n    String[] mealNames = {"Lugaw", "Chicken Adobo", "Sinigang", "Egg Sandwich", "Sisig Rice"};\n    double[] mealPrices = {35.00, 85.00, 95.00, 40.00, 75.00};\n    double studentBudget = 60.00;\n    System.out.println("Meals within PHP " + studentBudget + " budget:");\n    for (int i = 0; i < mealNames.length; i++) {\n      if (mealPrices[i] <= studentBudget) {\n        System.out.println("- " + mealNames[i] + " (PHP " + mealPrices[i] + ")");\n      }\n    }\n  }\n}',
@@ -1840,7 +1938,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
           out: "--- CampusEats Checkout ---\nSubtotal: PHP 250.0\nQualifies for Discount! (10% OFF)\nFinal Amount Due: PHP 225.0",
           steps: [
             ["Declare the subtotal", "double subtotal = 250.00;", /double\s+subtotal\s*=\s*250/],
-            ["Write the if / else that applies 10% discount", "if (subtotal >= 200.00) { discounted = subtotal * 0.90; ... } else { ... }", [/if\s*\(\s*subtotal\s*>=\s*200/, /0\.90|0\.9\b|\*\s*0\.9/]],
+            ["Write the if / else that applies 10% discount", "if (subtotal >= 200.00) { ... } else { ... }. Put each calculation and print statement on its own line inside the braces.", [/if\s*\(\s*subtotal\s*>=\s*200/, /0\.90|0\.9\b|\*\s*0\.9/]],
             ["Print the checkout lines", "Header, Subtotal, Qualifies / No discount, Final Amount Due.", [/CampusEats Checkout/, /Final Amount Due:/]],
           ],
           start: "public class CampusEatsDiscount {\n  public static void main(String[] args) {\n    // STEP 1: declare subtotal\n    // STEP 2: if / else discount logic\n    // STEP 3: print results\n\n  }\n}",
@@ -1851,26 +1949,30 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
         normalizeCode(c)
           .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
           .replace(/\/\/.*$/gm, "");
+      const normalizeOutputText = (value) => String(value ?? "").replace(/\r\n?/g, "\n").trim().toLocaleLowerCase();
+      const sameOutputText = (actual, expected) => normalizeOutputText(actual) === normalizeOutputText(expected);
+      window.__javaLabSameOutputText = sameOutputText;
       function pass(c, s, reference = "") {
         const clean = strip(c),
           refs = strip(reference);
+        const cleanLower = clean.toLowerCase();
         const aliases = new Map();
         // Collect variable declarations, including array declarations (String[] menu,
         // int[] nums) and comma-separated lists (int a, b;). Array types are grouped
         // separately from plain types so an array name is only ever matched against
         // another array name, e.g. menu -> dishes.
         const decl =
-          /\b(String|int|double|boolean|char|long|float|byte|short)\s*(\[\s*\])?\s+([A-Za-z_$][\w$]*)((?:\s*,\s*[A-Za-z_$][\w$]*)*)/g;
+          /\b(String|int|double|boolean|char|long|float|byte|short)\s*(\[\s*\])?\s+([A-Za-z_$][\w$]*)((?:\s*,\s*[A-Za-z_$][\w$]*)*)/gi;
         const collect = (code) => {
           const out = {};
           let m;
           while ((m = decl.exec(code))) {
-            const t = m[1] + (m[2] ? "[]" : "");
+            const t = m[1].toLowerCase() + (m[2] ? "[]" : "");
             const list = out[t] || (out[t] = []);
-            list.push(m[3]);
+            list.push(m[3].toLowerCase());
             if (m[4])
               m[4].split(",").forEach((n) => {
-                const v = n.replace(/\s+/g, "");
+                const v = n.replace(/\s+/g, "").toLowerCase();
                 if (v) list.push(v);
               });
           }
@@ -1895,9 +1997,15 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
         return patterns.every((original) => {
           let source =
             original instanceof RegExp ? original.source : String(original);
+          if (original instanceof RegExp) {
+            source = source.replace(/\\\\([sSdDwW])/g, "\\$1");
+          }
+          // Equivalent structures are accepted where the task asks for a behavior, not a specific syntax.
+          if (/for\s*\(/i.test(source) && /\bwhile\s*\(/i.test(cleanLower)) return true;
+          if (/if\s*\(/i.test(source) && /\bswitch\s*\(/i.test(cleanLower) && /\bcase\b/i.test(cleanLower)) return true;
           aliases.forEach((value, key) => {
             source = source.replace(
-              new RegExp("\\b" + key + "\\b", "g"),
+              new RegExp("\\b" + key + "\\b", "gi"),
               () => value,
             );
           });
@@ -1921,7 +2029,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
           try {
             re = new RegExp(
               source,
-              original instanceof RegExp ? original.flags : "",
+              ((original instanceof RegExp ? original.flags : "") + "i").replace(/(.)\1+/g, "$1"),
             );
           } catch (e) {
             return false;
@@ -1929,6 +2037,12 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
           return re.test(clean);
         });
       }
+      window.__javaLabCheckSteps = function (code, steps, reference) {
+        return (steps || []).map((step) => ({
+          name: step[0],
+          complete: pass(code, step, reference || ""),
+        }));
+      };
       const requirement = (t) => {
         t = t.toLowerCase();
         if (/print|output|message/.test(t))
@@ -1957,7 +2071,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
         const errors = [],
           stack = [],
           pairs = { "(": ")", "{": "}", "[": "]" };
-        const code = strip(src);
+        const code = strip(src).toLowerCase();
         let inString = false,
           escaped = false,
           line = 1,
@@ -2021,6 +2135,25 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
             message: "multi-character text must use double quotes, not single quotes",
           });
         }
+        // Every loop and conditional must use an explicit braced body.
+        const loopLines = code.split("\n");
+        loopLines.forEach((raw, idx) => {
+          const t = raw.trim();
+          const next = (loopLines[idx + 1] || "").trim();
+          const isLoopHeader = /^(for|while)\s*\(/.test(t);
+          const isIfHeader = /^if\s*\(/.test(t) || /^(?:}\s*)?else\s+if\s*\(/.test(t);
+          const isElseHeader = /^(?:}\s*)?else\s*$/.test(t);
+          if ((isLoopHeader || isIfHeader || isElseHeader) && !t.includes("{") && !next.startsWith("{")) {
+            const kind = isLoopHeader ? "Loop braces" : "Conditional braces";
+            errors.push({
+              type: kind,
+              line: idx + 1,
+              message: isLoopHeader
+                ? "Wrap the loop body in curly braces { }."
+                : "Wrap every if, else-if, and else body in curly braces { }, even when it contains one statement."
+            });
+          }
+        });
         // Strict beginner rule: Java statements (except block/control headers) must end in ;
         // This deliberately checks statement-shaped lines and skips comments, labels, braces, and for headers.
         const lines = code.split("\n");
@@ -2033,6 +2166,100 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
         });
         return errors;
       }
+      function contractNotes(solution) {
+        const variables = new Set();
+        const methods = [];
+        const decl = /\b(String|int|double|float|long|short|byte|char|boolean)\s*(\[\s*\])?\s+([A-Za-z_$][\w$]*)\s*(?==|;|,|\[)/g;
+        let m;
+        while ((m = decl.exec(solution))) variables.add(`${m[1]}${m[2] ? "[]" : ""} ${m[3]}`);
+        const methodRx = /\b(public|private|protected)?\s*(static\s+)?(void|int|double|float|long|short|byte|char|boolean|String|[A-Z]\w*)\s+([A-Za-z_$]\w*)\s*\(([^)]*)\)/g;
+        while ((m = methodRx.exec(solution))) {
+          if (m[4] === "if" || m[4] === "for" || m[4] === "while" || m[4] === "switch") continue;
+          methods.push(`${m[3]} ${m[4]}(${m[5].trim() || "no parameters"})`);
+        }
+        let html = `<div class="card" style="margin-top:10px;padding:12px"><b>Exact Java type and method requirements</b>`;
+        html += variables.size ? `<p class="mut" style="margin-top:6px">Variable types used in the reference solution: ${[...variables].map(esc).join(", ")}.</p>` : "";
+        html += methods.length ? `<p class="mut" style="margin-top:6px">Method contracts (return type, name, and parameter types): ${methods.map(esc).join("; ")}.</p>` : `<p class="mut" style="margin-top:6px">This task uses statements in main and does not require an additional custom method. The main method has return type void and parameter String[] args.</p>`;
+        html += `<p class="mut" style="margin-top:6px">Use the exact operation and output rules in the specifications above. Always use explicit curly braces { } for every for loop, while loop, if block, else-if block, and else block, even when the block contains only one statement. Put calculations on separate, readable lines. When the task asks for repetition, either for or while is accepted; use if/else or switch when either can express the stated decision.</p></div>`;
+        return html;
+      }
+      // Keep teaching/reference examples in the standard index-based loop form.
+      function normalizeIndexLoops(code) {
+        let count = 0;
+        code = code.replace(/for\s*\(\s*(String|int|double|float|long|short|byte|char|boolean)\s+(\w+)\s*:\s*(\w+)\s*\)\s*\{/g, (whole, type, variable, array) => {
+          const index = `index${count++}`;
+          return `for (int ${index} = 0; ${index} < ${array}.length; ${index}++) {\n      ${type} ${variable} = ${array}[${index}];`;
+        });
+        code = code.replace(/for\s*\(\s*(String|int|double|float|long|short|byte|char|boolean)\s+(\w+)\s*:\s*(\w+)\s*\)\s*([^\n{};]+(?:\([^;]*\))?;)/g, (whole, type, variable, array, statement) => {
+          const index = `index${count++}`;
+          return `for (int ${index} = 0; ${index} < ${array}.length; ${index}++) { ${type} ${variable} = ${array}[${index}]; ${statement} }`;
+        });
+        return code;
+      }
+      // Expand every single-statement if / else-if / else branch into a
+      // readable block. This runs on teaching samples and reference solutions
+      // before they are displayed or inserted by Run Solution.
+      function normalizeConditionalBraces(code) {
+        const lines = String(code).split("\n");
+        const output = [];
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const indent = (line.match(/^\s*/) || [""])[0];
+          const trimmed = line.trim();
+
+          // Inline form: if (condition) statement;
+          const inline = trimmed.match(/^(if\s*\([^)]*\)|else\s+if\s*\([^)]*\)|else)\s+(.+;\s*(?:\/\/.*)?)$/);
+          if (inline && !inline[2].trim().startsWith("{")) {
+            output.push(indent + inline[1] + " {");
+            output.push(indent + "  " + inline[2].trim());
+            output.push(indent + "}");
+            continue;
+          }
+
+          // Split form: if (condition) on one line and its single statement
+          // on the next line. Do not touch an already-braced block.
+          const header = trimmed.match(/^(if\s*\([^)]*\)|else\s+if\s*\([^)]*\)|else)\s*$/);
+          if (header && i + 1 < lines.length) {
+            const next = lines[i + 1];
+            const nextTrimmed = next.trim();
+            if (nextTrimmed && nextTrimmed !== "{" && !nextTrimmed.startsWith("}") &&
+                !/^(else\b)/.test(nextTrimmed)) {
+              output.push(indent + header[1] + " {");
+              output.push(indent + "  " + nextTrimmed);
+              output.push(indent + "}");
+              i++;
+              continue;
+            }
+          }
+          output.push(line);
+        }
+        return output.join("\n");
+      }
+
+      // Convert escaped newline text in stored Java templates into real line
+      // breaks before samples or reference solutions reach the editor/runtime.
+      // This also repairs templates accidentally stored with a double escape.
+      function normalizeCodeNewlines(code) {
+        return String(code)
+          .replace(/\\r\\n/g, "\n")
+          .replace(/\\n/g, "\n")
+          .replace(/\\r/g, "\n");
+      }
+
+      L.forEach((lesson) => {
+        if (typeof lesson[3] === "string") {
+          lesson[3] = normalizeConditionalBraces(
+            normalizeIndexLoops(normalizeCodeNewlines(lesson[3]))
+          );
+        }
+      });
+      LAB.forEach((challenge) => {
+        if (challenge.sol) {
+          challenge.sol = normalizeConditionalBraces(
+            normalizeIndexLoops(normalizeCodeNewlines(challenge.sol))
+          );
+        }
+      });
       function rLab() {
         // Challenge modals are moved to document.body while open to escape the
         // Code Lab stacking context. Remove any moved modal from the previous
@@ -2063,8 +2290,8 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
     <span id=zv class=mut style="font-size:11px;min-width:22px;text-align:center"></span>
     <button class="tb zoom" id=zi>${ic("plus")}</button>
     <button class=tb id=wr>${ic("wrap")} Wrap</button>
-    <button class="tb hist" id=undo title="Undo" aria-label="Undo">↶</button>
-    <button class="tb hist" id=redo title="Redo" aria-label="Redo">↷</button>
+    <button class="tb hist" id=undo title="Undo" aria-label="Undo">${ic("reset")}</button>
+    <button class="tb hist" id=redo title="Redo" aria-label="Redo"><svg class="i" viewBox="0 0 24 24" style="transform:scaleX(-1)">${ICONS.reset}</svg></button>
     <button class=tb id=ex title="Full screen">${ic("expand")}</button>
   </div>
   <div class=ed><div class=gut id=gut></div><textarea class=src id=src wrap=off spellcheck=false autocapitalize=off autocomplete=off autocorrect=off></textarea></div>
@@ -2074,13 +2301,20 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
     <button type="button" class="tb" id="fsClose" style="margin-left:auto">${ic("x")} Exit full screen</button>
   </div>
 </div>
-<div class=row><button class="btn alt" id=rst>${ic("reset")} Reset challenge</button><button class="btn alt" id=sol>${ic("book")} Run solution</button><button class="btn alt editor-hint" id=hint title="Hint" aria-label="Hint">${ic("bulb")}</button><button class=btn style="flex:1" id=run>${ic("play")} Run</button></div>
+<div class="row challenge-actions"><details class="challenge-more"><summary class="btn alt" aria-label="More challenge actions" title="More actions"><span aria-hidden="true">⋯</span></summary><div class="challenge-more-menu"><button type="button" class="btn alt" id="rst">${ic("reset")} Reset challenge</button><button type="button" class="btn alt" id="sol">${ic("book")} Run solution</button><button type="button" class="btn alt" id="reviewCode">${ic("book")} Review Code</button></div></details><button class="btn alt editor-hint" id=hint title="Hint" aria-label="Hint">${ic("bulb")}</button><button class=btn style="flex:1" id=run>${ic("play")} Run</button></div>
 <div class=cons id=cons>Press Run to check your code.</div>
 <p class=mut>Code Lab checks your code and shows the expected output. It is not a real Java compiler. To run it for real, paste the same code into JVDroid.</p>
 <div class="lab-modal-backdrop" id="modalProb" role="dialog" aria-modal="true" aria-label="Problem statement">
   <div class="lab-modal">
     <div class="row sp"><h2>Problem statement</h2><button type="button" class="tb" id="modalProbClose" aria-label="Close">${ic("x")}</button></div>
-    <p style="white-space:pre-wrap;color:#e2e8ff;line-height:1.55;margin-top:10px">${esc(k.sit || "No problem statement for this challenge.")}</p>
+    <p style="white-space:pre-wrap;color:#e2e8ff;line-height:1.55;margin-top:10px">${esc(k.sit || "No problem statement for this challenge.")}</p>${contractNotes(k.sol || "")}
+  </div>
+</div>
+<div class="lab-modal-backdrop" id="modalReview" role="dialog" aria-modal="true" aria-label="Line-by-line code review">
+  <div class="lab-modal">
+    <div class="row sp"><h2>Line-by-line code review</h2><button type="button" class="tb" id="modalReviewClose" aria-label="Close">${ic("x")}</button></div>
+    <p class="mut">Use Previous and Next to review one source line at a time. The active line is also selected in the editor.</p>
+    <div id="reviewLines" class="review-walkthrough" aria-live="polite"></div>
   </div>
 </div>
 ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" aria-modal="true" aria-label="Expected output">
@@ -2323,12 +2557,28 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         window.__labExitFullscreen = exitFullscreenDom;
         window.__labIsFullscreen = isFullscreenDom;
         window.__labSetFullscreen = setFullscreen;
+        const closeChallengeMore = () => {
+          const menu = document.querySelector(".challenge-more[open]");
+          if (!menu) return false;
+          menu.removeAttribute("open");
+          return true;
+        };
+        // Close the challenge actions menu whenever the user taps elsewhere.
+        document.addEventListener("pointerdown", (e) => {
+          const menu = document.querySelector(".challenge-more[open]");
+          if (menu && !menu.contains(e.target)) closeChallengeMore();
+        }, true);
+        // Selecting an action should also dismiss the menu immediately.
+        document.addEventListener("click", (e) => {
+          if (e.target.closest && e.target.closest(".challenge-more-menu")) closeChallengeMore();
+        }, true);
         window.__labDismissOverlay = () => {
-          // Order: hide Problem/Expected first, then exit fullscreen
+          // Order: hide dialogs, close challenge actions, then exit fullscreen
           if (anyModalOpenDom()) {
             closeAllModalsDom();
             return true;
           }
+          if (closeChallengeMore()) return true;
           if (isFullscreenDom()) {
             exitFullscreenDom();
             return true;
@@ -2391,6 +2641,65 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           $("#modalProbClose").onclick = () => closeModal("modalProb");
         if ($("#modalOutClose"))
           $("#modalOutClose").onclick = () => closeModal("modalOut");
+        const explainCodeLine = (raw, index, allLines) => {
+          const line = raw.trim();
+          if (!line) return ["Blank line", "Separates code into readable sections. It has no direct effect during execution."];
+          if (line.startsWith("//") || line.startsWith("/*") || line.startsWith("*")) return ["Comment", "A note for people reading the program. Java ignores comments during execution."];
+          if (/^package\b/.test(line)) return ["Package declaration", "Places this class inside a named Java package."];
+          if (/^import\b/.test(line)) return ["Import statement", "Makes a class or package available for use in this source file."];
+          if (/\bclass\s+\w+/.test(line)) return ["Class declaration", "Defines the class that groups related Java data and behavior."];
+          if (/\b(public|private|protected)?\s*static\s*(void|int|double|String|boolean|char|long|float)\s+\w+\s*\(/.test(line)) return ["Method signature", "Declares a method. Its return type tells Java what kind of value it sends back; void means it returns no value."];
+          if (/\bmain\s*\(/.test(line)) return ["Main method signature", "Defines the program entry point that Java starts when this application runs."];
+          if (/^for\s*\(/.test(line)) return ["For-loop header", "Sets the starting value, continuation condition, and update for a repeated block."];
+          if (/^while\s*\(/.test(line)) return ["While-loop header", "Repeats the following block while its condition remains true."];
+          if (/^do\b/.test(line)) return ["Do-while loop", "Runs the block once before checking whether it should repeat."];
+          if (/^if\s*\(/.test(line)) return ["Conditional check", "Evaluates a true-or-false expression and runs the block only when it is true."];
+          if (/^else\s+if\s*\(/.test(line)) return ["Else-if check", "Tests another condition when the earlier if/else-if condition was false."];
+          if (/^else\b/.test(line)) return ["Else branch", "Runs when none of the earlier conditions in this if/else chain were true."];
+          if (/^switch\s*\(/.test(line)) return ["Switch selection", "Chooses a matching case based on the value inside the parentheses."];
+          if (/^(case\b|default\s*:)/.test(line)) return ["Switch case label", "Marks the statements that run for a matching value, or the default path."];
+          if (/^return\b/.test(line)) return ["Return statement", "Ends the current method and sends the stated value back to the caller, if the method has a non-void return type."];
+          if (/^break\s*;/.test(line)) return ["Break statement", "Exits the nearest loop or switch statement."];
+          if (/^continue\s*;/.test(line)) return ["Continue statement", "Skips the remaining statements in this loop iteration and moves to the next iteration."];
+          if (/^}/.test(line)) return ["Closing brace", "Marks the end of the block opened by a class, method, loop, conditional, or switch."];
+          if (/^\{/.test(line)) return ["Opening brace", "Begins a code block. The statements inside belong to the structure whose header came before it."];
+          if (/^System\.out\.(print|println)\s*\(/.test(line)) return ["Output statement", "Displays the value or message in the console. println also moves to a new line."];
+          if (/\bnew\s+\w+/.test(line)) return ["Object or array creation", "Uses new to create an instance or allocate an array."];
+          if (/\[[^\]]+\]\s*=/.test(line)) return ["Array element assignment", "Stores a value in the array slot at the specified zero-based index."];
+          if (/\b(String|int|double|float|long|short|byte|char|boolean)\s*(\[\])?\s+\w+/.test(line)) return ["Variable declaration", "Declares a named variable and its data type. If an initial value is present, Java stores that value in the variable."];
+          if (/\+\+|--|\+=|-=|\*=|\/=/.test(line)) return ["Update or assignment", "Changes the value stored in a variable using an assignment or compound arithmetic operator."];
+          if (/=/.test(line)) return ["Assignment statement", "Evaluates the expression on the right and stores its result in the variable on the left."];
+          if (/^[\w.]+\s*\(/.test(line)) return ["Method call", "Calls another method so its instructions execute with the supplied arguments."];
+          return ["Java statement", "This line is part of the program's instructions. Its exact effect depends on the expression and surrounding block."];
+        };
+        let reviewLineIndex = 0;
+        const renderCodeReview = () => {
+          const lines = src.value.split("\n");
+          reviewLineIndex = Math.max(0, Math.min(reviewLineIndex, lines.length - 1));
+          const line = lines[reviewLineIndex] || "";
+          const info = explainCodeLine(line, reviewLineIndex, lines);
+          const start = lines.slice(0, reviewLineIndex).join("\n").length + (reviewLineIndex > 0 ? 1 : 0);
+          const panel = $("#reviewLines");
+          panel.innerHTML = `<div class="review-nav"><button type="button" class="tb" id="reviewPrevious" ${reviewLineIndex===0?"disabled":""}>Previous</button><span class="review-progress">Line ${reviewLineIndex + 1} of ${lines.length}</span><button type="button" class="tb" id="reviewNext" ${reviewLineIndex===lines.length-1?"disabled":""}>Next</button></div><div class="review-active-line"><b>${esc(info[0])}</b><p style="margin-top:5px;line-height:1.55">${esc(info[1])}</p><pre>${esc(line || " ")}</pre></div>`;
+          src.setSelectionRange(start, start + line.length);
+          const previous = panel.querySelector("#reviewPrevious");
+          const next = panel.querySelector("#reviewNext");
+          previous.onclick = () => { if (reviewLineIndex > 0) { reviewLineIndex--; renderCodeReview(); } };
+          next.onclick = () => { if (reviewLineIndex < lines.length - 1) { reviewLineIndex++; renderCodeReview(); } };
+        };
+        src.addEventListener("input", () => {
+          if ($("#modalReview")?.classList.contains("open")) renderCodeReview();
+        });
+        src.addEventListener("click", () => {
+          if ($("#modalReview")?.classList.contains("open")) {
+            const lineNumber = src.value.slice(0, src.selectionStart).split("\n").length - 1;
+            reviewLineIndex = lineNumber;
+            renderCodeReview();
+          }
+        });
+        $("#reviewCode").onclick = () => { reviewLineIndex = Math.max(0, src.value.slice(0, src.selectionStart).split("\n").length - 1); renderCodeReview(); openModal("modalReview"); };
+        $("#modalReviewClose").onclick = () => closeModal("modalReview");
+        $("#modalReview").onclick = (e) => { if (e.target.id === "modalReview") closeModal("modalReview"); };
         if ($("#modalProb"))
           $("#modalProb").onclick = (e) => {
             if (e.target.id === "modalProb") closeModal("modalProb");
@@ -2474,7 +2783,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           psvm: 'public static void main(String[] args) {\n  \n}',
           main: 'public static void main(String[] args) {\n  \n}',
           fori: 'for (int i = 0; i < ; i++) {\n  \n}',
-          iter: 'for (var item : ) {\n  \n}',
+          iter: 'for (int i = 0; i < values.length; i++) {\n  \n}',
           ifelse: 'if () {\n  \n} else {\n  \n}',
         };
         const expandTemplate = () => {
@@ -2667,7 +2976,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           else {
             const out =
               k.out == "@"
-                ? [...strip(c).matchAll(/println\s*\(\s*\"([^\"]*)\"\s*\)/g)]
+                ? [...strip(c).matchAll(/println\s*\(\s*\"([^\"]*)\"\s*\)/gi)]
                     .map((m) => m[1])
                     .join("\n")
                 : k.out;
@@ -2681,7 +2990,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
               save();
               $("#xp").textContent = P.xp + " XP";
             }
-            o.innerHTML = `<div class=g>✔ All steps complete${first ? " +25 XP" : ""}</div><div>Expected output:</div>${esc(out)}`;
+            o.innerHTML = `<div class=g> All steps complete${first ? " +25 XP" : ""}</div><div>Expected output (letter case is ignored during text validation):</div>${esc(out)}`;
           }
         };
         upd();
@@ -2861,7 +3170,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         [
           6,
           "Add every number in the array.",
-          `int total = 0;\nfor (int n : nums) {\n  total __ n;\n}`,
+          `int total = 0;\nfor (int i = 0; i < nums.length; i++) {\n  int n = nums[i];\n  total __ n;\n}`,
           "+=",
           "=+|++",
         ],
@@ -3146,7 +3455,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
             [
               "Write a loop",
-              "for (int i = 0; i < menu.length; i++) or for (String m : menu)",
+              "for (int i = 0; i < menu.length; i++) or for (int i = 0; i < menu.length; i++) { String m = menu[i]; }",
               /for\s*\(/,
             ],
             [
@@ -3212,7 +3521,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
             [
               "A validating setter",
-              "public void setAge(int age) { if (age < 0) return; ... }",
+              "public void setAge(int age) { if (age < 0) { return; } this.age = age; }",
               /public\s+void\s+set\w+\s*\([^)]*\)\s*\{[\s\S]*if\s*\(/,
             ],
             [
@@ -3291,7 +3600,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
           ],
           SK("PortionTracker"),
-          'public class PortionTracker {\n  public static void main(String[] args) {\n    String food = "Lugaw";\n    int count = 4;\n    System.out.println("Starting " + food + " batch...");\n    for (int i = 1; i <= count; i++) {\n      if (i == count) System.out.println("Bowl " + i + " of " + count + " (FINAL)");\n      else System.out.println("Bowl " + i + " of " + count);\n    }\n    System.out.println("Batch complete.");\n  }\n}',
+          'public class PortionTracker {\n  public static void main(String[] args) {\n    String food = "Lugaw";\n    int count = 4;\n    System.out.println("Starting " + food + " batch...");\n    for (int i = 1; i <= count; i++) {\n      if (i == count) {\n        System.out.println("Bowl " + i + " of " + count + " (FINAL)");\n      } else {\n        System.out.println("Bowl " + i + " of " + count);\n      }\n    }\n    System.out.println("Batch complete.");\n  }\n}',
         ),
         mk(
           "Menu Stock Summary",
@@ -3318,7 +3627,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Print the summary", "", [/Total items in stock/, /out of stock/]],
           ],
           SK("StockSummary"),
-          'public class StockSummary {\n  public static void main(String[] args) {\n    int[] stock = {12, 0, 7, 3};\n    int total = 0;\n    int empty = 0;\n    for (int amount : stock) {\n      total += amount;\n      if (amount == 0) empty++;\n    }\n    System.out.println("Total items in stock: " + total);\n    System.out.println("Menu items out of stock: " + empty);\n  }\n}',
+          'public class StockSummary {\n  public static void main(String[] args) {\n    int[] stock = {12, 0, 7, 3};\n    int total = 0;\n    int empty = 0;\n    for (int i = 0; i < stock.length; i++) {\n      int amount = stock[i];\n      total += amount;\n      if (amount == 0) {\n        empty++;\n      }\n    }\n    System.out.println("Total items in stock: " + total);\n    System.out.println("Menu items out of stock: " + empty);\n  }\n}',
         ),
         mk(
           "Delivery Order Class",
@@ -3377,7 +3686,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           sit: "Create a Java program named CampusEatsBulkOrder that uses a dedicated method to apply a bulk discount to an array of order subtotals.\n\nSPECIFICATIONS:\n1. Create a static method applyBulkDiscount(double amount) that checks:\n   - If amount >= 200.00, return amount * 0.85 (15% discount).\n   - Otherwise, return the original amount.\n2. In the main method:\n   - Declare an array double[] tableSubtotals = {150.00, 250.00, 400.00, 180.00};\n   - Use a for loop to pass each element of tableSubtotals into applyBulkDiscount() and print the original vs. final amount for each table.",
           out: "Table 1: Original = PHP 150.0 | Final = PHP 150.0\nTable 2: Original = PHP 250.0 | Final = PHP 212.5\nTable 3: Original = PHP 400.0 | Final = PHP 340.0\nTable 4: Original = PHP 180.0 | Final = PHP 180.0",
           steps: [
-            ["Write public static applyBulkDiscount", "public static double applyBulkDiscount(double amount) { if (amount >= 200.00) return amount * 0.85; else return amount; }", ["public\\s+static\\s+double\\s+applyBulkDiscount\\s*\\(\\s*double\\s+\\w+\\s*\\)", "0\\.85|\\*\\s*0\\.85"]],
+            ["Write public static applyBulkDiscount", "public static double applyBulkDiscount(double amount) { if (amount >= 200.00) { double discountedAmount = amount * 0.85; return discountedAmount; } else { return amount; } }", ["public\\s+static\\s+double\\s+applyBulkDiscount\\s*\\(\\s*double\\s+\\w+\\s*\\)", "0\\.85|\\*\\s*0\\.85"]],
             ["Declare tableSubtotals array", "double[] tableSubtotals = {150.00, 250.00, 400.00, 180.00};", ["double\\s*\\[\\s*\\]\\s*tableSubtotals\\s*=\\s*\\{"]],
             ["Loop, call method and print Original vs Final", "for each index call applyBulkDiscount and print Table N: Original = PHP x | Final = PHP y", ["applyBulkDiscount\\s*\\(", "Original\\s*=", "Final\\s*="]],
           ],
@@ -3392,7 +3701,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           steps: [
             ["Declare the parallel arrays", "String[] menuItems = {...}; boolean[] isAvailable = {true, false, true, true};", ["String\\s*\\[\\s*\\]\\s*menuItems\\s*=", "boolean\\s*\\[\\s*\\]\\s*isAvailable\\s*="]],
             ["Write the for loop over .length", "for (int i = 0; i < menuItems.length; i++) { }", ["for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*0\\s*;\\s*\\w+\\s*<\\s*menuItems\\.length"]],
-            ["Print AVAILABLE or OUT OF STOCK", "if (isAvailable[i]) print AVAILABLE else OUT OF STOCK", ["AVAILABLE", "OUT OF STOCK"]],
+            ["Print AVAILABLE or OUT OF STOCK", "if (isAvailable[i]) { print AVAILABLE; } else { print OUT OF STOCK; }", ["AVAILABLE", "OUT OF STOCK"]],
           ],
           sol: 'public class CampusEatsInventory {\n  public static void main(String[] args) {\n    String[] menuItems = {"Chicken Bowl", "Halo-Halo", "Pancit", "Turon"};\n    boolean[] isAvailable = {true, false, true, true};\n    System.out.println("--- CampusEats Menu Availability ---");\n    for (int i = 0; i < menuItems.length; i++) {\n      if (isAvailable[i]) {\n        System.out.println(menuItems[i] + " - AVAILABLE");\n      } else {\n        System.out.println(menuItems[i] + " - OUT OF STOCK");\n      }\n    }\n  }\n}',
         },
@@ -3447,7 +3756,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Print both values", "", [/Total revenue:/, /Average sale:/]],
           ],
           SK("MealRevenue"),
-          'public class MealRevenue {\n  public static void main(String[] args) {\n    double[] sales = {210.0, 185.0, 300.0};\n    double total = 0;\n    for (double sale : sales) total += sale;\n    double average = total / sales.length;\n    System.out.println("Total revenue: PHP " + total);\n    System.out.println("Average sale: PHP " + average);\n  }\n}',
+          'public class MealRevenue {\n  public static void main(String[] args) {\n    double[] sales = {210.0, 185.0, 300.0};\n    double total = 0;\n    for (int i = 0; i < sales.length; i++) {\n      double sale = sales[i];\n      total += sale;\n    }\n    double average = total / sales.length;\n    System.out.println("Total revenue: PHP " + total);\n    System.out.println("Average sale: PHP " + average);\n  }\n}',
         ),
         mk(
           "Shift Hours Calculator",
@@ -3520,7 +3829,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Print the second-highest value", "", /Second-highest sales:/],
           ],
           SK("SecondHighest"),
-          'public class SecondHighest {\n  public static void main(String[] args) {\n    int[] sales = {12, 7, 25, 18};\n    int highest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;\n    for (int value : sales) {\n      if (value > highest) { second = highest; highest = value; }\n      else if (value > second && value != highest) second = value;\n    }\n    System.out.println("Second-highest sales: " + second);\n  }\n}',
+          'public class SecondHighest {\n  public static void main(String[] args) {\n    int[] sales = {12, 7, 25, 18};\n    int highest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;\n    for (int i = 0; i < sales.length; i++) {\n      int value = sales[i];\n      if (value > highest) {\n        second = highest;\n        highest = value;\n      } else if (value > second) {\n        if (value != highest) {\n          second = value;\n        }\n      }\n    }\n    System.out.println("Second-highest sales: " + second);\n  }\n}',
         ),
         mk(
           "Student Attendance Record",
@@ -3546,7 +3855,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
           ],
           SK("AttendanceRecordDemo"),
-          'public class AttendanceRecordDemo {\n  public static void main(String[] args) {\n    AttendanceRecord record = new AttendanceRecord(new boolean[]{true, true, false, true, true});\n    System.out.println("Days attended: " + record.countPresent());\n    System.out.println("Attendance: " + record.percentage() + "%");\n  }\n}\nclass AttendanceRecord {\n  private boolean[] days;\n  AttendanceRecord(boolean[] days) { this.days = days; }\n  int countPresent() { int n = 0; for (boolean present : days) if (present) n++; return n; }\n  double percentage() { return countPresent() * 100.0 / days.length; }\n}',
+          'public class AttendanceRecordDemo {\n  public static void main(String[] args) {\n    AttendanceRecord record = new AttendanceRecord(new boolean[]{true, true, false, true, true});\n    System.out.println("Days attended: " + record.countPresent());\n    System.out.println("Attendance: " + record.percentage() + "%");\n  }\n}\nclass AttendanceRecord {\n  private boolean[] days;\n  AttendanceRecord(boolean[] days) { this.days = days; }\n  int countPresent() { int n = 0; for (int i = 0; i < days.length; i++) {\n      boolean present = days[i];\n      if (present) { n++; }\n    } return n; }\n  double percentage() { return countPresent() * 100.0 / days.length; }\n}',
         ),
         mk(
           "Appliance Energy Cost",
@@ -3634,7 +3943,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
           ],
           SK("ExpenseMonitor"),
-          'public class ExpenseMonitor {\n  public static void main(String[] args) {\n    double[] expenses = {120, 85, 140, 60}; double total = 0; double limit = 350;\n    for (double expense : expenses) total += expense;\n    System.out.println("Total expenses: PHP " + total);\n    System.out.println("Limit exceeded: " + (total > limit));\n  }\n}',
+          'public class ExpenseMonitor {\n  public static void main(String[] args) {\n    double[] expenses = {120, 85, 140, 60}; double total = 0; double limit = 350;\n    for (int i = 0; i < expenses.length; i++) {\n      double expense = expenses[i];\n      total += expense;\n    }\n    System.out.println("Total expenses: PHP " + total);\n    System.out.println("Limit exceeded: " + (total > limit));\n  }\n}',
         ),
         mk(
           "Campus Services Final Report",
@@ -3663,7 +3972,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
           ],
           SK("ServicesFinalReport"),
-          'public class ServicesFinalReport {\n  public static void main(String[] args) {\n    double[] costs = {150, 275, 320}; double collected = 0;\n    for (int i = 0; i < costs.length; i++) {\n      double total = costs[i];\n      if (total < 300) total += 15;\n      collected += total;\n      System.out.println("Request " + (i + 1) + ": PHP " + total);\n    }\n    System.out.println("Collected: PHP " + collected);\n  }\n}',
+          'public class ServicesFinalReport {\n  public static void main(String[] args) {\n    double[] costs = {150, 275, 320}; double collected = 0;\n    for (int i = 0; i < costs.length; i++) {\n      double total = costs[i];\n      if (total < 300) {\n        double serviceFee = 15;\n        total = total + serviceFee;\n      }\n      collected += total;\n      System.out.println("Request " + (i + 1) + ": PHP " + total);\n    }\n    System.out.println("Collected: PHP " + collected);\n  }\n}',
         ),
       );
 
@@ -3677,14 +3986,14 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         const worlds = [
           {
             name: "Tidebound North",
-            icon: "🌊",
+            icon: "",
             theme: "water",
             bg: 1,
             hint: "Begin your journey in the glacial waters",
           },
           {
             name: "Cloud Temple Isles",
-            icon: "☁️",
+            icon: "",
             theme: "sky",
             bg: 2,
             hint: "Rise above the clouds and find your focus",
@@ -3692,28 +4001,28 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           {
             // Keep "World 3" label; use World 5 fire identity + artwork
             name: "Ember Coast",
-            icon: "🔥",
+            icon: "",
             theme: "fire",
             bg: 5,
             hint: "Forge your mastery in the final trials",
           },
           {
             name: "Stoneheart Citadel",
-            icon: "🪨",
+            icon: "",
             theme: "earth",
             bg: 4,
             hint: "Build strong foundations with data and methods",
           },
           {
             name: "Verdant Valley",
-            icon: "🌿",
+            icon: "",
             theme: "forest",
             bg: 3,
             hint: "Grow your skill through logic and repetition",
           },
           {
             name: "Stormforge Peaks",
-            icon: "⚡",
+            icon: "",
             theme: "lightning",
             bg: 6,
             hint: "Strike true through the storm of advanced challenges",
@@ -3732,13 +4041,13 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         if (typeof WORLD !== "undefined" && WORLD != null) {
           return labWorld(el, WORLD, worlds, worldWon, worldOpen, dn, cur);
         }
-        let h = `<div class="map-journey clean-map"><div class="map-hero"><div class="map-hero-top"><div class="map-compass">🧭</div><div><h1>Elemental Realms</h1><p>Enter a world to open its challenges. Clear a world to unlock the next.</p></div></div><div class="map-progress"><div class="bar"><i style="width:${(cnt / Math.max(1, LORD.length)) * 100}%"></i></div><b>${cnt} / ${LORD.length} cleared</b></div></div>`;
+        let h = `<div class="map-journey clean-map"><div class="map-hero"><div class="map-hero-top"><div class="map-compass"></div><div><h1>Elemental Realms</h1><p>Enter a world to open its challenges. Clear a world to unlock the next.</p></div></div><div class="map-progress"><div class="bar"><i style="width:${(cnt / Math.max(1, LORD.length)) * 100}%"></i></div><b>${cnt} / ${LORD.length} cleared</b></div></div>`;
         // Hexagon worlds only — no portal rail.
         h += `<div class="realm-stream realm-stream-solo">`;
         for (let w = 0; w < worldCount; w++) {
           const world = worlds[w] || {
             name: "Realm " + (w + 1),
-            icon: "✦",
+            icon: "",
             theme: "spirit",
             hint: "Continue your journey",
           };
@@ -3785,7 +4094,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
       function labWorld(el, w, worlds, worldWon, worldOpen, dn, cur) {
         const world = worlds[w] || {
           name: "Realm " + (w + 1),
-          icon: "✦",
+          icon: "",
           theme: "spirit",
           hint: "Continue your journey",
         };
@@ -3813,7 +4122,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
               : unlocked
                 ? "ready"
                 : "lock";
-          h += `<button type="button" class="world-chal ${state}" data-o="${i}" data-locked="${locked || !unlocked ? 1 : 0}"><span class="talisman ${state}"><span class="talisman-core">${done ? "✓" : n}</span></span><span class="chal-copy"><b>${esc(k.t)}</b><small>${esc(k.lv || "Challenge")}</small></span><span class="chal-go">${state === "lock" ? "⌂" : "›"}</span></button>`;
+          h += `<button type="button" class="world-chal ${state}" data-o="${i}" data-locked="${locked || !unlocked ? 1 : 0}"><span class="talisman ${state}"><span class="talisman-core">${n}</span></span><span class="chal-copy"><b>${esc(k.t)}</b><small>${esc(k.lv || "Challenge")}</small></span><span class="chal-go">${state === "lock" ? "⌂" : "›"}</span></button>`;
         });
         h += `</div></div>`;
         el.innerHTML = h;
@@ -3852,7 +4161,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           "Exam Score Summary",
           "ExamSummary",
           "Medium",
-          "Machine Problem: Exam Score Summary. A student earns scores of 78, 90, 66, and 86. Store the scores, calculate their average, count how many are passing (75 or higher), and print both results.",
+          "Machine Problem: Exam Score Summary. Store 78, 90, 66, and 86 in an int array named scores. Use an int variable total to add every score and an int variable passing to count scores that are 75 or higher. Use a loop with an index and braces. Calculate the average as a double by dividing total by scores.length. Print the average and passing count.",
           "Average score: 80.0\nPassing scores: 3",
           [
             [
@@ -3868,29 +4177,29 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Print both results", "", [/Average score:/, /Passing scores:/]],
           ],
           SK("ExamSummary"),
-          'public class ExamSummary {\n  public static void main(String[] args) {\n    int[] scores = {78, 90, 66, 86};\n    int total = 0, passing = 0;\n    for (int score : scores) { total += score; if (score >= 75) passing++; }\n    double average = (double) total / scores.length;\n    System.out.println("Average score: " + average);\n    System.out.println("Passing scores: " + passing);\n  }\n}',
+          'public class ExamSummary {\n  public static void main(String[] args) {\n    int[] scores = {78, 90, 66, 86};\n    int total = 0;\n    int passing = 0;\n    for (int i = 0; i < scores.length; i++) {\n      int score = scores[i];\n      total = total + score;\n      if (score >= 75) {\n        passing = passing + 1;\n      }\n    }\n    double average = (double) total / scores.length;\n    System.out.println("Average score: " + average);\n    System.out.println("Passing scores: " + passing);\n  }\n}',
         ),
         mk(
-          "Tiered Water Bill",
-          "WaterBill",
-          "Medium",
-          "Machine Problem: Tiered Water Bill. A household uses 18 cubic meters. The first 10 units cost PHP 12.00 each and every additional unit costs PHP 18.00. Calculate and print the bill.",
-          "Water bill: PHP 264.0",
+          "Rectangle Area",
+          "RectangleArea",
+          "Easy",
+          "Machine Problem: Rectangle Area. A rectangle has a length of 8 and a width of 5. In main, declare int variables named length and width and assign them 8 and 5. Multiply length by width and store the answer in a separate int variable named area. Print the result using the exact label Area: . Do not put the multiplication directly inside println; calculate it first and store it in area.",
+          "Area: 40",
           [
             [
-              "Set usage and start the base charge",
+              "Declare the rectangle dimensions",
               "",
-              [/int\s+usage\s*=\s*18/, /double\s+bill\s*=\s*10\s*\*\s*12/],
+              [/int\s+length\s*=\s*8\s*;/, /int\s+width\s*=\s*5\s*;/],
             ],
             [
-              "Add the charge for usage beyond the first tier",
+              "Calculate and store the area",
               "",
-              /usage\s*>\s*10[\s\S]*usage\s*-\s*10[\s\S]*18/,
+              /int\s+area\s*=\s*length\s*\*\s*width\s*;/,
             ],
-            ["Display the calculated bill", "", /Water bill:/],
+            ["Display the area", "", /Area:/],
           ],
-          SK("WaterBill"),
-          'public class WaterBill {\n  public static void main(String[] args) {\n    int usage = 18;\n    double bill = 10 * 12.0;\n    if (usage > 10) bill += (usage - 10) * 18.0;\n    System.out.println("Water bill: PHP " + bill);\n  }\n}',
+          SK("RectangleArea"),
+          'public class RectangleArea {\n  public static void main(String[] args) {\n    int length = 8;\n    int width = 5;\n    int area = length * width;\n    System.out.println("Area: " + area);\n  }\n}',
         ),
         mk(
           "Quiz Result Processor",
@@ -3915,41 +4224,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Print the score", "", /Correct answers:/],
           ],
           SK("QuizResults"),
-          'public class QuizResults {\n  public static void main(String[] args) {\n    String[] answers = {"A", "C", "B", "D"};\n    String[] key = {"A", "B", "B", "D"};\n    int correct = 0;\n    for (int i = 0; i < answers.length; i++) if (answers[i].equals(key[i])) correct++;\n    System.out.println("Correct answers: " + correct + " out of " + key.length);\n  }\n}',
-        ),
-        mk(
-          "Inventory Restock",
-          "InventoryRestock",
-          "Challenge",
-          "Machine Problem: Inventory Restock. A supply room has 12 notebooks and sells 5. Model the item with a protected stock count and an object method that records the sale. Print the remaining stock.",
-          "Notebooks remaining: 7",
-          [
-            [
-              "Define an item that protects its stock",
-              "",
-              [/class\s+StockItem\s*\{/, /private\s+int\s+stock/],
-            ],
-            [
-              "Initialize stock and implement a sale method",
-              "",
-              [
-                /StockItem\s*\(/,
-                /boolean\s+sell\s*\(/,
-                /stock\s*-=\s*quantity/,
-              ],
-            ],
-            [
-              "Sell five and report the remaining stock",
-              "",
-              [
-                /new\s+StockItem\s*\(\s*12/,
-                /sell\s*\(\s*5/,
-                /Notebooks remaining:/,
-              ],
-            ],
-          ],
-          SK("InventoryRestock"),
-          'public class InventoryRestock {\n  public static void main(String[] args) {\n    StockItem notebooks = new StockItem(12);\n    notebooks.sell(5);\n    System.out.println("Notebooks remaining: " + notebooks.getStock());\n  }\n}\nclass StockItem {\n  private int stock;\n  StockItem(int stock) { this.stock = stock; }\n  boolean sell(int quantity) { if (quantity <= 0 || quantity > stock) return false; stock -= quantity; return true; }\n  int getStock() { return stock; }\n}',
+                     'public class QuizResults {\n  public static void main(String[] args) {\n    String[] answers = {"A", "C", "B", "D"};\n    String[] key = {"A", "B", "B", "D"};\n    int correct = 0;\n    for (int i = 0; i < answers.length; i++) {\n      if (answers[i].equals(key[i])) {\n        correct = correct + 1;\n      }\n    }\n    System.out.println("Correct answers: " + correct + " out of " + key.length);\n  }\n}',
         ),
         mk(
           "Seat Reservation Counter",
@@ -3973,19 +4248,19 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
                 /for\s*\(\s*int/,
                 /for\s*\(\s*int/,
                 /if\s*\(\s*seats\s*\[/,
-                /reserved\+\+/,
+                /reserved\s*=\s*reserved\s*\+\s*1/,
               ],
             ],
             ["Print the reservation count", "", /Reserved seats:/],
           ],
           SK("SeatCounter"),
-          'public class SeatCounter {\n  public static void main(String[] args) {\n    boolean[][] seats = new boolean[2][3];\n    seats[1][2] = true;\n    int reserved = 0;\n    for (int row = 0; row < seats.length; row++) {\n      for (int seat = 0; seat < seats[row].length; seat++) {\n        if (seats[row][seat]) reserved++;\n      }\n    }\n    System.out.println("Reserved seats: " + reserved);\n  }\n}',
+                    'public class SeatCounter {\n  public static void main(String[] args) {\n    boolean[][] seats = new boolean[2][3];\n    seats[1][2] = true;\n    int reserved = 0;\n    for (int row = 0; row < seats.length; row++) {\n      for (int seat = 0; seat < seats[row].length; seat++) {\n        if (seats[row][seat]) {\n          reserved = reserved + 1;\n        }\n      }\n    }\n    System.out.println("Reserved seats: " + reserved);\n  }\n}',
         ),
         mk(
           "Parcel Shipping Cost",
           "ParcelCost",
           "Challenge",
-          "Machine Problem: Parcel Shipping Cost. A parcel weighs 2.5 kilograms. A courier charges a base fee of PHP 25.00 plus PHP 40.00 per kilogram. Create a reusable cost method and print the shipping price.",
+          "Machine Problem: Parcel Shipping Cost. A parcel weighs 2.5 kilograms. Create a static method named shippingCost with a double parameter named weight and a double return type. Inside the method, use double variables for the base fee (25.00), rate per kilogram (40.00), weight charge (weight multiplied by the rate), and total cost (base fee plus weight charge). Return total cost. In main, store 2.5 in a double variable, call shippingCost, store the returned double, and print the result.",
           "Shipping cost: PHP 125.0",
           [
             [
@@ -3996,7 +4271,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             [
               "Apply the base fee and per-kilogram rate",
               "",
-              /25\s*\+\s*weight\s*\*\s*40/,
+              [/baseFee\s*=\s*25/, /weightCharge\s*=\s*weight\s*\*\s*ratePerKilogram/, /totalCost\s*=\s*baseFee\s*\+\s*weightCharge/],
             ],
             [
               "Call the method and print the result",
@@ -4005,7 +4280,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
           ],
           SK("ParcelCost"),
-          'public class ParcelCost {\n  static double shippingCost(double weight) { return 25 + weight * 40; }\n  public static void main(String[] args) {\n    System.out.println("Shipping cost: PHP " + shippingCost(2.5));\n  }\n}',
+          'public class ParcelCost {\n  static double shippingCost(double weight) {\n    double baseFee = 25.0;\n    double ratePerKilogram = 40.0;\n    double weightCharge = weight * ratePerKilogram;\n    double totalCost = baseFee + weightCharge;\n    return totalCost;\n  }\n  public static void main(String[] args) {\n    double weight = 2.5;\n    double cost = shippingCost(weight);\n    System.out.println("Shipping cost: PHP " + cost);\n  }\n}',
         ),
         mk(
           "Study Streak Analyzer",
@@ -4032,7 +4307,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Report the longest streak", "", /Longest study streak:/],
           ],
           SK("StudyStreak"),
-          'public class StudyStreak {\n  public static void main(String[] args) {\n    boolean[] studied = {true, true, false, true, true, true, false};\n    int current = 0, longest = 0;\n    for (boolean day : studied) {\n      if (day) { current++; if (current > longest) longest = current; }\n      else current = 0;\n    }\n    System.out.println("Longest study streak: " + longest + " days");\n  }\n}',
+          'public class StudyStreak {\n  public static void main(String[] args) {\n    boolean[] studied = {true, true, false, true, true, true, false};\n    int current = 0, longest = 0;\n    for (int i = 0; i < studied.length; i++) {\n      boolean day = studied[i];\n      if (day) {\n        current = current + 1;\n        if (current > longest) {\n          longest = current;\n        }\n      } else {\n        current = 0;\n      }\n    }\n    System.out.println("Longest study streak: " + longest + " days");\n  }\n}',
         ),
       );
 
@@ -4085,7 +4360,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           i,
           id: item.f || item.t || String(i),
         }));
-        // Preserve original registration order for course-day lab links (D[]).
+        // Preserve original registration order for path-day lab links (D[]).
         window.ORIG_LAB_IDS = legacyIdByIndex.map((x) => x.id);
         LAB.forEach((item, i) => {
           if (!item._id) item._id = item.f || item.t || "lab-" + i;
@@ -4146,7 +4421,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         });
         return map;
       };
-      const resolveCourseLab = (oldIdx) => {
+      const resolvePathLab = (oldIdx) => {
         if (oldIdx == null || oldIdx < 0) return -1;
         const ids = window.ORIG_LAB_IDS || [];
         const id = ids[oldIdx];
@@ -4155,7 +4430,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         return map[id] != null ? map[id] : -1;
       };
 
-      /* ===== 30-DAY COURSE ===== */
+      /* ===== 30-DAY PATH ===== */
       const PACE = 1,
         DMS = 86400000;
       const WN = [
@@ -4226,7 +4501,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         save();
       };
       const dayDone = (i) => {
-        const lab = resolveCourseLab(D[i][5]);
+        const lab = resolvePathLab(D[i][5]);
         return C().l[i] && C().s[i] && (D[i][5] < 0 || lab < 0 || LD()[lab]);
       };
       const dayState = (i) =>
@@ -4294,8 +4569,8 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         clearTimeout(tt);
         tt = setTimeout(() => e.classList.remove("on"), 2000);
       }
-      function rCourse() {
-        const el = $("#course"),
+      function rPath() {
+        const el = $("#path"),
           n = D.length,
           dn = D.filter((d, i) => dayDone(i)).length;
         daysIn();
@@ -4307,26 +4582,26 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         const realms = [
           {
             name: "Sky Temple",
-            icon: "🌬️",
+            icon: "",
             hint: "First steps · variables and expressions",
           },
           {
             name: "Tidewater Crossing",
-            icon: "🌊",
+            icon: "",
             hint: "Decisions, patterns and steady flow",
           },
           {
             name: "Verdant Wilds",
-            icon: "🌿",
+            icon: "",
             hint: "Methods, arrays and exploration",
           },
           {
             name: "Ember Citadel",
-            icon: "🔥",
+            icon: "",
             hint: "Objects, design and the final trial",
           },
         ];
-        let h = `<div class="course-hero"><div class="course-hero-top"><div class="course-sigil">🧭</div><div><h1>Elemental Course</h1><p>Complete a quest to awaken the next one. No waiting between challenges.</p></div></div><div class="course-progress"><div class="bar"><i style="width:${(dn / n) * 100}%"></i></div><b>${dn} / ${n} cleared</b></div><div class="course-legend"><span>✦ Complete each quest to unlock the next</span><span>★ Earn up to three stars</span></div></div>`,
+        let h = `<div class="path-hero"><div class="path-hero-top"><div class="path-sigil"></div><div><h1>Elemental Path</h1><p>Complete a quest to awaken the next one. No waiting between challenges.</p></div></div><div class="path-progress"><div class="bar"><i style="width:${(dn / n) * 100}%"></i></div><b>${dn} / ${n} cleared</b></div><div class="path-legend"><span> Complete each quest to unlock the next</span><span> Earn up to three stars</span></div></div>`,
           w = -1;
         D.forEach((d, i) => {
           if (d[0] !== w) {
@@ -4337,7 +4612,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
                 (x, j) => x[0] === w && dayDone(j),
               ).length,
               total = D.filter((x) => x[0] === w).length;
-            h += `<section class="course-region r${w + 1}"><div class="course-region-head"><div class="course-element">${realm.icon}</div><div><small>ELEMENTAL REGION ${w + 1}</small><h2>${realm.name}</h2><p>${realm.hint}</p></div><span class="course-count">${doneInWeek}/${total}</span></div><div class="course-quests">`;
+            h += `<section class="path-region r${w + 1}"><div class="path-region-head"><div class="path-element">${realm.icon}</div><div><small>ELEMENTAL REGION ${w + 1}</small><h2>${realm.name}</h2><p>${realm.hint}</p></div><span class="path-count">${doneInWeek}/${total}</span></div><div class="path-quests">`;
           }
           const st = dayState(i),
             boss = isBoss(i),
@@ -4351,7 +4626,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
                     : String(i + 1),
             status =
               st === "done" ? "CLEARED" : st === "open" ? "READY" : "SEALED";
-          h += `<button class="course-quest ${st}${boss ? " boss" : ""}" data-d="${i}" aria-label="Challenge ${i + 1}: ${esc(d[1])}, ${status.toLowerCase()}"><span class="quest-rune">${mark}</span><span class="quest-copy"><small>${boss ? "BOSS TRIAL" : "QUEST " + String(i + 1).padStart(2, "0")} · ${status}</small><b>${esc(d[1])}</b><span class="stars">${"★".repeat(stars(i))}${"☆".repeat(3 - stars(i))}</span></span><span class="quest-arrow">${st === "lock" ? "⌑" : "›"}</span></button>`;
+          h += `<button class="path-quest ${st}${boss ? " boss" : ""}" data-d="${i}" aria-label="Challenge ${i + 1}: ${esc(d[1])}, ${status.toLowerCase()}"><span class="quest-rune">${mark}</span><span class="quest-copy"><small>${boss ? "BOSS TRIAL" : "QUEST " + String(i + 1).padStart(2, "0")} · ${status}</small><b>${esc(d[1])}</b><span class="stars">${"".repeat(stars(i))}${"".repeat(3 - stars(i))}</span></span><span class="quest-arrow">${st === "lock" ? "⌑" : "›"}</span></button>`;
         });
         h += `</div></section>`;
         el.innerHTML = h;
@@ -4368,11 +4643,11 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
                 return;
               }
               DAY = i;
-              rCourse();
+              rPath();
               $("main").scrollTop = 0;
             }),
         );
-        const o = el.querySelector(".course-quest.open");
+        const o = el.querySelector(".path-quest.open");
         o && o.scrollIntoView({ block: "center" });
         sync();
       }
@@ -4381,16 +4656,16 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         const i = DAY,
           d = D[i],
           ls = L[d[2]],
-          labIdx = resolveCourseLab(d[5]), lab = labIdx >= 0 ? LAB[labIdx] : null,
+          labIdx = resolvePathLab(d[5]), lab = labIdx >= 0 ? LAB[labIdx] : null,
           ds = C().l[i],
           qs = stars(i);
         el.innerHTML = `<div class="row sp"><button class=back id=bk>${ic("back")}Map</button><span class=mut>Day ${i + 1} of ${D.length}</span></div><h1>${esc(d[1])}</h1><p class=mut>${WN[d[0]]}</p>
 <div class=card><h2>${ic("book")} Lesson: ${ls[0]}</h2><p style="margin:8px 0;color:#e2e8ff">${ls[2]}</p><pre>${hl(ls[3])}</pre><button class="btn ${ds ? "alt" : ""}" style="width:100%;margin-top:10px" id=rd>${ds ? ic("check") + " Read. Tap to review again" : "I understand. Mark as read"}</button></div>
-<div class=card><h2>${ic("puzzle")} Quiz level ${"★".repeat(qs)}${"☆".repeat(3 - qs)}</h2><p class=mut style="margin:6px 0 10px">${d[4]} fill-the-code questions. You have 5 hearts and each wrong answer costs one.</p><button class=btn style="width:100%" id=qz>${qs ? "Play again" : "Start quiz"}</button></div>
+<div class=card><h2>${ic("puzzle")} Quiz level ${"".repeat(qs)}${"".repeat(3 - qs)}</h2><p class=mut style="margin:6px 0 10px">${d[4]} fill-the-code questions. You have 5 hearts and each wrong answer costs one.</p><button class=btn style="width:100%" id=qz>${qs ? "Play again" : "Start quiz"}</button></div>
 ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class=mut style="margin:6px 0 10px">${lab.sit}</p><button class=btn style="width:100%" id=lbn>${labIdx >= 0 && LD()[labIdx] ? ic("check") + " Done. Open again" : "Open in Code Lab"}</button></div>` : ""}`;
         $("#bk").onclick = () => {
           DAY = null;
-          rCourse();
+          rPath();
         };
         $("#rd").onclick = () => {
           C().l[i] = 1;
@@ -4441,7 +4716,7 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
           $("#xp").textContent = P.xp + " XP";
         }
         $("#quiz").innerHTML =
-          `<div class=card style="text-align:center"><div class=big>${lv != null ? "★".repeat(st) + "☆".repeat(3 - st) : S.ok + "/" + S.ids.length}</div><p class=mut>${lv != null ? "Level cleared! +" + (20 + st * 10) + " XP" : "solved on the first try"}</p></div><button class=btn id=again>${lv != null ? "Back to course" : "Back to practice"}</button><button class="btn alt" id=les>Open lessons</button>`;
+          `<div class=card style="text-align:center"><div class=big>${lv != null ? "".repeat(st) + "".repeat(3 - st) : S.ok + "/" + S.ids.length}</div><p class=mut>${lv != null ? "Level cleared! +" + (20 + st * 10) + " XP" : "solved on the first try"}</p></div><button class=btn id=again>${lv != null ? "Back to path" : "Back to practice"}</button><button class="btn alt" id=les>Open lessons</button>`;
         $("#again").onclick = () => go(S.from || "home");
         $("#les").onclick = () => go("learn");
       }
@@ -4479,7 +4754,7 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
           WORLD = null;
         }
         if (t != "learn") LESSON = null;
-        if (t != "course") DAY = null;
+        if (t != "path") DAY = null;
         if (t != "quiz") S = null;
         $$(".tab").forEach((x) => x.classList.toggle("on", x.id == t));
         $$("nav button").forEach((b) =>
@@ -4492,7 +4767,8 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
         $("main").scrollTop = 0;
         const m = {
           home: rHome,
-          course: rCourse,
+          illustrations: rIllustrations,
+          path: rPath,
           lab: rLab,
           learn: rLearn,
           prog: rProg,
@@ -4505,17 +4781,17 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
       $$("nav button").forEach(
         (b) =>
           (b.onclick = () => {
-            if (b.dataset.go == "course") DAY = null;
+            if (b.dataset.go == "path") DAY = null;
             go(b.dataset.go);
           }),
       );
       const layers = () => {
         let n = 0;
-        if (tab != "course") n++;
+        if (tab != "path") n++;
         if (tab == "quiz") n++;
         if (tab == "lab" && WORLD != null) n++;
         if (tab == "lab" && LB != null) n++;
-        if (tab == "course" && DAY != null) n++;
+        if (tab == "path" && DAY != null) n++;
         if (tab == "learn" && LESSON != null) n++;
         return n;
       };
@@ -4562,9 +4838,9 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
           sync();
           return;
         }
-        if (tab == "course" && DAY != null) {
+        if (tab == "path" && DAY != null) {
           DAY = null;
-          rCourse();
+          rPath();
           sync();
           return;
         }
@@ -4574,7 +4850,7 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
           sync();
           return;
         }
-        if (tab != "course") go("course");
+        if (tab != "illustrations") go("illustrations");
       }
       addEventListener("popstate", () => {
         if (skip) {
@@ -4696,7 +4972,7 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
           {
             q: "Branch keyword for conditions?",
             a: ["if"],
-            hint: "if (score >= 75)",
+            hint: "if (score >= 75) { ... }",
           },
           {
             q: "Keyword paired with if for the other branch?",
@@ -4964,19 +5240,19 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
               .join(" ");
             boardHtml += `<button type="button" class="${cls}" data-r="${r}" data-c="${c}" style="${sel ? "" : "--tile:" + hue}" aria-label="${t.ch}">${t.ch}</button>`;
           }
-        const hearts = (n) => "♥".repeat(n) + "♡".repeat(Math.max(0, 5 - n));
+        const hearts = (n) => "".repeat(n) + "".repeat(Math.max(0, 5 - n));
         const el = $("#worm");
         if (!el) return;
         el.innerHTML = `<div class="sw-wrap ${SW.anim}">
     <div class="sw-stage">
       <div class="sw-foe">
-        <div class="sw-portrait foe">👾</div>
+        <div class="sw-portrait foe"></div>
         <div class="sw-name">Rival Coder</div>
         <div class="sw-hearts foe-h">${hearts(SW.foeHp)}</div>
       </div>
       <div class="sw-vs">VS</div>
       <div class="sw-hero-unit">
-        <div class="sw-portrait you">🧙</div>
+        <div class="sw-portrait you"></div>
         <div class="sw-name">You</div>
         <div class="sw-hearts you-h">${hearts(SW.hp)}</div>
       </div>
@@ -5063,6 +5339,107 @@ ${lab ? `<div class=card><h2>${ic("code")} Code challenge: ${lab.t}</h2><p class
         if ($("#xp")) $("#xp").textContent = (P.xp || 0) + " XP";
       }
 
+      // Interactive Java fundamentals visual guide with synchronized line-by-line walkthroughs.
+      function rIllustrations() {
+        const topics = [
+          {id:"variables", title:"Variables & Data Types", sub:"Labeled storage containers", syntax:'int age = 18;\ndouble price = 49.50;\nString name = "Alex";\nboolean enrolled = true;', explain:"A variable is a named storage location. Its data type determines what kind of value it can hold.", real:"Think of four labeled containers. Each container stores one value, and its label tells you what belongs inside.", lines:["Declares an integer variable named age and stores the whole number 18.","Declares a double variable named price and stores a decimal number.","Declares a String variable named name and stores text inside quotation marks.","Declares a boolean variable named enrolled and stores the true value."]},
+          {id:"operators", title:"Operators", sub:"A calculator", syntax:'int total = 20 + 5;\nint change = 50 - total;\nboolean isEnough = 50 >= total;', explain:"Operators tell Java to calculate or compare values. The result can be stored in another variable.", real:"A cashier adds item prices, subtracts the total from the amount paid, and checks whether the payment is enough.", lines:["Declares total as an int. The plus operator adds 20 and 5, so total becomes 25.","Declares change as an int. The minus operator subtracts total from 50, so change becomes 25.","Declares isEnough as a boolean. The greater-than-or-equal operator checks whether 50 is at least total; the result is true or false."]},
+          {id:"conditions", title:"Conditionals", sub:"A branching decision sign", syntax:'String light = "GREEN";\nif (light.equals("GREEN")) {\n  System.out.println("Go");\n} else {\n  System.out.println("Stop");\n}\n\nint choice = 1;\nswitch (choice) {\n  case 1: System.out.println("Rice"); break;\n  default: System.out.println("Other");\n}', explain:"A conditional chooses which block of instructions should run. Use if/else for a true-or-false test and switch to select from matching cases.", real:"A road sign directs traffic down one path based on a condition. A menu kiosk selects an action based on the chosen menu number.", lines:["Declares a String variable and stores the text GREEN.","Checks whether light contains the text GREEN.","Prints Go when the condition is true.","Closes the if block and begins the alternative else branch.","Prints Stop when the if condition is false.","Closes the else block.","This blank line separates the if/else example from the switch example.","Declares choice as an int and stores the menu selection 1.","Starts a switch statement that checks the value of choice.","Runs this statement when choice equals 1, then break exits the switch.","Runs this statement when no case matches.","Closes the switch block."]},
+          {id:"loops", title:"Loops", sub:"A repeating track", syntax:'for (int i = 0; i < 5; i++) {\n  System.out.println(i);\n}\n\nint lap = 0;\nwhile (lap < 5) {\n  lap++;\n}', explain:"A loop repeats its body while its rule allows another iteration. A for loop groups setup, condition, and update in its header. A while loop checks its condition before each pass.", real:"A runner completes one lap at a time. The loop stops when the required number of laps has been reached.", lines:["Starts a for loop. It creates i at 0, continues while i is less than 5, and increases i after each pass.","Prints the current value of i during each iteration.","Closes the for loop body.","This blank line separates the for loop from the while loop example.","Declares lap as an int and initializes it to 0.","Starts a while loop that repeats as long as lap is less than 5.","Increases lap by 1 during each iteration. This update eventually makes the condition false.","Closes the while loop body."]},
+          {id:"arrays", title:"Arrays", sub:"Numbered storage lockers", syntax:'String[] lockers = {"Books", "Bag", "Keys"};\nSystem.out.println(lockers[0]);\nlockers[1] = "Laptop";', explain:"An array stores several values of the same data type under one variable name. Each item is accessed using an index that starts at 0.", real:"Imagine a row of numbered lockers. The number is the index, and each locker stores one value.", lines:["Creates a String array named lockers with three values. Their indexes are 0, 1, and 2.","Reads the value at index 0 and prints it. The first value is Books.","Replaces the value at index 1 with Laptop. The array now stores Laptop in its second position."]},
+          {id:"methods", title:"Methods", sub:"A vending machine", syntax:'static double calculateTotal(double price, int qty) {\n  return price * qty;\n}\n\nstatic void sayHello() {\n  System.out.println("Hello!");\n}', explain:"A method is a named block of reusable code. Parameters receive input values. A non-void method returns a value; a void method performs an action without returning a value.", real:"A vending machine receives inputs such as item price and quantity, performs a calculation, and provides a result.", lines:["Declares a static method named calculateTotal. It accepts a double price and an int qty, and its return type is double.","Multiplies price by qty and returns the calculated double value to the caller.","Closes the calculateTotal method.","This blank line separates the two method examples.","Declares a static method named sayHello. It has no parameters and returns void.","Prints Hello! when sayHello is called.","Closes the sayHello method."]}
+        ];
+        let active = "variables", activeLine = 0, lap = 0, arrayIndex = 0, operatorResult = 25;
+        const grid = document.getElementById("illustrationTopics");
+        const detail = document.getElementById("illustrationDetail");
+        if (!grid || !detail) return;
+        const svgFor = (id) => {
+          const common = 'fill="none" stroke="#9fe8f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+          if (id === "variables") return `<svg viewBox="0 0 520 150" role="img" aria-label="Four labeled variable containers"><g ${common}><rect x="18" y="28" width="112" height="92" rx="10"/><rect x="145" y="28" width="112" height="92" rx="10"/><rect x="272" y="28" width="112" height="92" rx="10"/><rect x="399" y="28" width="103" height="92" rx="10"/></g><g fill="#e7f7ff" font-size="15" text-anchor="middle" font-weight="700"><text x="74" y="52">int age</text><text x="201" y="52">double</text><text x="328" y="52">String</text><text x="450" y="52">boolean</text><text x="74" y="91" font-size="23">18</text><text x="201" y="91" font-size="21">49.50</text><text x="328" y="91" font-size="19">Alex</text><text x="450" y="91" font-size="19">true</text></g></svg>`;
+          if (id === "operators") return `<svg viewBox="0 0 520 150" role="img" aria-label="Calculator adding and subtracting values"><rect x="170" y="8" width="180" height="132" rx="15" fill="#102b46" stroke="#9fe8f5" stroke-width="3"/><rect x="190" y="24" width="140" height="30" rx="5" fill="#d9f5e8"/><text x="260" y="45" fill="#102b46" text-anchor="middle" font-size="19" font-weight="700">20 + 5 = 25</text><g fill="#173f5c" stroke="#9fe8f5" stroke-width="2"><rect x="190" y="67" width="38" height="27" rx="5"/><rect x="241" y="67" width="38" height="27" rx="5"/><rect x="292" y="67" width="38" height="27" rx="5"/><rect x="190" y="103" width="38" height="27" rx="5"/><rect x="241" y="103" width="38" height="27" rx="5"/><rect x="292" y="103" width="38" height="27" rx="5"/></g><g fill="#e7f7ff" font-size="17" text-anchor="middle"><text x="209" y="86">+</text><text x="260" y="86">−</text><text x="311" y="86">×</text><text x="209" y="122">÷</text><text x="260" y="122">≥</text><text x="311" y="122">=</text></g></svg>`;
+          if (id === "conditions") return `<svg viewBox="0 0 520 150" role="img" aria-label="A decision sign splitting into two paths"><path d="M260 18 V52 M260 52 L130 105 M260 52 L390 105" ${common}/><path d="M130 105 V125 M390 105 V125" ${common}/><rect x="185" y="5" width="150" height="38" rx="9" fill="#173f5c" stroke="#9fe8f5" stroke-width="2"/><text x="260" y="30" fill="#fff" text-anchor="middle" font-size="16">Condition?</text><rect x="55" y="105" width="150" height="38" rx="9" fill="#145c50" stroke="#86efac" stroke-width="2"/><rect x="315" y="105" width="150" height="38" rx="9" fill="#6b3030" stroke="#fca5a5" stroke-width="2"/><g fill="#fff" font-size="15" text-anchor="middle"><text x="130" y="130">True branch</text><text x="390" y="130">False branch</text></g></svg>`;
+          if (id === "loops") return `<svg viewBox="0 0 520 150" role="img" aria-label="A repeating loop track with numbered steps"><path d="M90 75 C90 18 430 18 430 75 C430 132 90 132 90 75" ${common}/><path d="M415 58 L430 75 L410 84" ${common}/><g fill="#173f5c" stroke="#9fe8f5" stroke-width="2"><circle cx="90" cy="75" r="22"/><circle cx="175" cy="35" r="22"/><circle cx="260" cy="35" r="22"/><circle cx="345" cy="35" r="22"/><circle cx="430" cy="75" r="22"/></g><g fill="#fff" font-size="17" font-weight="700" text-anchor="middle"><text x="90" y="81">1</text><text x="175" y="41">2</text><text x="260" y="41">3</text><text x="345" y="41">4</text><text x="430" y="81">5</text></g></svg>`;
+          if (id === "arrays") return `<svg viewBox="0 0 520 150" role="img" aria-label="Array represented by indexed lockers"><g fill="#173f5c" stroke="#9fe8f5" stroke-width="3"><rect x="28" y="35" width="105" height="80" rx="8"/><rect x="145" y="35" width="105" height="80" rx="8"/><rect x="262" y="35" width="105" height="80" rx="8"/><rect x="379" y="35" width="105" height="80" rx="8"/></g><g fill="#fff" font-size="15" text-anchor="middle"><text x="80" y="61">Index 0</text><text x="197" y="61">Index 1</text><text x="314" y="61">Index 2</text><text x="431" y="61">Index 3</text><text x="80" y="91">Books</text><text x="197" y="91">Bag</text><text x="314" y="91">Keys</text><text x="431" y="91">Laptop</text></g><path d="M80 20 V32" stroke="#fbbf24" stroke-width="3"/><path d="M72 27 L80 35 L88 27" stroke="#fbbf24" stroke-width="3" fill="none"/></svg>`;
+          return `<svg viewBox="0 0 520 150" role="img" aria-label="Method receives inputs and returns a result"><g fill="#173f5c" stroke="#9fe8f5" stroke-width="3"><rect x="20" y="38" width="112" height="70" rx="10"/><rect x="204" y="24" width="112" height="98" rx="12"/><rect x="388" y="38" width="112" height="70" rx="10"/></g><g fill="#fff" font-size="16" text-anchor="middle"><text x="76" y="66">Inputs</text><text x="76" y="89">price, qty</text><text x="260" y="62">Method</text><text x="260" y="86">price × qty</text><text x="444" y="66">Return</text><text x="444" y="89">total</text></g><g ${common}><path d="M135 73 H195 M185 65 L195 73 L185 81 M320 73 H380 M370 65 L380 73 L370 81"/></g></svg>`;
+        };
+        const stageFor = (id) => {
+          if (id === "variables") return `<div class="ill-storage"><div class="ill-box"><b>int age</b><strong id="illAge">18</strong></div><div class="ill-box"><b>double price</b><strong>49.50</strong></div><div class="ill-box"><b>String name</b><strong>Alex</strong></div><div class="ill-box"><b>boolean</b><strong>true</strong></div></div><div class="ill-controls"><button class="ill-control" id="ageDown">Decrease age</button><button class="ill-control" id="ageUp">Increase age</button></div><p class="mut" id="ageMessage">age stores a whole number because its type is int.</p>`;
+          if (id === "operators") return `<div style="font-size:30px;font-weight:900"><span>20</span> <span id="opSign">+</span> <span>5</span> = <span id="opResult">25</span></div><div class="ill-controls"><button class="ill-control" data-op="+">Add</button><button class="ill-control" data-op="-">Subtract</button><button class="ill-control" data-op="*">Multiply</button><button class="ill-control" data-op=">=">Compare</button></div><p class="mut">Select an operation to see its result.</p>`;
+          if (id === "conditions") return `<div class="ill-controls"><button class="ill-control" data-light="GREEN">Green signal</button><button class="ill-control" data-light="RED">Red signal</button><button class="ill-control" data-light="YELLOW">Yellow signal</button></div><h2 id="lightResult">Choose a signal</h2><p class="mut" id="lightRule">The selected value determines which branch runs.</p>`;
+          if (id === "loops") return `<div class="ill-track">${[1,2,3,4,5].map(n=>`<div class="ill-step ${n===lap?"active":""}">Lap ${n}</div>`).join("")}</div><h2 id="lapResult">Completed ${lap} of 5 laps</h2><div class="ill-controls"><button class="ill-control" id="nextLap">Run next iteration</button><button class="ill-control" id="resetLaps">Reset</button></div><p class="mut">Each click represents one pass through the loop body.</p>`;
+          if (id === "arrays") return `<div class="ill-track">${["Books","Bag","Keys","Laptop"].map((v,n)=>`<button class="ill-step ${n===arrayIndex?"active":""}" data-index="${n}">Index ${n}<br>${v}</button>`).join("")}</div><h2 id="arrayResult">lockers[${arrayIndex}] = ${["Books","Bag","Keys","Laptop"][arrayIndex]}</h2><p class="mut">Array indexes start at 0, not 1.</p>`;
+          return `<div class="ill-storage"><div class="ill-box"><b>Input price</b><strong>₱<span id="methodPrice">50</span></strong></div><div class="ill-box"><b>Input quantity</b><strong><span id="methodQty">3</span></strong></div><div class="ill-box"><b>Returned total</b><strong>₱<span id="methodTotal">150.00</span></strong></div></div><div class="ill-controls"><label class="mut">Price <input id="methodPriceInput" type="number" min="0" value="50" style="width:76px;padding:7px;border-radius:8px"></label><label class="mut">Quantity <input id="methodQtyInput" type="number" min="0" value="3" style="width:65px;padding:7px;border-radius:8px"></label><button class="ill-control" id="runMethod">Call method</button></div><p class="mut">The method receives price and quantity, multiplies them, and returns the total.</p>`;
+        };
+        const lineKind = (line, topic) => {
+          if (!line.trim()) return "Blank separator";
+          if (/^\s*}\s*else\b/.test(line)) return "Else branch";
+          if (/^\s*}/.test(line)) return "Closing brace";
+          if (/^\s*\{/.test(line)) return "Opening brace";
+          if (/^\s*(for|while)\s*\(/.test(line)) return "Loop header";
+          if (/^\s*(if|else if)\s*\(/.test(line)) return "Conditional header";
+          if (/^\s*else\b/.test(line)) return "Else branch";
+          if (/^\s*switch\s*\(/.test(line)) return "Switch selection";
+          if (/^\s*(case\b|default\s*:)/.test(line)) return "Switch case label";
+          if (/\breturn\b/.test(line)) return "Return statement";
+          if (/System\.out\.println/.test(line)) return "Output statement";
+          if (/\[[^\]]+\]/.test(line)) return /\[\s*\d+\s*\]/.test(line) ? "Array index access or assignment" : "Array declaration";
+          if (/^\s*static\b/.test(line)) return "Method signature";
+          if (/^\s*(int|double|String|boolean|char|long|float)\b/.test(line)) return "Variable declaration";
+          if (/[+*\/-]|>=|<=|==/.test(line)) return "Expression and operator";
+          return "Java statement";
+        };
+        const visualConnection = (topic) => ({
+          variables:"The highlighted statement maps to the labeled storage containers in the illustration.",
+          operators:"The highlighted statement maps to the calculator display and the selected arithmetic or comparison key.",
+          conditions:"The highlighted statement maps to the decision sign and the true, false, or selected switch branch.",
+          loops:"The highlighted statement maps to one step on the repeating track and shows how the loop advances or stops.",
+          arrays:"The highlighted statement maps to one numbered locker; the index identifies the exact array position.",
+          methods:"The highlighted statement maps to the method machine: inputs enter, the method processes them, and a result may be returned."
+        })[topic.id];
+        const describeLine = (line, index, topic) => {
+          if (topic.lines[index]) return topic.lines[index];
+          if (!line.trim()) return "This is a blank line used to separate related code sections and make the program easier to read.";
+          if (/^\s*\}/.test(line)) return "Closes the current code block. The closing brace must match an opening brace.";
+          if (/^\s*\{/.test(line)) return "Opens a code block. The statements inside belong to the structure immediately before this brace.";
+          if (/System\.out\.println/.test(line)) return "Prints the supplied value or message to the console, then moves to a new line.";
+          if (/\breturn\b/.test(line)) return "Returns the expression after return to the code that called this method. Its value must match the method's declared return type.";
+          if (/^\s*(for|while)\s*\(/.test(line)) return "This is a loop header. Java checks its condition to decide whether another iteration should run.";
+          if (/^\s*(if|else if)\s*\(/.test(line)) return "This conditional header evaluates a true-or-false expression before entering its block.";
+          if (/^\s*else\b/.test(line)) return "Begins the alternative branch that runs when the preceding if condition is false.";
+          if (/^\s*switch\s*\(/.test(line)) return "Starts a switch selection using the value inside the parentheses.";
+          if (/^\s*(case\b|default\s*:)/.test(line)) return "Marks a branch inside the switch statement. Java runs the matching case or the default branch.";
+          if (/\[[^\]]+\]/.test(line)) return "Uses square brackets to declare an array or access an element by its zero-based index.";
+          if (/\b(int|double|String|boolean|char|long|float)\b/.test(line)) return "Declares a variable or parameter. The data type tells Java what kind of value it can store.";
+          if (/\b(static|void)\b/.test(line)) return "Part of a method signature. It describes how the method can be called and what type it returns.";
+          return "This statement performs the operation shown in the code. Read the expression from left to right and identify its values and operator.";
+        };
+        const render = () => {
+          const topic = topics.find(t=>t.id===active);
+          const lines = topic.syntax.split("\n");
+          activeLine = Math.max(0, Math.min(activeLine, lines.length-1));
+          grid.innerHTML = topics.map(t=>`<button class="ill-topic ${t.id===active?"on":""}" data-topic="${t.id}"><b>${t.title}</b><small>${t.sub}</small></button>`).join("");
+          const numbered = lines.map((line,i)=>`<div class="ill-code-line ${i===activeLine?"active":""}" data-code-line="${i}"><span class="ill-line-no">${i+1}</span><code>${esc(line || " ")}</code></div>`).join("");
+          detail.innerHTML = `<div class="row sp"><h2>${topic.title}</h2><span class="mut">Interactive visual lesson</span></div><div class="ill-stage"><div class="ill-vector">${svgFor(active)}</div>${stageFor(active)}</div><h2>What it is</h2><p style="margin:5px 0 12px">${topic.explain}</p><h2>Real-life analogy</h2><p style="margin:5px 0 12px">${topic.real}</p><div class="ill-review card"><div class="row sp"><h2>Step through the Java code</h2><span class="mut">Line ${activeLine+1} of ${lines.length}</span></div><div class="ill-code-list">${numbered}</div><div class="ill-line-explanation"><b id="illLineTitle">${lineKind(lines[activeLine],topic)} — line ${activeLine+1}</b><p id="illLineText">${esc(describeLine(lines[activeLine],activeLine,topic))} ${esc(visualConnection(topic))}</p></div><div class="ill-controls"><button class="ill-control" id="illPrevious" ${activeLine===0?"disabled":""}>Previous</button><button class="ill-control" id="illNext" ${activeLine===lines.length-1?"disabled":""}>Next</button></div></div>`;
+          grid.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>{active=b.dataset.topic;activeLine=0;render();});
+          detail.querySelectorAll("[data-code-line]").forEach(el=>el.onclick=()=>{activeLine=Number(el.dataset.codeLine);render();});
+          detail.querySelector("#illPrevious").onclick=()=>{if(activeLine>0){activeLine--;render();}};
+          detail.querySelector("#illNext").onclick=()=>{if(activeLine<lines.length-1){activeLine++;render();}};
+          const activeCodeLine = detail.querySelector(".ill-code-line.active");
+          if (activeCodeLine) activeCodeLine.scrollIntoView({block:"nearest"});
+          if(active==="variables"){
+            let age=18; const update=()=>{detail.querySelector("#illAge").textContent=age;detail.querySelector("#ageMessage").textContent=`age = ${age}; Java stores this whole number in an int variable.`;};
+            detail.querySelector("#ageUp").onclick=()=>{age++;update();};detail.querySelector("#ageDown").onclick=()=>{age--;update();};
+          }
+          if(active==="operators") detail.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>{const op=b.dataset.op,a=20,c=5;operatorResult=op==="+"?a+c:op==="-"?a-c:op==="*"?a*c:a>=c;detail.querySelector("#opSign").textContent=op;detail.querySelector("#opResult").textContent=operatorResult;});
+          if(active==="conditions") detail.querySelectorAll("[data-light]").forEach(b=>b.onclick=()=>{const v=b.dataset.light;detail.querySelector("#lightResult").textContent=v==="GREEN"?"GO":v==="RED"?"STOP":"SLOW DOWN";detail.querySelector("#lightRule").textContent=`The ${v} branch was selected.`;});
+          if(active==="loops"){detail.querySelector("#nextLap").onclick=()=>{lap=lap>=5?0:lap+1;render();};detail.querySelector("#resetLaps").onclick=()=>{lap=0;render();};}
+          if(active==="arrays") detail.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>{arrayIndex=Number(b.dataset.index);render();});
+          if(active==="methods") detail.querySelector("#runMethod").onclick=()=>{const p=Math.max(0,Number(detail.querySelector("#methodPriceInput").value)||0),q=Math.max(0,Math.floor(Number(detail.querySelector("#methodQtyInput").value)||0));detail.querySelector("#methodPrice").textContent=p;detail.querySelector("#methodQty").textContent=q;detail.querySelector("#methodTotal").textContent=(p*q).toFixed(2);};
+        };
+        render();
+        const openPath = document.getElementById("openPath");
+        if(openPath) openPath.onclick=()=>go("path");
+      }
       // Java fundamentals reference library: topic grid + floating detail dialogs + draggable launcher
       (() => {
         const overlay = document.getElementById("libraryOverlay"),
