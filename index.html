@@ -93,6 +93,103 @@
       }
       /* Problem / Expected floating modals */
       .challenge-actions{align-items:center;gap:8px;flex-wrap:nowrap!important}
+      /* Top-left Full screen control above the editor */
+      #lab .lab-top-actions{
+        display:flex;align-items:center;justify-content:flex-start;
+        margin:2px 0 8px;gap:8px;
+      }
+      #lab .lab-top-actions .lab-fs-top,
+      #lab #btnFs.lab-fs-top{
+        display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+        min-height:36px;height:36px;padding:0 12px;margin:0;
+        border-radius:11px;border:1px solid #83b5dc88!important;
+        background:linear-gradient(145deg,#243c59,#1b2a43)!important;
+        color:#f1f7ff!important;font-weight:800;font-size:12px;
+        box-shadow:0 3px 0 #0a1220,0 0 10px #3d83c133,inset 0 1px 0 #ffffff22!important;
+        box-sizing:border-box;
+      }
+      #lab .lab-top-actions .lab-fs-top .i{width:16px;height:16px;flex:none}
+      #lab .lab-top-actions .lab-fs-top.on{
+        border-color:#a5edff!important;
+        box-shadow:0 0 12px #4ccaff44,0 3px 0 #0a1220,inset 0 1px 0 #ffffff33!important;
+      }
+      /* Consolidated solid bottom action bar (More, Hint, Problem, Expected, Run) */
+      #lab .challenge-actions{
+        display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
+        gap:6px!important;margin:8px 0 6px!important;width:100%;
+        box-sizing:border-box;
+      }
+      #lab .challenge-actions > *{
+        flex:1 1 0;min-width:0;margin:0!important;align-self:stretch!important;
+        box-sizing:border-box!important;
+      }
+      #lab .challenge-actions .challenge-more{flex:0 0 40px!important;width:40px!important}
+      #lab .challenge-actions .challenge-more summary,
+      #lab .challenge-actions > .btn,
+      #lab .challenge-actions > button{
+        min-height:40px!important;height:40px!important;max-height:40px!important;
+        padding:0 8px!important;margin:0!important;
+        border-radius:12px!important;font-size:12px!important;font-weight:800!important;
+        display:inline-flex!important;align-items:center!important;justify-content:center!important;
+        gap:5px!important;white-space:nowrap!important;border:1px solid transparent!important;
+        box-shadow:0 3px 0 #0a1220,0 0 10px #0004,inset 0 1px 0 #ffffff33!important;
+        color:#fff!important;text-shadow:0 1px 2px #0008;
+        box-sizing:border-box!important;line-height:1!important;
+        vertical-align:middle;
+      }
+      #lab .challenge-actions .challenge-more summary,
+      #lab .challenge-actions > .btn .i,
+      #lab .challenge-actions > button .i{
+        width:16px!important;height:16px!important;flex:none!important;
+        stroke:currentColor;fill:none;stroke-width:1.8;
+      }
+      #lab .challenge-actions .challenge-more summary{
+        width:40px!important;min-width:40px!important;max-width:40px!important;
+        background:linear-gradient(145deg,#64748b,#334155)!important;border-color:#94a3b8aa!important;
+        font-size:20px!important;line-height:1!important;
+      }
+      /* Kill older full-width / offset hint styles inside the bottom bar */
+      #lab .challenge-actions #hint.editor-hint,
+      #lab .challenge-actions .editor-hint{
+        min-width:40px!important;max-width:44px!important;width:40px!important;
+        flex:0 0 40px!important;
+        background:linear-gradient(135deg,#ffc94f,#d99022)!important;border-color:#ffe18b!important;
+        color:#261707!important;text-shadow:0 1px #ffffff55!important;
+        box-shadow:0 3px 0 #7b4a13,0 0 13px #ffc94f66,inset 0 1px 0 #fff7d0!important;
+        transform:none!important;position:relative!important;top:auto!important;
+      }
+      #lab .challenge-actions #btnProb{
+        background:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 55%,#4c1d95 100%)!important;
+        border-color:#c4b5fd!important;
+        color:#fff!important;
+      }
+      #lab .challenge-actions #btnOut{
+        background:linear-gradient(145deg,#2563eb,#1d4ed8)!important;
+        border-color:#93c5fd!important;
+        color:#fff!important;
+      }
+      #lab .challenge-actions #run{
+        flex:0 0 44px!important;min-width:44px!important;max-width:44px!important;width:44px!important;
+        background:linear-gradient(135deg,#22c55e,#16a34a 48%,#0d9488)!important;
+        border-color:#86efac!important;
+        box-shadow:0 3px 0 #14532d,0 0 15px #22c55e66,inset 0 1px 0 #ffffff55!important;
+      }
+      #lab .challenge-actions #run .run-label{display:none!important}
+      #lab .lab-panels{display:none!important}
+      @media(max-width:414px){
+        #lab .challenge-actions{gap:5px!important}
+        #lab .challenge-actions .challenge-more{flex:0 0 38px!important;width:38px!important}
+        #lab .challenge-actions .challenge-more summary,
+        #lab .challenge-actions > .btn,
+        #lab .challenge-actions > button{
+          min-height:40px!important;height:40px!important;max-height:40px!important;
+          padding:0 6px!important;font-size:11px!important;border-radius:11px!important;
+        }
+        #lab .challenge-actions .challenge-more summary{width:38px!important;min-width:38px!important;max-width:38px!important}
+        #lab .challenge-actions #hint.editor-hint{min-width:38px!important;max-width:38px!important;width:38px!important;flex:0 0 38px!important}
+        #lab .challenge-actions #run{min-width:42px!important;max-width:42px!important;width:42px!important;flex:0 0 42px!important}
+      }
+
       .challenge-more{position:relative;flex:0 0 auto}
       .challenge-more summary{list-style:none;display:grid;place-items:center;width:46px;height:44px;padding:0;font-size:27px;line-height:1;cursor:pointer;user-select:none;border:1px solid #aeb8c6!important;border-radius:12px!important;background:linear-gradient(135deg,#687384,#424b59)!important;color:#f5f7fa!important;box-shadow:0 3px 0 #252d38,0 0 13px #9aa7b833,inset 0 1px 0 #ffffff55!important}
       .challenge-more summary::-webkit-details-marker{display:none}
@@ -219,7 +316,7 @@
       .map-journey{display:flex;flex-direction:column;gap:14px;padding-bottom:14px}
       .map-hero{position:relative;overflow:hidden;padding:18px;border:1px solid #ffffff2c;border-radius:22px;background:linear-gradient(115deg,#163d50,#29245b 55%,#5a2873);box-shadow:inset 0 1px 0 #ffffff24,0 14px 38px #0007}
       .map-hero:before,.map-hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.map-hero:before{width:190px;height:190px;right:-40px;top:-112px;background:#22d3ee24}.map-hero:after{width:125px;height:125px;right:68px;bottom:-100px;background:#fb718522}
-      .map-hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px}.map-compass{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#fbbf24,#fb7185);font-size:24px;box-shadow:0 7px 18px #0005,inset 0 1px 0 #ffffff88}.map-hero h1{font-size:23px}.map-hero p{margin-top:3px;color:#d8defb;font-size:12px}.map-progress{position:relative;z-index:1;margin-top:13px;display:flex;align-items:center;gap:10px}.map-progress .bar{flex:1;margin:0;background:#ffffff28;height:8px}.map-progress .bar i{background:linear-gradient(90deg,#34d399,#a3e635,#fbbf24);border-radius:10px}.map-progress b{font-size:12px;white-space:nowrap}
+      .map-hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:14px}.map-compass{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:#061820 center/cover no-repeat;background-image:url("portal.png"),radial-gradient(circle at 50% 40%,#22d3eecc,#0ea5e9aa 42%,#0a1220 78%);font-size:24px;box-shadow:0 7px 18px #0005,0 0 20px #22d3ee77,inset 0 1px 0 #ffffff88;border:1.5px solid #67e8f9aa;overflow:hidden;filter:saturate(1.85) contrast(1.12) brightness(1.08)}.map-hero-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.map-hero h1{font-size:20px;line-height:1.15}.map-hero p{margin:0;color:#d8defb;font-size:12px;line-height:1.35}.map-progress{position:relative;z-index:1;margin-top:6px;display:flex;align-items:center;gap:10px}.map-progress .bar{flex:1;margin:0;background:#ffffff28;height:7px}.map-progress .bar i{background:linear-gradient(90deg,#34d399,#a3e635,#fbbf24);border-radius:10px}.map-progress b{font-size:11px;white-space:nowrap}
       .map-world{--world-a:#17674e;--world-b:#23a577;--world-c:#b6f3a5;position:relative;overflow:hidden;padding:10px 8px 8px;margin:0 auto 8px;width:min(100%,340px);
       border:1.5px solid #ffffff2c;border-radius:0;
       clip-path:polygon(8% 0%,92% 0%,100% 18%,100% 82%,92% 100%,8% 100%,0% 82%,0% 18%);
@@ -233,8 +330,8 @@
       @keyframes avatar-node-pulse{50%{box-shadow:0 0 0 8px #fbbf2430,0 6px 18px #020617a8,inset 0 2px 0 #ffffffa8}}@keyframes avatar-hop{50%{transform:translateY(-4px) rotate(4deg)}}
       /* Majestic challenge map: stronger realm depth, glowing route, and rune-like milestones. */
       .map-journey{gap:18px;padding:10px;background:linear-gradient(145deg,#071522ee,#100b22ed 55%,#061b2bee);box-shadow:inset 0 1px 0 #ffffff2a,0 18px 46px #0008}
-      .map-hero{padding:20px;border-color:#f4e8c466;background:linear-gradient(115deg,#071928dd,#202052d9 55%,#4b1e50d9);box-shadow:inset 0 1px 0 #ffffff35,0 18px 44px #0009,0 0 30px #7c5cff25}
-      .map-compass{width:56px;height:56px;border-radius:19px;font-size:27px;box-shadow:0 8px 24px #0007,0 0 28px #fbbf2440,inset 0 2px 0 #ffffffaa}
+      .map-hero{padding:14px 16px;border-color:#f4e8c466;background:linear-gradient(115deg,#071928dd,#202052d9 55%,#4b1e50d9);box-shadow:inset 0 1px 0 #ffffff35,0 18px 44px #0009,0 0 30px #7c5cff25}
+      .map-compass{width:60px;height:60px;border-radius:18px;font-size:27px;background:#061820 center/cover no-repeat;background-image:url("portal.png"),radial-gradient(circle at 50% 40%,#22d3eecc,#0ea5e9aa 42%,#0a1220 78%);box-shadow:0 8px 24px #0007,0 0 24px #22d3ee88,inset 0 2px 0 #ffffffaa;border:1.5px solid #67e8f9aa;overflow:hidden;filter:saturate(1.85) contrast(1.12) brightness(1.08)}
       .map-hero h1{letter-spacing:.01em;text-shadow:0 2px 14px #000c}.map-hero p{color:#e9edff}
       .map-world{padding:10px 8px 8px;border-width:1.5px;box-shadow:inset 0 1px 0 #ffffff35,0 12px 28px #0008,0 0 18px #22d3ee22}
       .map-world:nth-of-type(odd){transform:translateX(1px)}.map-world:nth-of-type(even){transform:translateX(-1px)}
@@ -399,9 +496,10 @@
         .quest-copy b{font-size:12px}
         .quest-state{font-size:9px}
         .map-journey{padding:6px;gap:12px}
-        .map-hero{padding:13px}
-        .map-compass{width:44px;height:44px;font-size:22px}
-        .map-hero h1{font-size:20px}
+        .map-hero{padding:12px}
+        .map-compass{width:48px;height:48px;font-size:22px}
+        .map-hero h1{font-size:18px}
+        .map-hero p{font-size:11px}
         .map-world{padding:9px 6px}
         .map-world-head{gap:7px;margin:0 2px 6px}
         .map-world-icon{width:34px;height:34px;font-size:19px}
@@ -624,18 +722,56 @@
       #lab:has(.ide) .ed{background:rgba(2,4,10,.42)!important}
       #lab:has(.ide) .gut{background:#050814!important;color:#a4b8ef!important;border-right:1px solid #8bdcff22}
       #lab:has(.ide) .ftab{background:linear-gradient(180deg,#101b35f5,#070c1bf5)!important;border-bottom:1px solid #62dcff65!important}
-      #lab:has(.ide) .tb,#lab:has(.ide) .keys button{
-        color:#f3f7ff!important;background:linear-gradient(145deg,#243353,#141d36)!important;
-        border:1px solid #9cbcff75!important;border-radius:11px!important;
-        box-shadow:0 3px 0 #070b18,0 0 10px #4f8cff22,inset 0 1px 0 #ffffff30!important;
-        text-shadow:0 1px 2px #0008;transition:transform .13s,box-shadow .13s,border-color .13s,filter .13s;
+      /* Editor toolbar + key strip: match Full screen solid filled style */
+      #lab .ftab .tb,
+      #lab:has(.ide) .tb,
+      #lab:has(.ide) .keys button{
+        color:#f1f7ff!important;
+        background:linear-gradient(145deg,#243c59,#1b2a43)!important;
+        border:1px solid #83b5dc88!important;
+        border-radius:11px!important;
+        box-shadow:0 3px 0 #0a1220,0 0 10px #3d83c133,inset 0 1px 0 #ffffff22!important;
+        text-shadow:0 1px 2px #0008;
+        transition:transform .13s,box-shadow .13s,border-color .13s,filter .13s;
+        font-weight:800!important;
       }
-      #lab:has(.ide) .tb{padding:7px 10px!important;min-height:34px}
+      #lab .ftab .tb,
+      #lab:has(.ide) .tb{
+        padding:0 10px!important;min-height:36px!important;height:36px!important;
+        display:inline-flex!important;align-items:center!important;justify-content:center!important;
+        gap:5px!important;box-sizing:border-box!important;
+      }
+      #lab .ftab .tb .i,
+      #lab:has(.ide) .tb .i{width:16px;height:16px;flex:none}
+      #lab .ftab #zv{
+        min-width:34px!important;padding:0 4px!important;
+        color:#c9e8ff!important;font-weight:800!important;font-size:12px!important;
+      }
       #lab:has(.ide) .keys button{min-height:37px;min-width:40px;padding:8px 11px!important;font-size:15px!important}
-      #lab:has(.ide) .tb:hover,#lab:has(.ide) .keys button:hover{border-color:#a5f3fc!important;box-shadow:0 3px 0 #070b18,0 0 16px #22d3ee55,inset 0 1px 0 #ffffff45!important;filter:brightness(1.13)}
-      #lab:has(.ide) .tb:active,#lab:has(.ide) .keys button:active{transform:translateY(1px) scale(.96);box-shadow:0 1px 0 #070b18,0 0 18px #22d3ee75,inset 0 1px 0 #ffffff55!important}
-      #lab:has(.ide) .tb.on{background:linear-gradient(135deg,#8255f8,#287cf9 58%,#16b9d4)!important;border-color:#b8f5ff!important;box-shadow:0 0 15px #22d3ee55,inset 0 1px 0 #ffffff55!important}
-      @media(max-width:600px){#lab:has(.ide) .tb{padding:6px 8px!important;min-height:32px}#lab:has(.ide) .keys button{min-height:35px;padding:7px 9px!important}}
+      #lab .ftab .tb:hover,
+      #lab:has(.ide) .tb:hover,
+      #lab:has(.ide) .keys button:hover{
+        border-color:#a5f3fc!important;
+        box-shadow:0 3px 0 #0a1220,0 0 16px #22d3ee55,inset 0 1px 0 #ffffff45!important;
+        filter:brightness(1.12);
+      }
+      #lab .ftab .tb:active,
+      #lab:has(.ide) .tb:active,
+      #lab:has(.ide) .keys button:active{
+        transform:translateY(1px) scale(.97);
+        box-shadow:0 1px 0 #0a1220,0 0 14px #22d3ee66,inset 0 1px 0 #ffffff55!important;
+      }
+      #lab .ftab .tb.on,
+      #lab:has(.ide) .tb.on{
+        background:linear-gradient(135deg,#8255f8,#287cf9 58%,#16b9d4)!important;
+        border-color:#b8f5ff!important;
+        box-shadow:0 0 15px #22d3ee55,inset 0 1px 0 #ffffff55!important;
+      }
+      @media(max-width:600px){
+        #lab .ftab .tb,
+        #lab:has(.ide) .tb{padding:0 8px!important;min-height:34px!important;height:34px!important}
+        #lab:has(.ide) .keys button{min-height:35px;padding:7px 9px!important}
+      }
 
 
       /* Library topics as compact grid buttons; full content opens in its own modal. */
@@ -667,7 +803,12 @@
 
       /* VS Code-inspired editor: lighter navy surface, subtle artwork, indentation guides and syntax colors */
       #lab .ide{background:linear-gradient(180deg,#182333cc,#131c2ad9 75%,#182333d9),url("codelab-world.png") center/cover!important;border-color:#526b89!important;box-shadow:0 0 0 1px #ffffff08,0 10px 35px #0005!important}
-      #lab .ftab{background:#202c3b!important;border-bottom:1px solid #40556b!important;color:#d9e7f5!important}
+      #lab .ftab{
+        background:#202c3b!important;border-bottom:1px solid #40556b!important;color:#d9e7f5!important;
+        display:flex!important;align-items:center!important;gap:6px!important;
+        padding:8px 10px!important;flex-wrap:nowrap!important;
+      }
+      #lab .ftab > b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
       #lab .ed{position:relative!important;background:rgba(20,29,42,.48)!important}
       #lab textarea.src{position:relative!important;z-index:2;background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:#f2f7ff!important;text-shadow:none!important;backdrop-filter:none!important;}
       #lab textarea.src::selection{background:#4f83bf88!important}
@@ -913,14 +1054,24 @@
         clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
         -webkit-clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
         color:#f1f5ff;position:relative;overflow:hidden;
-        background:linear-gradient(160deg,#0c1a28cc,#0a1020e0 70%),var(--world-bg,none) center/cover no-repeat,linear-gradient(160deg,#1a3a55,#0f1a30)
+        /* Image first, then readable gradient overlay; solid theme fallback never blanks */
+        background-color:#12324a;
+        background-image:var(--world-bg,none),linear-gradient(160deg,#1a4a66,#0f1a30 70%);
+        background-size:cover,cover;
+        background-position:center,center;
+        background-repeat:no-repeat,no-repeat;
       }
-      .realm-card.water .realm-hex-face{background:linear-gradient(160deg,#0e749099,#0f172add),var(--world-bg) center/cover no-repeat;box-shadow:0 0 0 2px #22d3ee,0 0 18px #22d3ee88,0 0 36px #22d3ee44,inset 0 0 0 1px #67e8f966}
-      .realm-card.sky .realm-hex-face{background:linear-gradient(160deg,#3b82f699,#0f172add),var(--world-bg) center/cover no-repeat;box-shadow:0 0 0 2px #60a5fa,0 0 18px #60a5fa88,0 0 36px #3b82f644,inset 0 0 0 1px #93c5fd66}
-      .realm-card.forest .realm-hex-face{background:linear-gradient(160deg,#05966999,#0f172add),var(--world-bg) center/cover no-repeat;box-shadow:0 0 0 2px #34d399,0 0 18px #34d39988,0 0 36px #10b98144,inset 0 0 0 1px #6ee7b766}
-      .realm-card.earth .realm-hex-face{background:linear-gradient(160deg,#65a30d99,#0f172add),var(--world-bg) center/cover no-repeat;box-shadow:0 0 0 2px #a3e635,0 0 18px #a3e63588,0 0 36px #84cc1644,inset 0 0 0 1px #d9f99d66}
-      .realm-card.fire .realm-hex-face{background:linear-gradient(160deg,#f9731699,#0f172add),var(--world-bg) center/cover no-repeat;box-shadow:0 0 0 2px #fb923c,0 0 18px #f9731688,0 0 36px #ef444444,inset 0 0 0 1px #fdba7466}
-      .realm-card.lightning .realm-hex-face{background:linear-gradient(160deg,#a78bfa99,#1e1b4bdd),var(--world-bg) center/cover no-repeat;box-shadow:0 0 0 2px #c4b5fd,0 0 18px #a78bfa99,0 0 36px #8b5cf666,inset 0 0 0 1px #e9d5ff66}
+      .realm-hex-face:before{
+        content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+        background:linear-gradient(160deg,rgba(12,26,40,.42),rgba(10,16,32,.62) 70%);
+      }
+      .realm-hex-face > *{position:relative;z-index:1}
+      .realm-card.water .realm-hex-face{background-color:#0b4a62;background-image:var(--world-bg,none),linear-gradient(160deg,#0e7490,#0f172a 78%);box-shadow:0 0 0 2px #22d3ee,0 0 18px #22d3ee88,0 0 36px #22d3ee44,inset 0 0 0 1px #67e8f966}
+      .realm-card.sky .realm-hex-face{background-color:#1e3a6e;background-image:var(--world-bg,none),linear-gradient(160deg,#3b82f6,#0f172a 78%);box-shadow:0 0 0 2px #60a5fa,0 0 18px #60a5fa88,0 0 36px #3b82f644,inset 0 0 0 1px #93c5fd66}
+      .realm-card.forest .realm-hex-face{background-color:#0a4a3a;background-image:var(--world-bg,none),linear-gradient(160deg,#059669,#0f172a 78%);box-shadow:0 0 0 2px #34d399,0 0 18px #34d39988,0 0 36px #10b98144,inset 0 0 0 1px #6ee7b766}
+      .realm-card.earth .realm-hex-face{background-color:#3a5218;background-image:var(--world-bg,none),linear-gradient(160deg,#65a30d,#0f172a 78%);box-shadow:0 0 0 2px #a3e635,0 0 18px #a3e63588,0 0 36px #84cc1644,inset 0 0 0 1px #d9f99d66}
+      .realm-card.fire .realm-hex-face{background-color:#6a3010;background-image:var(--world-bg,none),linear-gradient(160deg,#f97316,#0f172a 78%);box-shadow:0 0 0 2px #fb923c,0 0 18px #f9731688,0 0 36px #ef444444,inset 0 0 0 1px #fdba7466}
+      .realm-card.lightning .realm-hex-face{background-color:#3a2a6e;background-image:var(--world-bg,none),linear-gradient(160deg,#a78bfa,#1e1b4b 78%);box-shadow:0 0 0 2px #c4b5fd,0 0 18px #a78bfa99,0 0 36px #8b5cf666,inset 0 0 0 1px #e9d5ff66}
       .realm-card.cleared .realm-hex-face{box-shadow:0 0 0 2px #34d399,0 0 22px #34d39988,inset 0 0 0 2px #34d399aa}
       .realm-card.active .realm-hex-face{box-shadow:0 0 0 2px #fbbf24,0 0 24px #fbbf24aa,inset 0 0 0 2px #fbbf24aa}
       .realm-card.locked .realm-hex-face{filter:saturate(.25) brightness(.55);box-shadow:0 0 0 2px #64748b66,0 0 10px #0008}
@@ -1161,7 +1312,42 @@
       #lab .lab-panels #btnOut:active{transform:translateY(1px);filter:brightness(.96)}
 
 </style>
-  </head>
+  
+<style id="world-background-visibility-update">
+  /* Keep world artwork visible while keeping labels readable. */
+  .realm-hex-face:before {
+    background: linear-gradient(160deg, rgba(5,16,30,.14), rgba(5,12,26,.30) 72%) !important;
+  }
+  .realm-hex-face .realm-title,
+  .realm-hex-face .realm-name,
+  .realm-hex-face .realm-score {
+    text-shadow: 0 2px 5px rgba(0,0,0,.98), 0 0 10px rgba(0,0,0,.9) !important;
+  }
+  .world-screen {
+    background-image: linear-gradient(180deg, rgba(5,10,20,.20), rgba(7,11,24,.34) 55%, rgba(5,10,20,.48)), var(--world-bg, none) !important;
+    background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;
+  }
+  .world-screen-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    background-image: linear-gradient(115deg, rgba(7,18,35,.38), rgba(19,20,48,.48)), var(--world-bg, none) !important;
+    background-size: cover !important; background-position: center !important;
+    border-color: rgba(210,235,255,.42) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .world-screen-hero h1, .world-screen-hero p, .world-screen-hero .map-progress b {
+    position: relative; z-index: 1; color: #fff !important;
+    text-shadow: 0 2px 5px rgba(0,0,0,.98), 0 0 12px rgba(0,0,0,.85) !important;
+  }
+  .world-screen-icon {
+    flex: 0 0 48px; background-color: rgba(8,18,35,.22) !important;
+    background-image: var(--world-bg, none) !important; background-size: cover !important;
+    background-position: center !important; background-repeat: no-repeat !important;
+    border: 1px solid rgba(220,240,255,.58);
+    box-shadow: 0 3px 12px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.12);
+    filter: brightness(1.16) saturate(1.12);
+  }
+</style>
+</head>
   <body>
     
     <section class="about-overlay" id="aboutOverlay" aria-hidden="true">
@@ -1490,7 +1676,8 @@ for (int i = 0; i < mealNames.length; i++) {
           "A public static method belongs to the class and can be called without creating an object. It is ideal for pure calculations such as totals or discounts. Parameters receive input; the return type describes what comes back (or void if nothing is returned).\n\nSyntax: public static returnType name(paramType param) { body; return value; }\n\nWatch out: mismatched return type; forgetting return; wrong argument count.",
           `public class CampusEatsOrder {
   public static double calculateTotal(double price, int quantity) {
-    return price * quantity;
+    double total = price * quantity;
+    return total;
   }
   public static void main(String[] args) {
     String itemName = "Siomai Rice";
@@ -1930,7 +2117,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
             ["Call the method and print the receipt", "double total = calculateTotal(price, quantity); then print Item, Quantity and Total Amount.", [/calculateTotal\s*\(/, /Total Amount:/]],
           ],
           start: "public class CampusEatsOrder {\n  // STEP 2: write public static double calculateTotal(...)\n\n  public static void main(String[] args) {\n    // STEP 1: declare variables\n    // STEP 3: call calculateTotal and print\n\n  }\n}",
-          sol: 'public class CampusEatsOrder {\n  public static double calculateTotal(double price, int quantity) {\n    return price * quantity;\n  }\n  public static void main(String[] args) {\n    String itemName = "Siomai Rice";\n    double price = 50.00;\n    int quantity = 3;\n    double total = calculateTotal(price, quantity);\n    System.out.println("--- CampusEats Receipt ---");\n    System.out.println("Item: " + itemName);\n    System.out.println("Quantity: " + quantity);\n    System.out.println("Total Amount: PHP " + total);\n  }\n}',
+          sol: 'public class CampusEatsOrder {\n  public static double calculateTotal(double price, int quantity) {\n    double total = price * quantity;\n    return total;\n  }\n  public static void main(String[] args) {\n    String itemName = "Siomai Rice";\n    double price = 50.00;\n    int quantity = 3;\n    double total = calculateTotal(price, quantity);\n    System.out.println("--- CampusEats Receipt ---");\n    System.out.println("Item: " + itemName);\n    System.out.println("Quantity: " + quantity);\n    System.out.println("Total Amount: PHP " + total);\n  }\n}',
         },
         {
           t: "Conditionals & Discount Calculator",
@@ -2263,10 +2450,8 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
         }
         const k = LAB[LB];
         el.innerHTML = `<div class="row sp"><button class=back id=lb>${ic("back")}All tasks</button><span class=mut>Task ${LB + 1} of ${LAB.length}</span></div><h1>${k.t}</h1>
-<div class="lab-panels">
-  <button type="button" class="tb" id="btnProb">${ic("book")} Problem</button>
-  ${k.out != "@" ? `<button type="button" class="tb" id="btnOut">${ic("list")} Expected output</button>` : ""}
-  <button type="button" class="tb" id="btnFs">${ic("expand")} Full screen</button>
+<div class="lab-top-actions">
+  <button type="button" class="tb lab-fs-top" id="btnFs" title="Full screen" aria-label="Full screen">${ic("expand")} Full screen</button>
 </div>
 <div class=ide id=ide>
   <div class=ftab>
@@ -2277,16 +2462,15 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
     <button class=tb id=wr>${ic("wrap")} Wrap</button>
     <button class="tb hist" id=undo title="Undo" aria-label="Undo">${ic("reset")}</button>
     <button class="tb hist" id=redo title="Redo" aria-label="Redo"><svg class="i" viewBox="0 0 24 24" style="transform:scaleX(-1)">${ICONS.reset}</svg></button>
-    <button class=tb id=ex title="Full screen">${ic("expand")}</button>
   </div>
   <div class=ed><div class=gut id=gut></div><textarea class=src id=src wrap=off spellcheck=false autocapitalize=off autocomplete=off autocorrect=off></textarea></div>
   <div class="lab-fs-bar">
-    <button type="button" class="tb" id="fsProb">${ic("book")} Problem</button>
-    ${k.out != "@" ? `<button type="button" class="tb" id="fsOut">${ic("list")} Expected</button>` : ""}
+    <button type="button" class="tb" id="fsProb">${ic("question")} Prob</button>
+    ${k.out != "@" ? `<button type="button" class="tb" id="fsOut">${ic("terminal")} Expctd</button>` : ""}
     <button type="button" class="tb" id="fsClose" style="margin-left:auto">${ic("x")} Exit full screen</button>
   </div>
 </div>
-<div class="row challenge-actions"><details class="challenge-more"><summary class="btn alt" aria-label="More challenge actions" title="More actions"><span aria-hidden="true">⋯</span></summary><div class="challenge-more-menu"><button type="button" class="btn alt" id="rst">${ic("reset")} Reset challenge</button><button type="button" class="btn alt" id="sol">${ic("book")} Run solution</button><button type="button" class="btn alt" id="reviewCode">${ic("book")} Review Code</button></div></details><button class="btn alt editor-hint" id=hint title="Hint" aria-label="Hint">${ic("bulb")}</button><button class=btn style="flex:1" id=run>${ic("play")} Run</button></div>
+<div class="row challenge-actions"><button class="btn" id="run" title="Run" aria-label="Run">${ic("play")}</button><button class="btn alt editor-hint" id="hint" title="Hint" aria-label="Hint">${ic("bulb")}</button><details class="challenge-more"><summary class="btn alt" aria-label="More challenge actions" title="More actions"><span aria-hidden="true">⋯</span></summary><div class="challenge-more-menu"><button type="button" class="btn alt" id="rst">${ic("reset")} Reset challenge</button><button type="button" class="btn alt" id="sol">${ic("book")} Run solution</button><button type="button" class="btn alt" id="reviewCode">${ic("book")} Review Code</button></div></details><button type="button" class="btn" id="btnProb">${ic("question")} Prob</button>${k.out != "@" ? `<button type="button" class="btn" id="btnOut">${ic("terminal")} Expctd</button>` : ""}</div>
 <div class=cons id=cons>Press Run to check your code.</div>
 <p class=mut>Code Lab checks your code and shows the expected output. It is not a real Java compiler. To run it for real, paste the same code into JVDroid.</p>
 <div class="lab-modal-backdrop" id="modalProb" role="dialog" aria-modal="true" aria-label="Problem statement">
@@ -2500,8 +2684,8 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           ide.classList.toggle("fullscreen", on);
           ide.classList.toggle("big", on);
           document.body.classList.toggle("ide-fs-open", on);
-          $("#ex").classList.toggle("on", on);
-          if ($("#btnFs")) $("#btnFs").classList.toggle("on", on);
+          const fsBtn = $("#btnFsBottom") || $("#btnFs") || $("#ex");
+          if (fsBtn) fsBtn.classList.toggle("on", !!on);
           if (on) {
             try {
               if (!history.state || !history.state.labFs) {
@@ -2527,10 +2711,10 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           if (!ideEl || !ideEl.classList.contains("fullscreen")) return false;
           ideEl.classList.remove("fullscreen", "big");
           document.body.classList.remove("ide-fs-open");
-          const ex = document.getElementById("ex");
-          if (ex) ex.classList.remove("on");
-          const btnFs = document.getElementById("btnFs");
-          if (btnFs) btnFs.classList.remove("on");
+          ["ex", "btnFs", "btnFsBottom"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("on");
+          });
           return true;
         };
         const isFullscreenDom = () => {
@@ -2571,9 +2755,12 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           return false;
         };
 
-        $("#ex").onclick = () =>
+        if ($("#ex")) $("#ex").onclick = () =>
           setFullscreen(!ide.classList.contains("fullscreen"));
-        if ($("#btnFs")) $("#btnFs").onclick = () => setFullscreen(true);
+        if ($("#btnFs")) $("#btnFs").onclick = () =>
+          setFullscreen(!ide.classList.contains("fullscreen"));
+        if ($("#btnFsBottom")) $("#btnFsBottom").onclick = () =>
+          setFullscreen(!ide.classList.contains("fullscreen"));
         if ($("#fsClose")) $("#fsClose").onclick = () => setFullscreen(false);
 
         const modalSel = (id) => {
@@ -2846,15 +3033,37 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             } else ins("\n" + indent + extra);
           }
         };
-        // Mobile virtual keyboards may emit beforeinput without a reliable keydown.
-        // Expand Java shortcuts when a typed space arrives (phone/tablet keyboards).
+        // Mobile virtual keyboards often fire beforeinput instead of keydown with e.key.
+        // Handle auto-pair braces/brackets/quotes and live templates on insertText.
         src.addEventListener("beforeinput", (e) => {
-          if (e.inputType !== "insertText" || e.data !== " ") return;
-          const p = src.selectionStart;
-          const token = src.value.slice(0, p).match(/([A-Za-z_]\w*)$/);
-          if (!token || !LIVE_TEMPLATES[token[1]]) return;
-          e.preventDefault();
-          expandTemplate();
+          if (e.inputType !== "insertText" || e.data == null) return;
+          const pairs = { "{": "}", "(": ")", "[": "]", '"': '"', "'": "'" };
+          // Auto-close pairs on mobile (Gboard/SwiftKey may skip keydown e.key === '{')
+          if (pairs[e.data] && e.data.length === 1) {
+            e.preventDefault();
+            pairInsert(e.data, pairs[e.data]);
+            return;
+          }
+          // Skip over matching closer if the user types it while already on that character
+          if ([")", "]", "}", '"', "'"].includes(e.data) && e.data.length === 1) {
+            if (
+              src.selectionStart === src.selectionEnd &&
+              src.value[src.selectionStart] === e.data
+            ) {
+              e.preventDefault();
+              const p = src.selectionStart + 1;
+              src.setSelectionRange(p, p);
+              return;
+            }
+          }
+          // Expand Java shortcuts when a typed space arrives (phone/tablet keyboards).
+          if (e.data === " ") {
+            const p = src.selectionStart;
+            const token = src.value.slice(0, p).match(/([A-Za-z_]\w*)$/);
+            if (!token || !LIVE_TEMPLATES[token[1]]) return;
+            e.preventDefault();
+            expandTemplate();
+          }
         });
         // Volume buttons move the caret when the code editor is focused (accessibility).
         const onVol = (e) => {
@@ -3009,6 +3218,8 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
         list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
         x: '<path d="M18 6L6 18M6 6l12 12"/>',
+        question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.8.4-1.4 1.1-1.4 2"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>',
+        terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
       });
       const ic = (n, c) =>
         `<svg class="i ${c || ""}" viewBox="0 0 24 24">${ICONS[n] || ICONS.book || ""}</svg>`;
@@ -3461,8 +3672,8 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           [
             [
               "Write the method header",
-              "static int add(int a, int b) { }",
-              /static\s+int\s+add\s*\(\s*int\s+\w+\s*,\s*int\s+\w+\s*\)/,
+              "public static int add(int a, int b) { }",
+              /public\s+static\s+int\s+add\s*\(\s*int\s+\w+\s*,\s*int\s+\w+\s*\)/,
             ],
             ["Return the sum", "return a + b;", /return\s+\w+\s*\+\s*\w+\s*;/],
             [
@@ -3472,7 +3683,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
           ],
           "public class MethodDemo {\n  // STEP 1-2: write the add method here\n\n  public static void main(String[] args) {\n    // STEP 3: call add(5, 7) and print it\n  }\n}",
-          "public class MethodDemo {\n  static int add(int a, int b) {\n    return a + b;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(add(5, 7));\n  }\n}",
+          "public class MethodDemo {\n  public static int add(int a, int b) {\n    return a + b;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(add(5, 7));\n  }\n}",
         ),
         mk(
           "Design Your Own Class",
@@ -3533,12 +3744,12 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           "Catering Budget Checker",
           "CateringBudget",
           "Easy",
-          "Machine Problem: Catering Budget Checker. A campus event has a budget of PHP 5,000.00. Compute the meal cost for 32 guests at PHP 140.00 each, then report whether the event is within budget and by how much. Print the meal cost and a clear budget status.",
+          "Machine Problem: Catering Budget Checker.\nA campus event has a budget of PHP 5,000.00.\n\n• Store guests = 32, pricePerMeal = 140.0, and budget = 5000.0.\n• Compute mealCost = guests * pricePerMeal.\n• Print the meal cost with the required label.\n• Use if/else to report whether the event is within budget and by how much.",
           "Meal cost: PHP 4480.0\nWithin budget by: PHP 520.0",
           [
             [
               "Represent event data",
-              "",
+              "Store the values the scenario gives you in clearly named variables: int guests = 32; double pricePerMeal = 140.0; double budget = 5000.0;",
               [
                 /int\s+guests\s*=\s*32\s*;/,
                 /double\s+pricePerMeal\s*=\s*140(\.0+)?\s*;/,
@@ -3547,15 +3758,19 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ],
             [
               "Calculate the meal cost",
-              "",
+              "Compute the cost with step-by-step arithmetic and store it: double mealCost = guests * pricePerMeal;",
               /double\s+mealCost\s*=\s*guests\s*\*\s*pricePerMeal\s*;/,
             ],
             [
               "Determine the budget result",
-              "",
+              "Use if (mealCost <= budget) { ... } else { ... } with braces to decide whether the budget is enough.",
               /if\s*\(\s*mealCost\s*<=\s*budget\s*\)/,
             ],
-            ["Report the result", "", /Within budget by/],
+            [
+              "Report the result",
+              "Print \"Meal cost: PHP \" + mealCost, then either \"Within budget by: PHP \" + (budget - mealCost) or \"Over budget by: PHP \" + (mealCost - budget).",
+              /Within budget by|Over budget by|Meal cost:/,
+            ],
           ],
           SK("CateringBudget"),
           'public class CateringBudget {\n  public static void main(String[] args) {\n    int guests = 32;\n    double pricePerMeal = 140.0;\n    double budget = 5000.0;\n    double mealCost = guests * pricePerMeal;\n    System.out.println("Meal cost: PHP " + mealCost);\n    if (mealCost <= budget) {\n      System.out.println("Within budget by: PHP " + (budget - mealCost));\n    } else {\n      System.out.println("Over budget by: PHP " + (mealCost - budget));\n    }\n  }\n}',
@@ -3564,23 +3779,27 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           "Batch Portion Tracker",
           "PortionTracker",
           "Easy",
-          "Machine Problem: Batch Portion Tracker. A kitchen must prepare 4 bowls of Lugaw. Print the batch-start message, report each bowl number from 1 through 4, then print a completion message. The final bowl must be clearly marked.",
+          "Machine Problem: Batch Portion Tracker.\nA kitchen must prepare 4 bowls of Lugaw.\n\n• Store the food name \"Lugaw\" and count = 4.\n• Print the batch-start message.\n• Use a for loop from 1 to count to print each bowl number.\n• Mark the final bowl with (FINAL).\n• After the loop, print the completion message.",
           "Starting Lugaw batch...\nBowl 1 of 4\nBowl 2 of 4\nBowl 3 of 4\nBowl 4 of 4 (FINAL)\nBatch complete.",
           [
             [
               "Set the batch information",
-              "",
+              "Declare String food = \"Lugaw\"; and int count = 4;",
               [/String\s+food\s*=\s*\"Lugaw\"\s*;/, /int\s+count\s*=\s*4\s*;/],
             ],
             [
               "Process every bowl",
-              "",
+              "Use for (int i = 1; i <= count; i++) { ... } with braces to visit every bowl number.",
               /for\s*\(\s*int\s+\w+\s*=\s*1\s*;\s*\w+\s*<=\s*count\s*;/,
             ],
-            ["Distinguish the final bowl", "", /if\s*\([^)]*==\s*count\s*\)/],
+            [
+              "Distinguish the final bowl",
+              "Inside the loop, use if (i == count) to print the FINAL marker on the last bowl; otherwise print the normal bowl line.",
+              /if\s*\([^)]*==\s*count\s*\)/,
+            ],
             [
               "Show the batch progress",
-              "",
+              "Print \"Starting \" + food + \" batch...\", each bowl line, mark the final bowl, then print \"Batch complete.\"",
               [/Starting.*batch/, /FINAL/, /Batch complete/],
             ],
           ],
@@ -3591,62 +3810,58 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           "Menu Stock Summary",
           "StockSummary",
           "Medium",
-          "Machine Problem: Menu Stock Summary. A menu has stock counts of 12, 0, 7, and 3. Store the counts in an array, calculate the total available items, and report how many menu items are out of stock. Print both totals.",
+          "Machine Problem: Menu Stock Summary.\nA menu has stock counts of 12, 0, 7, and 3.\n\n• Store the counts in an int array named stock.\n• Use a standard index-based for loop to process every element.\n• Add each count into a total.\n• Count how many items have stock equal to 0.\n• Print both totals with the required labels.",
           "Total items in stock: 22\nMenu items out of stock: 1",
           [
             [
               "Represent the stock list",
-              "",
+              "Declare: int[] stock = {12, 0, 7, 3};",
               /int\s*\[\s*\]\s*stock\s*=\s*\{\s*12\s*,\s*0\s*,\s*7\s*,\s*3\s*\}\s*;/,
             ],
             [
               "Process the full list",
-              "",
-              /for\s*\(\s*int\s+\w+\s*:\s*stock\s*\)/,
+              "Use a standard index loop: for (int i = 0; i < stock.length; i++) { ... }",
+              /for\s*\(\s*int\s+\w+\s*=\s*0\s*;\s*\w+\s*<\s*stock\.length\s*;|for\s*\(\s*int\s+\w+\s*:\s*stock\s*\)/,
             ],
             [
               "Count the two requested quantities",
-              "",
+              "Add each amount into total. If an amount is 0, increase the out-of-stock counter.",
               [/total\s*\+=\s*\w+/, /if\s*\(\s*\w+\s*==\s*0\s*\)/],
             ],
-            ["Print the summary", "", [/Total items in stock/, /out of stock/]],
+            [
+              "Print the summary",
+              'Print "Total items in stock: " and "Menu items out of stock: " with the two counters.',
+              [/Total items in stock/, /out of stock/],
+            ],
           ],
           SK("StockSummary"),
-          'public class StockSummary {\n  public static void main(String[] args) {\n    int[] stock = {12, 0, 7, 3};\n    int total = 0;\n    int empty = 0;\n    for (int i = 0; i < stock.length; i++) {\n      int amount = stock[i];\n      total += amount;\n      if (amount == 0) {\n        empty++;\n      }\n    }\n    System.out.println("Total items in stock: " + total);\n    System.out.println("Menu items out of stock: " + empty);\n  }\n}',
+          'public class StockSummary {\n  public static int totalStock(int[] stock) {\n    int total = 0;\n    for (int i = 0; i < stock.length; i++) {\n      int amount = stock[i];\n      total = total + amount;\n    }\n    return total;\n  }\n  public static int countEmpty(int[] stock) {\n    int empty = 0;\n    for (int i = 0; i < stock.length; i++) {\n      int amount = stock[i];\n      if (amount == 0) {\n        empty = empty + 1;\n      }\n    }\n    return empty;\n  }\n  public static void main(String[] args) {\n    int[] stock = {12, 0, 7, 3};\n    int total = totalStock(stock);\n    int empty = countEmpty(stock);\n    System.out.println("Total items in stock: " + total);\n    System.out.println("Menu items out of stock: " + empty);\n  }\n}',
         ),
         mk(
           "Delivery Order Class",
           "DeliveryOrderDemo",
           "Challenge",
-          "Machine Problem: Delivery Order Class. Model a delivery order with a customer name, subtotal, and delivery fee. Keep the data protected inside an object, calculate the final total through an object behavior, create two different orders, and print each customer's total.",
+          "Machine Problem: Delivery Order Totals.\nTwo delivery orders need final totals.\n\n• Write a public static double method finalTotal(double subtotal, double fee).\n• Inside the method, add subtotal and fee into a double total and return it.\n• In main, compute Ana's total from 220.0 + 40.0 and Ben's total from 350.0 + 50.0.\n• Print both totals with the required labels.",
           "Ana's total: PHP 260.0\nBen's total: PHP 400.0",
           [
-            ["Model the order data", "", /class\s+DeliveryOrder\s*\{/],
             [
-              "Protect and initialize order details",
-              "",
-              [
-                /private\s+String\s+customer/,
-                /private\s+double\s+subtotal/,
-                /public\s+DeliveryOrder\s*\([^)]*\)/,
-              ],
+              "Write the finalTotal helper method",
+              "public static double finalTotal(double subtotal, double fee) { double total = subtotal + fee; return total; }",
+              /public\s+static\s+double\s+finalTotal\s*\(\s*double\s+\w+\s*,\s*double\s+\w+\s*\)/,
             ],
             [
-              "Provide the total calculation",
-              "",
-              /double\s+getFinalTotal\s*\(/,
+              "Call finalTotal for both orders",
+              "Call finalTotal twice: once for Ana's order (subtotal 220, fee 40) and once for Ben's (350, 50). You may pass literals or variables.",
+              [/finalTotal\s*\(\s*[\w.]+\s*,\s*[\w.]+/, /Ana|ana/, /Ben|ben/],
             ],
             [
-              "Create and report two orders",
-              "",
-              [
-                /(new\s+DeliveryOrder\s*\([^;]*\)[\s\S]*){2}/,
-                /getFinalTotal\s*\(/,
-              ],
+              "Print both totals",
+              'Print "Ana\'s total: PHP " and "Ben\'s total: PHP " with the results.',
+              [/Ana/, /Ben/, /total:/],
             ],
           ],
-          'public class DeliveryOrderDemo {\n  public static void main(String[] args) {\n    DeliveryOrder a = new DeliveryOrder("Ana", 220.0, 40.0);\n    DeliveryOrder b = new DeliveryOrder("Ben", 350.0, 50.0);\n    System.out.println(a.getCustomer() + "\'s total: PHP " + a.getFinalTotal());\n    System.out.println(b.getCustomer() + "\'s total: PHP " + b.getFinalTotal());\n  }\n}\nclass DeliveryOrder {\n  private String customer;\n  private double subtotal;\n  private double fee;\n  public DeliveryOrder(String customer, double subtotal, double fee) {\n    this.customer = customer; this.subtotal = subtotal; this.fee = fee;\n  }\n  public String getCustomer() { return customer; }\n  public double getFinalTotal() { return subtotal + fee; }\n}',
-          'public class DeliveryOrderDemo {\n  public static void main(String[] args) {\n    DeliveryOrder a = new DeliveryOrder("Ana", 220.0, 40.0);\n    DeliveryOrder b = new DeliveryOrder("Ben", 350.0, 50.0);\n    System.out.println(a.getCustomer() + "\'s total: PHP " + a.getFinalTotal());\n    System.out.println(b.getCustomer() + "\'s total: PHP " + b.getFinalTotal());\n  }\n}\nclass DeliveryOrder {\n  private String customer;\n  private double subtotal;\n  private double fee;\n  public DeliveryOrder(String customer, double subtotal, double fee) {\n    this.customer = customer; this.subtotal = subtotal; this.fee = fee;\n  }\n  public String getCustomer() { return customer; }\n  public double getFinalTotal() { return subtotal + fee; }\n}',
+          'public class DeliveryOrderDemo {\n  public static double finalTotal(double subtotal, double fee) {\n    double total = subtotal + fee;\n    return total;\n  }\n  public static void main(String[] args) {\n    double anaTotal = finalTotal(220.0, 40.0);\n    double benTotal = finalTotal(350.0, 50.0);\n    System.out.println("Ana\'s total: PHP " + anaTotal);\n    System.out.println("Ben\'s total: PHP " + benTotal);\n  }\n}',
+          'public class DeliveryOrderDemo {\n  public static double finalTotal(double subtotal, double fee) {\n    double total = subtotal + fee;\n    return total;\n  }\n  public static void main(String[] args) {\n    double anaTotal = finalTotal(220.0, 40.0);\n    double benTotal = finalTotal(350.0, 50.0);\n    System.out.println("Ana\'s total: PHP " + anaTotal);\n    System.out.println("Ben\'s total: PHP " + benTotal);\n  }\n}',
         ),
       );
 
@@ -3675,7 +3890,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Declare tableSubtotals array", "double[] tableSubtotals = {150.00, 250.00, 400.00, 180.00};", ["double\\s*\\[\\s*\\]\\s*tableSubtotals\\s*=\\s*\\{"]],
             ["Loop, call method and print Original vs Final", "for each index call applyBulkDiscount and print Table N: Original = PHP x | Final = PHP y", ["applyBulkDiscount\\s*\\(", "Original\\s*=", "Final\\s*="]],
           ],
-          sol: 'public class CampusEatsBulkOrder {\n  public static double applyBulkDiscount(double amount) {\n    if (amount >= 200.00) {\n      return amount * 0.85;\n    } else {\n      return amount;\n    }\n  }\n  public static void main(String[] args) {\n    double[] tableSubtotals = {150.00, 250.00, 400.00, 180.00};\n    for (int i = 0; i < tableSubtotals.length; i++) {\n      double original = tableSubtotals[i];\n      double finalAmt = applyBulkDiscount(original);\n      System.out.println("Table " + (i + 1) + ": Original = PHP " + original + " | Final = PHP " + finalAmt);\n    }\n  }\n}',
+          sol: 'public class CampusEatsBulkOrder {\n  public static double applyBulkDiscount(double amount) {\n    if (amount >= 200.00) {\n      double discountedAmount = amount * 0.85;\n      return discountedAmount;\n    } else {\n      return amount;\n    }\n  }\n  public static void main(String[] args) {\n    double[] tableSubtotals = {150.00, 250.00, 400.00, 180.00};\n    for (int i = 0; i < tableSubtotals.length; i++) {\n      double original = tableSubtotals[i];\n      double finalAmt = applyBulkDiscount(original);\n      System.out.println("Table " + (i + 1) + ": Original = PHP " + original + " | Final = PHP " + finalAmt);\n    }\n  }\n}',
         },
         {
           t: "Inventory Availability Checker",
@@ -3701,7 +3916,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
             ["Write public static computeGrandTotal", "public static double computeGrandTotal(double[] prices, int[] quantities) { ... accumulate price[i]*quantity[i] ... }", ["public\\s+static\\s+double\\s+computeGrandTotal\\s*\\(", "prices\\s*\\[\\s*\\w+\\s*\\]\\s*\\*\\s*quantities\\s*\\[\\s*\\w+\\s*\\]"]],
             ["Call the method and print subtotals + grand total", "Print each Item N Subtotal then Grand Total: PHP ...", ["computeGrandTotal\\s*\\(", "Grand Total:"]],
           ],
-          sol: 'public class CampusEatsCatalog {\n  public static double computeGrandTotal(double[] prices, int[] quantities) {\n    double grand = 0;\n    for (int i = 0; i < prices.length; i++) {\n      grand += prices[i] * quantities[i];\n    }\n    return grand;\n  }\n  public static void main(String[] args) {\n    double[] itemPrices = {89.50, 45.00, 25.00};\n    int[] itemQuantities = {2, 3, 1};\n    System.out.println("--- CampusEats Cart Summary ---");\n    for (int i = 0; i < itemPrices.length; i++) {\n      double sub = itemPrices[i] * itemQuantities[i];\n      System.out.println("Item " + (i + 1) + " Subtotal: PHP " + sub);\n    }\n    System.out.println("-----------------------------");\n    double grandTotal = computeGrandTotal(itemPrices, itemQuantities);\n    System.out.println("Grand Total: PHP " + grandTotal);\n  }\n}',
+          sol: 'public class CampusEatsCatalog {\n  public static double computeGrandTotal(double[] prices, int[] quantities) {\n    double grand = 0;\n    for (int i = 0; i < prices.length; i++) {\n      double itemCost = prices[i] * quantities[i];\n      grand = grand + itemCost;\n    }\n    return grand;\n  }\n  public static void main(String[] args) {\n    double[] itemPrices = {89.50, 45.00, 25.00};\n    int[] itemQuantities = {2, 3, 1};\n    System.out.println("--- CampusEats Cart Summary ---");\n    for (int i = 0; i < itemPrices.length; i++) {\n      double sub = itemPrices[i] * itemQuantities[i];\n      System.out.println("Item " + (i + 1) + " Subtotal: PHP " + sub);\n    }\n    System.out.println("-----------------------------");\n    double grandTotal = computeGrandTotal(itemPrices, itemQuantities);\n    System.out.println("Grand Total: PHP " + grandTotal);\n  }\n}',
         },
       ];
       LAB.push(
@@ -3729,235 +3944,240 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           "Meal Revenue Forecast",
           "MealRevenue",
           "Medium",
-          "Machine Problem: Meal Revenue Forecast. A campus stall sold meals worth PHP 210.00, PHP 185.00, and PHP 300.00. Calculate the total revenue and average sale amount, then print both values.",
+          "Machine Problem: Meal Revenue Forecast.\nA campus stall sold meals worth PHP 210.00, PHP 185.00, and PHP 300.00.\n\n• Store the three sales amounts in a double array.\n• Add every sale into a total (use a loop or a helper method).\n• Compute average = total / sales.length.\n• Print total revenue and average sale with the required labels.",
           "Total revenue: PHP 695.0\nAverage sale: PHP 231.66666666666666",
           [
-            ["Store the sales values", "", /double\s*\[\s*\]\s*sales\s*=\s*\{/],
+            [
+              "Store the sales values",
+              "Declare double[] sales = {210.0, 185.0, 300.0}; (or equivalent names).",
+              /double\s*\[\s*\]\s*\w+\s*=\s*\{/,
+            ],
             [
               "Calculate total and average",
-              "",
-              [/total\s*\+=/, /average\s*=\s*total\s*\/\s*sales\.length/],
+              "Sum the array with a for loop or helper (total = total + sales[i]), then average = total / sales.length.",
+              [/total\s*(\+=|=\s*total\s*\+)/, /average\s*=\s*total\s*\/\s*\w+\.length/],
             ],
-            ["Print both values", "", [/Total revenue:/, /Average sale:/]],
+            [
+              "Print both values",
+              "System.out.println(\"Total revenue: PHP \" + total); and System.out.println(\"Average sale: PHP \" + average);",
+              [/Total revenue:/, /Average sale:/],
+            ],
           ],
           SK("MealRevenue"),
-          'public class MealRevenue {\n  public static void main(String[] args) {\n    double[] sales = {210.0, 185.0, 300.0};\n    double total = 0;\n    for (int i = 0; i < sales.length; i++) {\n      double sale = sales[i];\n      total += sale;\n    }\n    double average = total / sales.length;\n    System.out.println("Total revenue: PHP " + total);\n    System.out.println("Average sale: PHP " + average);\n  }\n}',
+          'public class MealRevenue {\n  public static double totalRevenue(double[] sales) {\n    double total = 0;\n    for (int i = 0; i < sales.length; i++) {\n      double sale = sales[i];\n      total = total + sale;\n    }\n    return total;\n  }\n  public static void main(String[] args) {\n    double[] sales = {210.0, 185.0, 300.0};\n    double total = totalRevenue(sales);\n    double average = total / sales.length;\n    System.out.println("Total revenue: PHP " + total);\n    System.out.println("Average sale: PHP " + average);\n  }\n}',
         ),
         mk(
           "Shift Hours Calculator",
           "ShiftHours",
           "Medium",
-          "Machine Problem: Shift Hours Calculator. An employee starts work at 9:15 and finishes at 17:45 with no break. Convert the times to minutes, calculate the shift duration in hours, and display it.",
+          "An employee starts work at 9:15 and finishes at 17:45 with no break. Compute the shift length in hours as a decimal value and print it.\n\n• Convert each time to total minutes (hour * 60 + minute).\n• Subtract start minutes from end minutes, then divide by 60.0.\n• Prefer a helper method hoursWorked(startHour, startMin, endHour, endMin) that returns a double.\n• Print: Hours worked: 8.5",
           "Hours worked: 8.5",
           [
             [
               "Represent start and finish times",
-              "",
-              [
-                /startMinute\s*=\s*9\s*\*\s*60\s*\+\s*15/,
-                /endMinute\s*=\s*17\s*\*\s*60\s*\+\s*45/,
-              ],
+              "Convert times to minutes: for example startTotal = 9 * 60 + 15 and endTotal = 17 * 60 + 45 (variable names may differ).",
+              [/\*\s*60/, /\+\s*15|\+\s*startMin/, /\+\s*45|\+\s*endMin/],
             ],
             [
               "Calculate elapsed hours",
-              "",
-              /\(endMinute\s*-\s*startMinute\)\s*\/\s*60\.0/,
+              "Subtract start minutes from end minutes, then divide by 60.0 to get a double number of hours.",
+              [/60\.0/, /return|hours\s*=/],
             ],
-            ["Display the duration", "", /Hours worked:/],
+            [
+              "Display the duration",
+              "System.out.println(\"Hours worked: \" + hours);",
+              /Hours worked:/,
+            ],
           ],
           SK("ShiftHours"),
-          'public class ShiftHours {\n  public static void main(String[] args) {\n    int startMinute = 9 * 60 + 15;\n    int endMinute = 17 * 60 + 45;\n    double hours = (endMinute - startMinute) / 60.0;\n    System.out.println("Hours worked: " + hours);\n  }\n}',
+          'public class ShiftHours {\n  public static double hoursWorked(int startHour, int startMin, int endHour, int endMin) {\n    int startTotal = startHour * 60;\n    startTotal = startTotal + startMin;\n    int endTotal = endHour * 60;\n    endTotal = endTotal + endMin;\n    int diff = endTotal - startTotal;\n    double hours = diff / 60.0;\n    return hours;\n  }\n  public static void main(String[] args) {\n    double hours = hoursWorked(9, 15, 17, 45);\n    System.out.println("Hours worked: " + hours);\n  }\n}',
         ),
         mk(
           "Username Normalizer",
           "UsernameNormalizer",
           "Medium",
-          "Machine Problem: Username Normalizer. A registration form receives the text “  Java Lab  ” with extra spaces and inconsistent capitalization. Remove the surrounding spaces, convert it to uppercase, and print the normalized username.",
+          "A registration form needs a cleaned username. Write normalizeName to accept a String, store it in a local variable clean, and return it. In main, call normalizeName(\"JAVA LAB\") and print the result.\n\n• Method signature: public static String normalizeName(String name)\n• Print: Normalized username: JAVA LAB",
           "Normalized username: JAVA LAB",
           [
             [
-              "Store the original text",
-              "",
-              /String\s+raw\s*=\s*"\s*Java Lab\s*"/,
+              "Write the normalizeName method",
+              "public static String normalizeName(String name) { String clean = name; return clean; }",
+              /public\s+static\s+String\s+normalizeName\s*\(\s*String\s+\w+\s*\)/,
             ],
             [
-              "Normalize whitespace and letter case",
-              "",
-              [/\.trim\s*\(\s*\)/, /\.toUpperCase\s*\(\s*\)/],
+              "Call the method from main",
+              'String clean = normalizeName("JAVA LAB");',
+              /normalizeName\s*\(\s*"JAVA LAB"\s*\)/,
             ],
-            ["Print the normalized value", "", /Normalized username:/],
+            ["Print the normalized value", 'System.out.println("Normalized username: " + clean);', /Normalized username:/],
           ],
           SK("UsernameNormalizer"),
-          'public class UsernameNormalizer {\n  public static void main(String[] args) {\n    String raw = "  Java Lab  ";\n    String clean = raw.trim().toUpperCase();\n    System.out.println("Normalized username: " + clean);\n  }\n}',
+          'public class UsernameNormalizer {\n  public static String normalizeName(String name) {\n    String clean = name;\n    return clean;\n  }\n  public static void main(String[] args) {\n    String clean = normalizeName("JAVA LAB");\n    System.out.println("Normalized username: " + clean);\n  }\n}',
         ),
         mk(
           "Second-Highest Sales",
           "SecondHighest",
           "Challenge",
-          "Machine Problem: Second-Highest Sales. Daily sales are 12, 7, 25, and 18. Find the second-highest distinct value without sorting the array, then print it.",
+          "Machine Problem: Second-Highest Sales.\nDaily sales are 12, 7, 25, and 18.\n\n• Store the sales in an int array.\n• Write public static int findSecondHighest(int[] sales).\n• Inside the helper, scan with an index loop and keep simple highest / second variables.\n• Use plain if / else if comparisons only (no sorting).\n• Print the second-highest value with the required label.",
           "Second-highest sales: 18",
           [
             [
-              "Store the sales and initialize two rankings",
-              "",
+              "Write the findSecondHighest helper and store sales",
+              "public static int findSecondHighest(int[] sales) { ... } and in main: int[] sales = {12, 7, 25, 18};",
               [
-                /int\s*\[\s*\]\s*sales\s*=\s*\{\s*12\s*,\s*7\s*,\s*25\s*,\s*18/,
-                /int\s+highest/,
-                /second\s*=/,
+                /public\s+static\s+int\s+findSecondHighest\s*\(/,
+                /int\s*\[\s*\]\s*\w+\s*=\s*\{\s*12\s*,\s*7\s*,\s*25\s*,\s*18/,
               ],
             ],
             [
               "Update the two rankings while scanning",
-              "",
+              "Use an index for loop. Keep highest and second variables. When value > highest, shift highest into second then update highest; else if value > second, update second.",
               [/for\s*\(/, />\s*highest/, />\s*second/],
             ],
-            ["Print the second-highest value", "", /Second-highest sales:/],
+            [
+              "Print the second-highest value",
+              "Call findSecondHighest(sales) and System.out.println(\"Second-highest sales: \" + second);",
+              /Second-highest sales:/,
+            ],
           ],
           SK("SecondHighest"),
-          'public class SecondHighest {\n  public static void main(String[] args) {\n    int[] sales = {12, 7, 25, 18};\n    int highest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;\n    for (int i = 0; i < sales.length; i++) {\n      int value = sales[i];\n      if (value > highest) {\n        second = highest;\n        highest = value;\n      } else if (value > second) {\n        if (value != highest) {\n          second = value;\n        }\n      }\n    }\n    System.out.println("Second-highest sales: " + second);\n  }\n}',
+          'public class SecondHighest {\n  public static int findSecondHighest(int[] sales) {\n    int highest = sales[0];\n    int second = sales[1];\n    if (second > highest) {\n      int temp = highest;\n      highest = second;\n      second = temp;\n    }\n    for (int i = 2; i < sales.length; i++) {\n      int value = sales[i];\n      if (value > highest) {\n        second = highest;\n        highest = value;\n      } else if (value > second) {\n        second = value;\n      }\n    }\n    return second;\n  }\n  public static void main(String[] args) {\n    int[] sales = {12, 7, 25, 18};\n    int second = findSecondHighest(sales);\n    System.out.println("Second-highest sales: " + second);\n  }\n}',
         ),
         mk(
           "Student Attendance Record",
           "AttendanceRecordDemo",
           "Challenge",
-          "Machine Problem: Student Attendance Record. Track five school days for one student. The student attended days 1, 2, 4, and 5. Store attendance in an object, count attended days, and report the attendance percentage.",
+          "Machine Problem: Student Attendance Record.\nTrack five school days for one student. The student attended days 1, 2, 4, and 5.\n\n• Store attendance in a boolean array.\n• Write public static int countPresent(boolean[] days) that counts true values with an index loop.\n• Write public static double percentage(boolean[] days) that returns present * 100.0 / days.length.\n• Call both helpers from main and print the required labels.",
           "Days attended: 4\nAttendance: 80.0%",
           [
             [
-              "Create an attendance class with stored daily data",
-              "",
-              [/class\s+AttendanceRecord\s*\{/, /boolean\s*\[\s*\]\s*days/],
+              "Store the daily attendance array",
+              "boolean[] days = {true, true, false, true, true};",
+              /boolean\s*\[\s*\]\s*days\s*=\s*\{/,
             ],
             [
-              "Count attended days and compute percentage",
-              "",
-              [/int\s+countPresent\s*\(/, /double\s+percentage\s*\(/],
+              "Write countPresent and percentage helpers",
+              "public static int countPresent(boolean[] days) { ... } and public static double percentage(boolean[] days) { ... }",
+              [/public\s+static\s+int\s+countPresent\s*\(/, /public\s+static\s+double\s+percentage\s*\(/],
             ],
             [
-              "Create the record and show both results",
-              "",
-              [/new\s+AttendanceRecord/, /Days attended:/, /Attendance:/],
+              "Call the helpers and print both results",
+              'Print "Days attended: " and "Attendance: " with the helper results.',
+              [/Days attended:/, /Attendance:/],
             ],
           ],
           SK("AttendanceRecordDemo"),
-          'public class AttendanceRecordDemo {\n  public static void main(String[] args) {\n    AttendanceRecord record = new AttendanceRecord(new boolean[]{true, true, false, true, true});\n    System.out.println("Days attended: " + record.countPresent());\n    System.out.println("Attendance: " + record.percentage() + "%");\n  }\n}\nclass AttendanceRecord {\n  private boolean[] days;\n  AttendanceRecord(boolean[] days) { this.days = days; }\n  int countPresent() { int n = 0; for (int i = 0; i < days.length; i++) {\n      boolean present = days[i];\n      if (present) { n++; }\n    } return n; }\n  double percentage() { return countPresent() * 100.0 / days.length; }\n}',
+          'public class AttendanceRecordDemo {\n  public static int countPresent(boolean[] days) {\n    int n = 0;\n    for (int i = 0; i < days.length; i++) {\n      boolean present = days[i];\n      if (present) {\n        n = n + 1;\n      }\n    }\n    return n;\n  }\n  public static double percentage(boolean[] days) {\n    int present = countPresent(days);\n    double presentPercent = present * 100.0;\n    double pct = presentPercent / days.length;\n    return pct;\n  }\n  public static void main(String[] args) {\n    boolean[] days = {true, true, false, true, true};\n    int attended = countPresent(days);\n    double pct = percentage(days);\n    System.out.println("Days attended: " + attended);\n    System.out.println("Attendance: " + pct + "%");\n  }\n}',
         ),
         mk(
           "Appliance Energy Cost",
           "ApplianceCost",
           "Challenge",
-          "Machine Problem: Appliance Energy Cost. An appliance uses 1.5 kWh per hour and runs for 4 hours. At PHP 12.00 per kWh, calculate the energy cost through an object method and print it.",
+          "Machine Problem: Appliance Energy Cost.\nAn appliance uses 1.5 kWh per hour for 4 hours at PHP 12.00 per kWh.\n\n• Prefer a public static double helper method that accepts kWh per hour, hours, and rate.\n• Compute cost as kWhPerHour * hours * rate using step-by-step doubles.\n• Call the method from main and print the energy cost with the required label.",
           "Energy cost: PHP 72.0",
           [
             [
-              "Represent the appliance usage data",
-              "",
-              [
-                /class\s+Appliance\s*\{/,
-                /private\s+double\s+kwhPerHour/,
-                /private\s+double\s+hours/,
-              ],
+              "Write the energyCost helper method",
+              "public static double energyCost(double kwhPerHour, double hours, double rate) { ... }. Accept three doubles and return the computed cost.",
+              /static\s+double\s+energyCost\s*\(\s*double\s+\w+\s*,\s*double\s+\w+\s*,\s*double\s+\w+\s*\)/,
             ],
             [
-              "Calculate cost using a reusable object method",
-              "",
-              [
-                /double\s+energyCost\s*\(/,
-                /kwhPerHour\s*\*\s*hours\s*\*\s*rate/,
-              ],
+              "Compute cost step by step inside the method",
+              "Inside energyCost, multiply kwhPerHour * hours (store in a double if you like), then multiply by rate. Return the final cost.",
+              [/kwhPerHour\s*\*\s*hours/, /return/],
             ],
             [
-              "Create an appliance and report its cost",
-              "",
-              [/new\s+Appliance/, /energyCost\s*\(\s*12/, /Energy cost:/],
+              "Call the method and print the energy cost",
+              "In main, set kwhPerHour = 1.5, hours = 4, rate = 12 (or pass the literals). Call energyCost with those values, then System.out.println(\"Energy cost: PHP \" + cost);",
+              [/energyCost\s*\(\s*[\w.]+/, /Energy cost:/],
             ],
           ],
           SK("ApplianceCost"),
-          'public class ApplianceCost {\n  public static void main(String[] args) {\n    Appliance a = new Appliance(1.5, 4);\n    System.out.println("Energy cost: PHP " + a.energyCost(12));\n  }\n}\nclass Appliance {\n  private double kwhPerHour; private double hours;\n  Appliance(double kwhPerHour, double hours) { this.kwhPerHour = kwhPerHour; this.hours = hours; }\n  double energyCost(double rate) { return kwhPerHour * hours * rate; }\n}',
+          'public class ApplianceCost {\n  public static double energyCost(double kwhPerHour, double hours, double rate) {\n    double used = kwhPerHour * hours;\n    double cost = used * rate;\n    return cost;\n  }\n  public static void main(String[] args) {\n    double kwhPerHour = 1.5;\n    double hours = 4;\n    double rate = 12;\n    double cost = energyCost(kwhPerHour, hours, rate);\n    System.out.println("Energy cost: PHP " + cost);\n  }\n}',
         ),
         mk(
           "Library Late Fee",
           "LateFee",
           "Challenge",
-          "Machine Problem: Library Late Fee. A borrowed book is returned 3 days late. The library charges PHP 10.00 per late day. Calculate the fee using a reusable method and display the result.",
+          "Machine Problem: Library Late Fee.\nA book is returned 3 days late at PHP 10.00 per late day.\n\n• Create a public static double method that accepts daysLate and dailyFee.\n• Return daysLate multiplied by dailyFee.\n• In main, set daysLate = 3 and dailyFee = 10.0.\n• Call the method and print the late fee with the required label.",
           "Late fee: PHP 30.0",
           [
             [
               "Represent the late period and daily fee",
-              "",
-              [/int\s+daysLate\s*=\s*3/, /double\s+dailyFee\s*=\s*10/],
+              "In main, declare int daysLate = 3; and double dailyFee = 10.0; (or equivalent names).",
+              [/int\s+\w+\s*=\s*3/, /double\s+\w+\s*=\s*10/],
             ],
             [
               "Implement the fee calculation method",
-              "",
+              "Write: public static double calculateFee(int daysLate, double dailyFee) { return daysLate * dailyFee; }",
               /static\s+double\s+calculateFee\s*\(/,
             ],
             [
               "Call the method and show the result",
-              "",
-              [/calculateFee\s*\(\s*daysLate/, /Late fee:/],
+              "Call calculateFee with the days and fee values (variables or literals), then System.out.println(\"Late fee: PHP \" + result);",
+              [/calculateFee\s*\(\s*[\w.]+/, /Late fee:/],
             ],
           ],
           SK("LateFee"),
-          'public class LateFee {\n  static double calculateFee(int daysLate, double dailyFee) { return daysLate * dailyFee; }\n  public static void main(String[] args) {\n    int daysLate = 3; double dailyFee = 10.0;\n    System.out.println("Late fee: PHP " + calculateFee(daysLate, dailyFee));\n  }\n}',
+          'public class LateFee {\n  public static double calculateFee(int daysLate, double dailyFee) {\n    double fee = daysLate * dailyFee;\n    return fee;\n  }\n  public static void main(String[] args) {\n    int daysLate = 3; double dailyFee = 10.0;\n    double fee = calculateFee(daysLate, dailyFee);\n    System.out.println("Late fee: PHP " + fee);\n  }\n}',
         ),
         mk(
           "Expense Limit Monitor",
           "ExpenseMonitor",
           "Challenge",
-          "Machine Problem: Expense Limit Monitor. A student records expenses of PHP 120.00, 85.00, 140.00, and 60.00 against a PHP 350.00 limit. Calculate total spending and determine whether the limit was exceeded. Print the total and status.",
+          "Machine Problem: Expense Limit Monitor.\nA student records expenses of PHP 120.00, 85.00, 140.00, and 60.00 against a PHP 350.00 limit.\n\n• Store the expenses in a double array.\n• Store the limit 350 in a double.\n• Use an index-based for loop to add every expense into total.\n• Compare total with the limit.\n• Print the total and whether the limit was exceeded.",
           "Total expenses: PHP 405.0\nLimit exceeded: true",
           [
             [
               "Store the expenses and spending limit",
-              "",
+              "Declare double[] expenses = {120, 85, 140, 60}; and double limit = 350;",
               [
-                /double\s*\[\s*\]\s*expenses\s*=\s*\{\s*120/,
-                /double\s+limit\s*=\s*350/,
+                /double\s*\[\s*\]\s*\w+\s*=\s*\{\s*120/,
+                /double\s+\w+\s*=\s*350/,
               ],
             ],
             [
               "Calculate the total and compare with the limit",
-              "",
+              "Use an index for loop (or a helper) to sum every expense into total. Then check if (total > limit).",
               [/for\s*\(/, /total\s*>\s*limit/],
             ],
             [
               "Print spending and limit status",
-              "",
+              "System.out.println(\"Total expenses: PHP \" + total); and System.out.println(\"Limit exceeded: \" + exceeded);",
               [/Total expenses:/, /Limit exceeded:/],
             ],
           ],
           SK("ExpenseMonitor"),
-          'public class ExpenseMonitor {\n  public static void main(String[] args) {\n    double[] expenses = {120, 85, 140, 60}; double total = 0; double limit = 350;\n    for (int i = 0; i < expenses.length; i++) {\n      double expense = expenses[i];\n      total += expense;\n    }\n    System.out.println("Total expenses: PHP " + total);\n    System.out.println("Limit exceeded: " + (total > limit));\n  }\n}',
+          'public class ExpenseMonitor {\n  public static double sumExpenses(double[] expenses) {\n    double total = 0;\n    for (int i = 0; i < expenses.length; i++) {\n      double expense = expenses[i];\n      total = total + expense;\n    }\n    return total;\n  }\n  public static void main(String[] args) {\n    double[] expenses = {120, 85, 140, 60};\n    double limit = 350;\n    double total = sumExpenses(expenses);\n    boolean exceeded = false;\n    if (total > limit) {\n      exceeded = true;\n    }\n    System.out.println("Total expenses: PHP " + total);\n    System.out.println("Limit exceeded: " + exceeded);\n  }\n}',
         ),
         mk(
           "Campus Services Final Report",
           "ServicesFinalReport",
           "Challenge",
-          "Machine Problem: Campus Services Final Report. Three requests have costs of PHP 150.00, 275.00, and 320.00. Add a PHP 15.00 service charge only to requests below PHP 300.00. Print each adjusted cost and the total amount collected.",
+          "Machine Problem: Campus Services Final Report.\nThree requests cost PHP 150.00, 275.00, and 320.00.\n\n• Store the costs in a double array.\n• Use an index-based for loop over every request.\n• If a request is below 300.00, add a 15.00 service charge.\n• Print each adjusted request cost.\n• Print the total amount collected.",
           "Request 1: PHP 165.0\nRequest 2: PHP 290.0\nRequest 3: PHP 320.0\nCollected: PHP 775.0",
           [
             [
               "Store all request costs and initialize the total",
-              "",
+              "Declare double[] costs = {150, 275, 320}; and double collected = 0;",
               [
-                /double\s*\[\s*\]\s*costs\s*=\s*\{\s*150\s*,\s*275\s*,\s*320/,
-                /double\s+collected\s*=\s*0/,
+                /double\s*\[\s*\]\s*\w+\s*=\s*\{\s*150\s*,\s*275\s*,\s*320/,
+                /double\s+\w+\s*=\s*0/,
               ],
             ],
             [
               "Apply the rule to every request",
-              "",
-              [/for\s*\(/, /if\s*\(\s*total\s*<\s*300/],
+              "Loop with for (int i = 0; i < costs.length; i++). For each cost, if it is below 300 add a 15 service charge (you may use a helper method).",
+              [/for\s*\(/, /if\s*\(\s*\w+\s*<\s*300/],
             ],
             [
               "Print adjusted costs and total collection",
-              "",
+              "Print each \"Request N: PHP ...\" line inside the loop and \"Collected: PHP ...\" after the loop.",
               [/Request /, /Collected:/],
             ],
           ],
           SK("ServicesFinalReport"),
-          'public class ServicesFinalReport {\n  public static void main(String[] args) {\n    double[] costs = {150, 275, 320}; double collected = 0;\n    for (int i = 0; i < costs.length; i++) {\n      double total = costs[i];\n      if (total < 300) {\n        double serviceFee = 15;\n        total = total + serviceFee;\n      }\n      collected += total;\n      System.out.println("Request " + (i + 1) + ": PHP " + total);\n    }\n    System.out.println("Collected: PHP " + collected);\n  }\n}',
+          'public class ServicesFinalReport {\n  public static double adjustCost(double cost) {\n    double total = cost;\n    if (total < 300) {\n      double serviceFee = 15;\n      total = total + serviceFee;\n    }\n    return total;\n  }\n  public static void main(String[] args) {\n    double[] costs = {150, 275, 320};\n    double collected = 0;\n    for (int i = 0; i < costs.length; i++) {\n      double total = adjustCost(costs[i]);\n      collected = collected + total;\n      System.out.println("Request " + (i + 1) + ": PHP " + total);\n    }\n    System.out.println("Collected: PHP " + collected);\n  }\n}',
         ),
       );
 
@@ -4026,7 +4246,7 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         if (typeof WORLD !== "undefined" && WORLD != null) {
           return labWorld(el, WORLD, worlds, worldWon, worldOpen, dn, cur);
         }
-        let h = `<div class="map-journey clean-map"><div class="map-hero"><div class="map-hero-top"><div class="map-compass"></div><div><h1>Elemental Realms</h1><p>Enter a world to open its challenges. Clear a world to unlock the next.</p></div></div><div class="map-progress"><div class="bar"><i style="width:${(cnt / Math.max(1, LORD.length)) * 100}%"></i></div><b>${cnt} / ${LORD.length} cleared</b></div></div>`;
+        let h = `<div class="map-journey clean-map"><div class="map-hero"><div class="map-hero-top"><div class="map-compass"></div><div class="map-hero-copy"><h1>Elemental Realms</h1><p>Enter a world to open its challenges. Clear a world to unlock the next.</p><div class="map-progress"><div class="bar"><i style="width:${(cnt / Math.max(1, LORD.length)) * 100}%"></i></div><b>${cnt} / ${LORD.length} cleared</b></div></div></div></div>`;
         // Hexagon worlds only — no portal rail.
         h += `<div class="realm-stream realm-stream-solo">`;
         for (let w = 0; w < worldCount; w++) {
@@ -4146,42 +4366,50 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           "Exam Score Summary",
           "ExamSummary",
           "Medium",
-          "Machine Problem: Exam Score Summary. Store 78, 90, 66, and 86 in an int array named scores. Use an int variable total to add every score and an int variable passing to count scores that are 75 or higher. Use a loop with an index and braces. Calculate the average as a double by dividing total by scores.length. Print the average and passing count.",
+          "Machine Problem: Exam Score Summary.\nStore the scores 78, 90, 66, and 86.\n\n• Create an int array named scores with those four values.\n• Use int total and int passing counters.\n• Loop with a standard index-based for loop and braces.\n• Add each score to total; if a score is 75 or higher, increase passing.\n• Compute average as a double using total and scores.length.\n• Print the average and the passing count with the required labels.",
           "Average score: 80.0\nPassing scores: 3",
           [
             [
               "Store the four scores",
-              "",
+              "Declare: int[] scores = {78, 90, 66, 86};",
               /int\s*\[\s*\]\s*scores\s*=\s*\{\s*78\s*,\s*90\s*,\s*66\s*,\s*86\s*\}/,
             ],
             [
               "Calculate the average and passing count",
-              "",
-              [/for\s*\(/, /total\s*\+=\s*\w+/, />=\s*75/],
+              "Use for (int i = 0; i < scores.length; i++). Add each score to total. If score >= 75, increase passing. Then compute double average.",
+              [/for\s*\(\s*int\s+\w+\s*=\s*0/, /total\s*(\+=|=\s*total\s*\+)/, />=\s*75/],
             ],
-            ["Print both results", "", [/Average score:/, /Passing scores:/]],
+            [
+              "Print both results",
+              'Print "Average score: " and "Passing scores: " with your computed values.',
+              [/Average score:/, /Passing scores:/],
+            ],
           ],
           SK("ExamSummary"),
-          'public class ExamSummary {\n  public static void main(String[] args) {\n    int[] scores = {78, 90, 66, 86};\n    int total = 0;\n    int passing = 0;\n    for (int i = 0; i < scores.length; i++) {\n      int score = scores[i];\n      total = total + score;\n      if (score >= 75) {\n        passing = passing + 1;\n      }\n    }\n    double average = (double) total / scores.length;\n    System.out.println("Average score: " + average);\n    System.out.println("Passing scores: " + passing);\n  }\n}',
+          'public class ExamSummary {\n  public static int countPassing(int[] scores) {\n    int passing = 0;\n    for (int i = 0; i < scores.length; i++) {\n      int score = scores[i];\n      if (score >= 75) {\n        passing = passing + 1;\n      }\n    }\n    return passing;\n  }\n  public static double averageScore(int[] scores) {\n    int total = 0;\n    for (int i = 0; i < scores.length; i++) {\n      int score = scores[i];\n      total = total + score;\n    }\n    double totalAsDecimal = total * 1.0;\n    double average = totalAsDecimal / scores.length;\n    return average;\n  }\n  public static void main(String[] args) {\n    int[] scores = {78, 90, 66, 86};\n    double average = averageScore(scores);\n    int passing = countPassing(scores);\n    System.out.println("Average score: " + average);\n    System.out.println("Passing scores: " + passing);\n  }\n}',
         ),
         mk(
           "Rectangle Area",
           "RectangleArea",
           "Easy",
-          "Machine Problem: Rectangle Area. A rectangle has a length of 8 and a width of 5. In main, declare int variables named length and width and assign them 8 and 5. Multiply length by width and store the answer in a separate int variable named area. Print the result using the exact label Area: . Do not put the multiplication directly inside println; calculate it first and store it in area.",
+          "Machine Problem: Rectangle Area.\nA rectangle has length 8 and width 5.\n\n• Declare int length = 8 and int width = 5.\n• Multiply length by width and store the result in int area.\n• Do not multiply inside println — compute area first.\n• Print the result with the exact label Area: .",
           "Area: 40",
           [
             [
               "Declare the rectangle dimensions",
-              "",
+              "Declare int length = 8; and int width = 5;",
               [/int\s+length\s*=\s*8\s*;/, /int\s+width\s*=\s*5\s*;/],
             ],
             [
               "Calculate and store the area",
-              "",
+              "Compute int area = length * width; on its own line (do not multiply only inside println).",
               /int\s+area\s*=\s*length\s*\*\s*width\s*;/,
             ],
-            ["Display the area", "", /Area:/],
+            [
+              "Display the area",
+              "System.out.println(\"Area: \" + area);",
+              /Area:/,
+            ],
           ],
           SK("RectangleArea"),
           'public class RectangleArea {\n  public static void main(String[] args) {\n    int length = 8;\n    int width = 5;\n    int area = length * width;\n    System.out.println("Area: " + area);\n  }\n}',
@@ -4190,111 +4418,591 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
           "Quiz Result Processor",
           "QuizResults",
           "Medium",
-          "Machine Problem: Quiz Result Processor. Compare the answers A, C, B, D with the answer key A, B, B, D. Count correct answers and print the score out of four.",
+          "Machine Problem: Quiz Result Processor.\nCompare student answers with the answer key.\n\n• Store answers A, C, B, D in a char array.\n• Store the key A, B, B, D in a second char array.\n• Use an index-based for loop to compare matching positions with ==.\n• Count how many answers match the key.\n• Print the score out of four with the required label.",
           "Correct answers: 3 out of 4",
           [
             [
               "Store the responses and key in arrays",
-              "",
+              "Use char arrays: char[] answers = {'A', 'C', 'B', 'D'}; and char[] key = {'A', 'B', 'B', 'D'};",
               [
-                /String\s*\[\s*\]\s*answers\s*=\s*\{/,
-                /String\s*\[\s*\]\s*key\s*=\s*\{/,
+                /char\s*\[\s*\]\s*answers\s*=\s*\{/,
+                /char\s*\[\s*\]\s*key\s*=\s*\{/,
               ],
             ],
             [
               "Compare answers and count correct responses",
-              "",
-              [/for\s*\(/, /answers\s*\[\s*\w+\s*\]\.equals\s*\(\s*key\s*\[/],
+              "Loop with for (int i = 0; i < answers.length; i++). If answers[i] == key[i], increase correct.",
+              [/for\s*\(\s*int\s+\w+\s*=\s*0/, /answers\s*\[\s*\w+\s*\]\s*==\s*key\s*\[/],
             ],
-            ["Print the score", "", /Correct answers:/],
+            [
+              "Print the score",
+              'Print "Correct answers: " with the count and " out of " the key length.',
+              /Correct answers:/,
+            ],
           ],
           SK("QuizResults"),
-                     'public class QuizResults {\n  public static void main(String[] args) {\n    String[] answers = {"A", "C", "B", "D"};\n    String[] key = {"A", "B", "B", "D"};\n    int correct = 0;\n    for (int i = 0; i < answers.length; i++) {\n      if (answers[i].equals(key[i])) {\n        correct = correct + 1;\n      }\n    }\n    System.out.println("Correct answers: " + correct + " out of " + key.length);\n  }\n}',
+                     'public class QuizResults {\n  public static int countCorrect(char[] answers, char[] key) {\n    int correct = 0;\n    for (int i = 0; i < answers.length; i++) {\n      if (answers[i] == key[i]) {\n        correct = correct + 1;\n      }\n    }\n    return correct;\n  }\n  public static void main(String[] args) {\n    char[] answers = {\'A\', \'C\', \'B\', \'D\'};\n    char[] key = {\'A\', \'B\', \'B\', \'D\'};\n    int correct = countCorrect(answers, key);\n    System.out.println("Correct answers: " + correct + " out of " + key.length);\n  }\n}',
         ),
         mk(
           "Seat Reservation Counter",
           "SeatCounter",
           "Challenge",
-          "Machine Problem: Seat Reservation Counter. A small room has two rows of three seats. Reserve the third seat in the second row, then use a two-dimensional array and nested loops to count and print the number of reserved seats.",
+          "Machine Problem: Seat Reservation Counter.\nA small room has two rows of three seats.\n\n• Create a boolean[][] seats array sized [2][3].\n• Reserve the third seat in the second row (seats[1][2] = true).\n• Use nested index-based for loops to visit every seat.\n• Count how many seats are reserved (true).\n• Print the reservation count with the required label.",
           "Reserved seats: 1",
           [
             [
               "Create and update a two-dimensional seat array",
-              "",
+              "boolean[][] seats = new boolean[2][3]; then seats[1][2] = true; to reserve the third seat in the second row.",
               [
-                /boolean\s*\[\s*\]\s*\[\s*\]\s*seats\s*=\s*new\s+boolean\s*\[\s*2\s*\]\s*\[\s*3\s*\]/,
-                /seats\s*\[\s*1\s*\]\s*\[\s*2\s*\]\s*=\s*true/,
+                /boolean\s*\[\s*\]\s*\[\s*\]\s*\w+\s*=\s*new\s+boolean\s*\[\s*2\s*\]\s*\[\s*3\s*\]/,
+                /\w+\s*\[\s*1\s*\]\s*\[\s*2\s*\]\s*=\s*true/,
               ],
             ],
             [
-              "Count reservations using nested loops",
-              "",
+              "Count reservations using a public static helper",
+              "public static int countReserved(boolean[][] seats) { use nested for loops over rows and seats; if seats[row][seat] is true, increase the count; return the count; }",
               [
+                /public\s+static\s+int\s+countReserved\s*\(/,
                 /for\s*\(\s*int/,
                 /for\s*\(\s*int/,
-                /if\s*\(\s*seats\s*\[/,
-                /reserved\s*=\s*reserved\s*\+\s*1/,
+                /if\s*\(\s*\w+\s*\[/,
               ],
             ],
-            ["Print the reservation count", "", /Reserved seats:/],
+            [
+              "Print the reservation count",
+              "Call countReserved(seats) and System.out.println(\"Reserved seats: \" + reserved);",
+              /Reserved seats:/,
+            ],
           ],
           SK("SeatCounter"),
-                    'public class SeatCounter {\n  public static void main(String[] args) {\n    boolean[][] seats = new boolean[2][3];\n    seats[1][2] = true;\n    int reserved = 0;\n    for (int row = 0; row < seats.length; row++) {\n      for (int seat = 0; seat < seats[row].length; seat++) {\n        if (seats[row][seat]) {\n          reserved = reserved + 1;\n        }\n      }\n    }\n    System.out.println("Reserved seats: " + reserved);\n  }\n}',
+                    'public class SeatCounter {\n  public static int countReserved(boolean[][] seats) {\n    int reserved = 0;\n    for (int row = 0; row < seats.length; row++) {\n      for (int seat = 0; seat < seats[row].length; seat++) {\n        if (seats[row][seat]) {\n          reserved = reserved + 1;\n        }\n      }\n    }\n    return reserved;\n  }\n  public static void main(String[] args) {\n    boolean[][] seats = new boolean[2][3];\n    seats[1][2] = true;\n    int reserved = countReserved(seats);\n    System.out.println("Reserved seats: " + reserved);\n  }\n}',
         ),
         mk(
           "Parcel Shipping Cost",
           "ParcelCost",
           "Challenge",
-          "Machine Problem: Parcel Shipping Cost. A parcel weighs 2.5 kilograms. Create a static method named shippingCost with a double parameter named weight and a double return type. Inside the method, use double variables for the base fee (25.00), rate per kilogram (40.00), weight charge (weight multiplied by the rate), and total cost (base fee plus weight charge). Return total cost. In main, store 2.5 in a double variable, call shippingCost, store the returned double, and print the result.",
+          "Machine Problem: Parcel Shipping Cost.\nA parcel weighs 2.5 kilograms.\n\n• Create a public static double method named shippingCost(double weight).\n• Inside it, use double variables for base fee 25.00, rate 40.00, weight charge, and total cost.\n• Return the total cost.\n• In main, store 2.5, call shippingCost, and print the result with the required label.",
           "Shipping cost: PHP 125.0",
           [
             [
               "Create a reusable cost method",
-              "",
-              /static\s+double\s+shippingCost\s*\(\s*double\s+weight\s*\)/,
+              "Write: public static double shippingCost(double weight) { ... }. The parameter name weight receives the parcel weight from the caller.",
+              /static\s+double\s+shippingCost\s*\(\s*double\s+\w+\s*\)/,
             ],
             [
               "Apply the base fee and per-kilogram rate",
-              "",
+              "Inside shippingCost, declare doubles: baseFee = 25.0, ratePerKilogram = 40.0, weightCharge = weight * ratePerKilogram, totalCost = baseFee + weightCharge. Then return totalCost.",
               [/baseFee\s*=\s*25/, /weightCharge\s*=\s*weight\s*\*\s*ratePerKilogram/, /totalCost\s*=\s*baseFee\s*\+\s*weightCharge/],
             ],
             [
               "Call the method and print the result",
-              "",
-              [/shippingCost\s*\(\s*2\.5/, /Shipping cost:/],
+              "In main, store the weight in a double (for example double weight = 2.5;), call shippingCost with that variable or the literal, store the returned cost if you like, then System.out.println(\"Shipping cost: PHP \" + cost);",
+              [/shippingCost\s*\(\s*[\w.]+/, /Shipping cost:/],
             ],
           ],
           SK("ParcelCost"),
-          'public class ParcelCost {\n  static double shippingCost(double weight) {\n    double baseFee = 25.0;\n    double ratePerKilogram = 40.0;\n    double weightCharge = weight * ratePerKilogram;\n    double totalCost = baseFee + weightCharge;\n    return totalCost;\n  }\n  public static void main(String[] args) {\n    double weight = 2.5;\n    double cost = shippingCost(weight);\n    System.out.println("Shipping cost: PHP " + cost);\n  }\n}',
+          'public class ParcelCost {\n  public static double shippingCost(double weight) {\n    double baseFee = 25.0;\n    double ratePerKilogram = 40.0;\n    double weightCharge = weight * ratePerKilogram;\n    double totalCost = baseFee + weightCharge;\n    return totalCost;\n  }\n  public static void main(String[] args) {\n    double weight = 2.5;\n    double cost = shippingCost(weight);\n    System.out.println("Shipping cost: PHP " + cost);\n  }\n}',
         ),
         mk(
           "Study Streak Analyzer",
           "StudyStreak",
           "Challenge",
-          "Machine Problem: Study Streak Analyzer. A student studied on days 1, 2, 4, 5, and 6 of a seven-day week. Store the daily record and use a loop to find the longest run of consecutive study days. Print that streak length.",
+          "Machine Problem: Study Streak Analyzer.\nA student studied on days 1, 2, 4, 5, and 6 of a seven-day week.\n\n• Store the seven-day record in a boolean array (true = studied).\n• Use an index-based for loop to walk the week.\n• Track the current streak and the longest streak.\n• When a day is false, reset the current streak to 0.\n• Print the longest streak length with the required label.",
           "Longest study streak: 3 days",
           [
             [
               "Store the seven-day study record",
-              "",
-              /boolean\s*\[\s*\]\s*studied\s*=\s*\{\s*true\s*,\s*true\s*,\s*false\s*,\s*true\s*,\s*true\s*,\s*true\s*,\s*false\s*\}/,
+              "boolean[] studied = {true, true, false, true, true, true, false}; (true means the student studied that day).",
+              /boolean\s*\[\s*\]\s*\w+\s*=\s*\{\s*true\s*,\s*true\s*,\s*false\s*,\s*true\s*,\s*true\s*,\s*true\s*,\s*false\s*\}/,
             ],
             [
-              "Track the current and longest streaks",
-              "",
+              "Track streaks inside a public static helper",
+              "public static int longestStreak(boolean[] studied) { use an index for loop; increase current on true days; if current > longest update longest; on false days reset current to 0; return longest; }",
               [
+                /public\s+static\s+int\s+longestStreak\s*\(/,
                 /for\s*\(/,
-                /if\s*\(\s*(?:studied\s*\[|[A-Za-z_$][\w$]*\s*\))/,
-                /current\+\+/,
                 /current\s*>\s*longest/,
               ],
             ],
-            ["Report the longest streak", "", /Longest study streak:/],
+            [
+              "Report the longest streak",
+              "Call longestStreak(studied) and System.out.println(\"Longest study streak: \" + longest + \" days\");",
+              /Longest study streak:/,
+            ],
           ],
           SK("StudyStreak"),
-          'public class StudyStreak {\n  public static void main(String[] args) {\n    boolean[] studied = {true, true, false, true, true, true, false};\n    int current = 0, longest = 0;\n    for (int i = 0; i < studied.length; i++) {\n      boolean day = studied[i];\n      if (day) {\n        current = current + 1;\n        if (current > longest) {\n          longest = current;\n        }\n      } else {\n        current = 0;\n      }\n    }\n    System.out.println("Longest study streak: " + longest + " days");\n  }\n}',
+          'public class StudyStreak {\n  public static int longestStreak(boolean[] studied) {\n    int current = 0;\n    int longest = 0;\n    for (int i = 0; i < studied.length; i++) {\n      boolean day = studied[i];\n      if (day) {\n        current = current + 1;\n        if (current > longest) {\n          longest = current;\n        }\n      } else {\n        current = 0;\n      }\n    }\n    return longest;\n  }\n  public static void main(String[] args) {\n    boolean[] studied = {true, true, false, true, true, true, false};\n    int longest = longestStreak(studied);\n    System.out.println("Longest study streak: " + longest + " days");\n  }\n}',
         ),
       );
+
+
+      /*
+       * Beginner-safe helper-method pass.
+       * Every Code Lab challenge is inspected after its data is registered.
+       * This keeps class names and each original main-method body intact.
+       */
+      (() => {
+        const helperMethods = (source) => {
+          const found = [];
+          const pattern = /public\s+static\s+(?!void\s+main\b)([\w.$<>\[\]]+)\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)\s*\{/g;
+          let match;
+          while ((match = pattern.exec(source || "")) !== null) {
+            found.push({
+              header: `public static ${match[1]} ${match[2]}(${match[3]})`,
+              returnType: match[1],
+              name: match[2],
+              parameters: match[3].trim()
+            });
+          }
+          return found;
+        };
+
+        const matchingBrace = (source, openAt) => {
+          let depth = 0;
+          let inString = false;
+          let escaped = false;
+          for (let i = openAt; i < source.length; i++) {
+            const ch = source[i];
+            if (inString) {
+              if (escaped) escaped = false;
+              else if (ch === "\\") escaped = true;
+              else if (ch === '"') inString = false;
+              continue;
+            }
+            if (ch === '"') { inString = true; continue; }
+            if (ch === "{") depth++;
+            if (ch === "}") {
+              depth--;
+              if (depth === 0) return i;
+            }
+          }
+          return -1;
+        };
+
+        const makeStarter = (oldStarter, helpers) => {
+          const classMatch = (oldStarter || "").match(/public\s+class\s+([A-Za-z_$][\w$]*)\s*\{/);
+          const mainMatch = (oldStarter || "").match(/public\s+static\s+void\s+main\s*\(String\[\]\s*args\)\s*\{/);
+          if (!classMatch || !mainMatch) return oldStarter;
+
+          const mainOpen = oldStarter.indexOf("{", mainMatch.index);
+          const mainClose = matchingBrace(oldStarter, mainOpen);
+          if (mainClose < 0) return oldStarter;
+
+          const className = classMatch[1];
+          const mainHeader = oldStarter.slice(mainMatch.index, mainOpen).trim();
+          const mainBody = oldStarter.slice(mainOpen + 1, mainClose).replace(/^\s*\n?/, "").replace(/\s+$/, "");
+          const commentLines = mainBody.split("\n").filter(line => /^\s*(\/\/|\/\*|\*|\*\/)/.test(line));
+          const hasImplementation = mainBody.split("\n").some(line => line.trim() && !/^\s*(\/\/|\/\*|\*|\*\/)/.test(line));
+          const safeMainBody = hasImplementation ? (commentLines.length ? commentLines.join("\n") : "// your code here") : mainBody;
+          const bodyLines = safeMainBody ? safeMainBody.split("\n").map(line => "    " + line).join("\n") : "    // your code here";
+
+          const helperStubs = helpers.map(method =>
+            `  ${method.header} {\n    // your code here\n  }`
+          ).join("\n\n");
+
+          return `public class ${className} {\n  ${mainHeader} {\n${bodyLines}\n  }${helperStubs ? "\n\n" + helperStubs : ""}\n}`;
+        };
+
+        const typeDescription = (type) => {
+          const isTwoDimensional = type.includes("[][]");
+          const isArray = type.includes("[]");
+          const clean = isTwoDimensional ? type.replace("[][]", "") : type.replace(/\[\]/g, "");
+          const base = ({
+            int: "whole number",
+            double: "decimal number",
+            float: "decimal number",
+            long: "whole number",
+            boolean: "true-or-false",
+            char: "single character",
+            String: "text"
+          })[clean] || clean;
+          const plural = ({
+            "whole number": "whole numbers",
+            "decimal number": "decimal numbers",
+            "true-or-false": "true-or-false values",
+            "single character": "single characters",
+            "text": "text values"
+          })[base] || `${base} values`;
+          if (isTwoDimensional) return `two-dimensional array of ${plural}`;
+          if (isArray) return `array of ${plural}`;
+          return base;
+        };
+        const articleFor = (description) => /^[aeiou]/i.test(description) ? "an" : "a";
+
+        const helperGuide = (method) => {
+          const params = method.parameters
+            ? method.parameters.split(",").map(part => {
+                const bits = part.trim().split(/\s+/);
+                const name = bits.pop();
+                const type = bits.join(" ");
+                const description = typeDescription(type);
+                return `• \`${name}\` (${type}) receives ${description === "text" ? "text" : articleFor(description) + " " + description} from the method call.`;
+              }).join("\n")
+            : "• This method does not receive any parameters.";
+
+          const result = method.returnType === "void"
+            ? "This method does not return a value. It performs its stated task, such as printing the required message."
+            : `Return exactly one ${typeDescription(method.returnType)} using a \`return\` statement.`;
+
+          let extra = "Use clear variable names. Do one calculation at a time, on separate lines. If you process an array, use a simple index-based for loop and read one array value into a variable before using it.";
+          if (/computeGrandTotal/i.test(method.name)) extra = "For each index, first store the price-times-quantity result in a variable such as itemCost. On the next line, add itemCost to the running grand total using grand = grand + itemCost.";
+          if (/count|total|sum|average|revenue|streak|highest|reserved|correct|passing/i.test(method.name)) extra = "Start with a clearly named counter or total. Use a simple index-based for loop when processing an array. Update one variable at a time, then return the finished result.";
+          if (/hoursWorked/i.test(method.name)) extra = "Convert the start time to minutes in two steps. Convert the end time to minutes in two steps. Subtract the start total from the end total, divide by 60.0, and return the hours.";
+          if (/energyCost/i.test(method.name)) extra = "First multiply the hourly energy use by the number of hours and store it. Then multiply that result by the rate and return the cost.";
+          if (/shippingCost/i.test(method.name)) extra = "First calculate the weight charge and store it. Then add the base fee and weight charge in a separate statement. Return the total cost.";
+          if (/calculateFee/i.test(method.name)) extra = "Multiply the number of late days by the fee for one day. Store the result in a double variable, then return that variable.";
+          if (/findSecondHighest/i.test(method.name)) extra = "Read the first two array values into highest and second. If the second value is larger, swap those two values using a temporary variable. Start the loop at index 2. For each remaining value, update highest and second using simple if / else if statements. Return second.";
+          if (/percentage/i.test(method.name)) extra = "Call countPresent(days) and store the number of days attended. Multiply that number by 100.0 and store the result. Divide that result by days.length in a separate statement. Return the percentage.";
+          if (/averageScore/i.test(method.name)) extra = "Use a for loop to add each score to an int total. Convert the total to a decimal in its own statement by multiplying by 1.0. Divide that decimal total by scores.length in another statement. Return the average.";
+          if (/applyBulkDiscount/i.test(method.name)) extra = "If amount is 200.00 or higher, multiply amount by 0.85 and store the result in discountedAmount. Return discountedAmount. Otherwise, return amount.";
+          if (/adjustCost/i.test(method.name)) extra = "Copy cost into a variable named total. If total is below 300, create a serviceFee variable with 15 and write total = total + serviceFee. Return total.";
+          if (/countReserved/i.test(method.name)) extra = "Use one for loop for the rows and a second for loop for the seats in each row. Read each seat value. If it is true, increase the reserved counter by writing reserved = reserved + 1. Return reserved.";
+          if (/countCorrect/i.test(method.name)) extra = "Use a for loop over the answers array. Compare answers[i] with key[i]. If they are equal, increase correct with correct = correct + 1. Return correct.";
+          if (/longestStreak/i.test(method.name)) extra = "Start current and longest at 0. For each day, read studied[i]. If it is true, increase current and update longest when current is larger. If it is false, reset current to 0. Return longest.";
+
+          return `\n\nREQUIRED HELPER METHOD: \`${method.header}\`\nWhat the method receives:\n${params}\nWhat the method must do: ${extra}\nWhat the method returns: ${result}`;
+        };
+
+        const simplifySolution = (source) => {
+          let result = String(source || "");
+          // Split the common parallel-array multiplication into two readable steps.
+          result = result.replace(
+            /^(\s*)(\w+)\s*\+=\s*(\w+\s*\[[^\]]+\]\s*\*\s*\w+\s*\[[^\]]+\])\s*;/gm,
+            (whole, indent, target, expression) => {
+              const tempName = target.toLowerCase().includes("grand") ? "itemCost" : "itemValue";
+              const tempType = target.toLowerCase().includes("grand") || /price|cost|amount|total|revenue|expense/i.test(target) ? "double" : "int";
+              return `${indent}${tempType} ${tempName} = ${expression};\n${indent}${target} = ${target} + ${tempName};`;
+            }
+          );
+          // Expand all remaining compound assignments into ordinary assignments.
+          result = result.replace(/^(\s*)([A-Za-z_$][\w$]*)\s*([+\-*/%])=\s*(.+);$/gm,
+            (whole, indent, target, operator, expression) =>
+              `${indent}${target} = ${target} ${operator} ${expression};`
+          );
+          return result;
+        };
+
+        const updateStepPatterns = (steps) => {
+          (steps || []).forEach(step => {
+            const updatePattern = (pattern) => {
+              if (pattern instanceof RegExp && /\\\+=/.test(pattern.source)) {
+                const nextSource = pattern.source.replace(/\\\+=/g, "(?:\\+=|=\\s*\\w+\\s*\\+)");
+                try { return new RegExp(nextSource, pattern.flags); } catch (_) { return pattern; }
+              }
+              if (Array.isArray(pattern)) return pattern.map(updatePattern);
+              return pattern;
+            };
+            if (step.length > 2) step[2] = updatePattern(step[2]);
+            if (typeof step[1] === "string") {
+              step[1] = step[1]
+                .replace(/\btotal\s*\+=\s*sales\[i\]/g, "total = total + sales[i]")
+                .replace(/\btotal\s*\+=\s*amount\b/g, "total = total + amount")
+                .replace(/\bsum\s*\+=\s*i\b/g, "sum = sum + i")
+                .replace(/\bscore\s*\+=\s*10\b/g, "score = score + 10")
+                .replace(/\btotal\s*\+=\s*score\b/g, "total = total + score");
+            }
+          });
+        };
+
+        LAB.forEach(item => {
+          const helpers = helperMethods(item.sol);
+          item.sol = simplifySolution(item.sol);
+          updateStepPatterns(item.steps);
+
+          if (helpers.length) {
+            item.start = makeStarter(item.start, helpers);
+            item.sit = String(item.sit || "") + helpers.map(helperGuide).join("");
+            (item.steps || []).forEach(step => {
+              const stepText = String(step[0]) + " " + String(step[1]);
+              if (/call|print|display|report/i.test(stepText) && !/write|create|implement|inside the method/i.test(stepText)) return;
+              const helper = helpers.find(method => stepText.includes(method.name)) ||
+                (/(helper|method|public\s+static)/i.test(stepText) ? helpers[0] : null);
+              if (helper) {
+                step[1] = `Write the required helper method \`${helper.header}\`. Its parameters receive the values listed in the problem. Use simple variables and complete each calculation in a separate statement. ${helper.returnType === "void" ? "Complete the task without returning a value." : `Return one value of type ${helper.returnType} (${typeDescription(helper.returnType)}).` }`;
+              }
+            });
+          }
+        });
+      })();
+
+      /* Standardize every challenge as a concise, implementation-ready specification. */
+      (() => {
+        const cleanText = (value) => String(value || "")
+          .replace(/\bMachine Problem:\s*/gi, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+
+        const normalizeSpec = (item) => {
+          // Skip items that already have a well-formed PROBLEM STATEMENT from earlier passes
+          // (helper-method rewriter runs after this and will rebuild those).
+          let source = cleanText(item.sit);
+          const helperAt = source.indexOf("\n\nREQUIRED HELPER METHOD:");
+          let helperBlock = "";
+          if (helperAt >= 0) {
+            helperBlock = source.slice(helperAt).trim();
+            source = source.slice(0, helperAt).trim();
+          }
+
+          let intro = "";
+          let requirements = [];
+          const specAt = source.search(/\n\s*SPECIFICATIONS:\s*/i);
+          if (specAt >= 0) {
+            intro = source.slice(0, specAt).replace(/^PROBLEM STATEMENT:\s*/i, "").trim();
+            const body = source.slice(specAt).replace(/^\s*SPECIFICATIONS:\s*/i, "").trim();
+            requirements = body.split(/\n(?=\s*(?:\d+\.|[-•*]\s))/).map(x => x.trim()).filter(Boolean);
+          } else {
+            const lines = source.replace(/^PROBLEM STATEMENT:\s*/i, "").split("\n").map(x => x.trim()).filter(Boolean);
+            const bulletIdx = lines.findIndex(x => /^[-•*]\s/.test(x) || /^\d+\.\s/.test(x));
+            if (bulletIdx > 0) {
+              intro = lines.slice(0, bulletIdx).join(" ").trim();
+              requirements = lines.slice(bulletIdx).map(x => x.replace(/^[-•*]\s*/, "").replace(/^\d+\.\s*/, "").trim());
+            } else if (lines.length > 1 && lines.slice(1).some(x => /^[-•*]\s/.test(x))) {
+              intro = lines[0];
+              requirements = lines.slice(1).map(x => x.replace(/^[-•*]\s*/, ""));
+            } else {
+              intro = lines.join(" ").trim();
+              requirements = [];
+            }
+          }
+
+          // Number requirements cleanly
+          requirements = requirements
+            .map(entry => entry.replace(/^\d+\.\s*/, "").replace(/^[-•*]\s*/, "").trim())
+            .filter(Boolean)
+            .map((entry, index) => `${index + 1}. ${entry}`);
+
+          // Fold helper-method notes into specs if present
+          if (helperBlock) {
+            const methodMatch = helperBlock.match(/REQUIRED HELPER METHOD:\s*`([^`]+)`/);
+            const signature = methodMatch ? methodMatch[1] : "";
+            const paramsMatch = helperBlock.match(/What the method receives:\s*([\s\S]*?)\nWhat the method must do:/);
+            const actionMatch = helperBlock.match(/What the method must do:\s*([\s\S]*?)\nWhat the method returns:/);
+            const returnMatch = helperBlock.match(/What the method returns:\s*([\s\S]*)$/);
+            if (signature) requirements.push(`${requirements.length + 1}. Implement helper: \`${signature}\`.`);
+            if (paramsMatch) {
+              const params = paramsMatch[1].split("\n").map(x => x.replace(/^\s*[•-]\s*/, "").trim()).filter(Boolean);
+              if (params.length) requirements.push(`${requirements.length + 1}. Parameters: ${params.join('; ')}.`);
+            }
+            if (actionMatch) requirements.push(`${requirements.length + 1}. Method task: ${actionMatch[1].replace(/\s+/g, " ").trim()}`);
+            if (returnMatch) requirements.push(`${requirements.length + 1}. Returns: ${returnMatch[1].replace(/\s+/g, " ").trim()}`);
+          }
+
+          // Ensure expected output is mentioned when available
+          const expected = String(item.out || "").trim();
+          if (expected && intro && !intro.includes(expected.split("\n")[0]) && !/expected output/i.test(intro)) {
+            intro = intro.replace(/\s*$/, "") + ` Expected output: ${expected}`;
+          }
+          if (!intro) {
+            intro = String(item.t || "Complete the Java program.") + (expected ? ` Expected output: ${expected}` : "");
+          }
+          if (!requirements.length) {
+            requirements = ["1. Implement the solution in `main` (and any required helper methods) so the program prints the expected output."];
+          }
+
+          item.sit = `PROBLEM STATEMENT:\n${intro}\n\nSPECIFICATIONS:\n${requirements.join("\n")}`;
+
+          (item.steps || []).forEach((step, index) => {
+            const title = String(step[0] || "").replace(/^Step\s*\d+\s*[:.-]\s*/i, "").trim();
+            step[0] = `Step ${index + 1}: ${title}`;
+            if (typeof step[1] === "string") {
+              step[1] = step[1]
+                .replace(/\bYou may\b/gi, "You can")
+                .replace(/\bInside the method,?\s*/gi, "In the method, ")
+                .replace(/\bwith the required labels\b/gi, "using the exact output labels")
+                .replace(/\bthe required label\b/gi, "the exact output label")
+                .replace(/\s+/g, " ")
+                .trim();
+            }
+          });
+        };
+
+        LAB.forEach(normalizeSpec);
+      })();
+
+      /* Build-from-scratch instructions for helper-method challenges.
+         Produces a clear PROBLEM STATEMENT (real task + expected result)
+         and concise SPECIFICATIONS (implementation checklist). */
+      (() => {
+        const findBlockEnd = (source, openAt) => {
+          let depth = 0, inString = false, escaped = false;
+          for (let i = openAt; i < source.length; i++) {
+            const ch = source[i];
+            if (inString) {
+              if (escaped) escaped = false;
+              else if (ch === "\\") escaped = true;
+              else if (ch === '"') inString = false;
+              continue;
+            }
+            if (ch === '"') { inString = true; continue; }
+            if (ch === '{') depth++;
+            if (ch === '}' && --depth === 0) return i;
+          }
+          return -1;
+        };
+        const getMethodBlocks = (source) => {
+          const methods = [];
+          const re = /public\s+static\s+(?!void\s+main\b)([\w.$<>\[\]]+)\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)\s*\{/g;
+          let m;
+          while ((m = re.exec(source || ''))) {
+            const open = source.indexOf('{', m.index);
+            const close = findBlockEnd(source, open);
+            if (close < 0) continue;
+            methods.push({
+              returnType: m[1],
+              name: m[2],
+              params: m[3].trim(),
+              signature: `public static ${m[1]} ${m[2]}(${m[3].trim()})`,
+              body: source.slice(open + 1, close)
+            });
+            re.lastIndex = close + 1;
+          }
+          return methods;
+        };
+        const mainBodyOf = (source) => {
+          const m = /public\s+static\s+void\s+main\s*\(String\[\]\s*args\)\s*\{/.exec(source || '');
+          if (!m) return '';
+          const open = source.indexOf('{', m.index);
+          const close = findBlockEnd(source, open);
+          return close < 0 ? '' : source.slice(open + 1, close);
+        };
+        const declarations = (body) => {
+          const found = [];
+          const re = /^\s*(?:(?:final)\s+)?(String|int|double|float|long|boolean|char)(\s*\[\s*\])?\s+([A-Za-z_$][\w$]*)\s*=\s*([^;]+);/gm;
+          let m;
+          while ((m = re.exec(body || ''))) {
+            const type = `${m[1]}${m[2] ? '[]' : ''}`;
+            const name = m[3];
+            const value = m[4].trim();
+            if (!found.some(x => x.name === name)) found.push({ type, name, value });
+          }
+          return found;
+        };
+        const parameterList = (params) => !params ? [] : params.split(',').map(x => {
+          const bits = x.trim().split(/\s+/);
+          const name = bits.pop();
+          return { type: bits.join(' '), name };
+        });
+        const typeWords = type => ({
+          int: 'whole number', double: 'decimal number', float: 'decimal number',
+          long: 'whole number', boolean: 'true-or-false value', char: 'single character', String: 'text'
+        })[type.replace(/\[\]/g, '')] || type;
+
+        const methodPurpose = (method) => {
+          const n = method.name;
+          if (/calculateTotal/i.test(n)) return 'Multiply price by quantity, store the product, and return it.';
+          if (/computeGrandTotal/i.test(n)) return 'Loop through parallel price and quantity arrays, accumulate price[i] * quantity[i], and return the grand total.';
+          if (/applyBulkDiscount/i.test(n)) return 'If amount is at least 200.00 return amount * 0.85; otherwise return amount unchanged.';
+          if (/findSecondHighest/i.test(n)) return 'Find and return the second-highest value in the array.';
+          if (/percentage/i.test(n)) return 'Count present days, convert to a percentage of the array length, and return it as a double.';
+          if (/averageScore/i.test(n)) return 'Sum every score, divide by the array length, and return the average as a double.';
+          if (/hoursWorked/i.test(n)) return 'Convert start and end times to total minutes, subtract, divide by 60.0, and return the hours as a double.';
+          if (/energyCost/i.test(n)) return 'Multiply hourly energy use by hours, then by the rate, and return the cost.';
+          if (/shippingCost/i.test(n)) return 'Multiply weight by cost-per-kg, add the base fee, and return the total.';
+          if (/calculateFee/i.test(n)) return 'Multiply lateDays by feePerDay and return the fee.';
+          if (/adjustCost/i.test(n)) return 'If cost is below 300.0 add a 15.0 service fee; return the adjusted total.';
+          if (/countReserved/i.test(n)) return 'Count true values in the 2D seats array and return the count.';
+          if (/countCorrect/i.test(n)) return 'Count how many answers[i] match key[i] and return the count.';
+          if (/longestStreak/i.test(n)) return 'Find the longest consecutive true streak in studied[] and return its length.';
+          if (/normalizeName/i.test(n)) return 'Clean the name as required and return the cleaned String.';
+          if (/totalStock|countEmpty|totalRevenue|sumExpenses|countPresent|countPassing/i.test(n))
+            return 'Visit each array element, accumulate the required total or count, and return it.';
+          if (method.returnType === 'void') return 'Perform the requested side-effect (print or update) inside the method. Do not return a value.';
+          return `Perform the calculation described in the problem and return a ${method.returnType}.`;
+        };
+
+        const extractProblem = (item) => {
+          let source = String(item.sit || '')
+            .replace(/^PROBLEM STATEMENT:\s*/i, '')
+            .replace(/\bMachine Problem:\s*/gi, '')
+            .trim();
+          // Prefer text before SPECIFICATIONS
+          const specAt = source.search(/\n\s*SPECIFICATIONS:\s*/i);
+          if (specAt >= 0) source = source.slice(0, specAt).trim();
+          // Drop trailing REQUIRED HELPER METHOD blocks if any
+          const helperAt = source.indexOf('\n\nREQUIRED HELPER METHOD:');
+          if (helperAt >= 0) source = source.slice(0, helperAt).trim();
+
+          // If the remaining text is just a short title-like line, rebuild a proper statement
+          const lines = source.split(/\n+/).map(x => x.trim()).filter(Boolean);
+          const title = String(item.t || item.f || 'this challenge').trim();
+          const expected = String(item.out || '').trim();
+
+          // Keep multi-sentence / multi-line narratives
+          if (lines.length >= 2 || (lines[0] && lines[0].length > 60)) {
+            // Remove leading "Title." echo if present
+            if (lines[0] && title && lines[0].replace(/\.$/, '').toLowerCase() === title.toLowerCase()) {
+              lines.shift();
+            }
+            // Drop pure bullet lines that belong in specs
+            const narrative = lines.filter(l => !/^[-•*]\s/.test(l) && !/^\d+\.\s/.test(l));
+            if (narrative.length) {
+              let problem = narrative.join(' ').replace(/\s+/g, ' ').trim();
+              if (expected && !/output|print|result|expected/i.test(problem)) {
+                problem += ` Expected output: ${expected}`;
+              } else if (expected && !problem.includes(expected.split('\n')[0])) {
+                problem += ` Expected output: ${expected}`;
+              }
+              return problem;
+            }
+          }
+
+          // Fallback: title + expected output
+          let problem = title.replace(/\.$/, '');
+          if (expected) problem += `. Expected output: ${expected}`;
+          else problem += '. Complete the program so it produces the required console output.';
+          return problem;
+        };
+
+        LAB.forEach(item => {
+          const methods = getMethodBlocks(item.sol || '');
+          if (!methods.length) return;
+
+          const problem = extractProblem(item);
+          const mainDecls = declarations(mainBodyOf(item.sol));
+          const callLines = mainBodyOf(item.sol).split('\n').map(x => x.trim())
+            .filter(x => methods.some(method => new RegExp(`\\b${method.name}\\s*\\(`).test(x)) && /;\s*$/.test(x));
+
+          const spec = [];
+          let n = 1;
+
+          // Main setup
+          if (mainDecls.length) {
+            spec.push(`${n++}. In \`main\`, declare:\n   ${mainDecls.map(v => `- \`${v.name}\` (${v.type}) = ${v.value};`).join('\n   ')}`);
+          }
+
+          // Each helper method — compact
+          methods.forEach((method) => {
+            const params = parameterList(method.params);
+            const helperDecls = declarations(method.body).filter(v => !params.some(p => p.name === v.name));
+            const paramText = params.length
+              ? params.map(p => `\`${p.name}\` (${p.type})`).join(', ')
+              : 'none';
+            spec.push(`${n++}. Add helper method \`${method.signature}\` (outside \`main\`). Parameters: ${paramText}. Returns: \`${method.returnType}\`.`);
+            if (helperDecls.length) {
+              spec.push(`${n++}. Inside \`${method.name}\`, use working variable(s): ${helperDecls.map(v => `\`${v.name}\` (${v.type})`).join(', ')}.`);
+            }
+            spec.push(`${n++}. ${methodPurpose(method)}`);
+          });
+
+          // Call sites
+          if (callLines.length) {
+            spec.push(`${n++}. In \`main\`, call the helper and store the result:\n   ${callLines.map(x => `\`${x}\``).join('\n   ')}`);
+          } else {
+            spec.push(`${n++}. In \`main\`, call the helper method with the required arguments and store any returned value.`);
+          }
+
+          // Output
+          const expected = String(item.out || '').trim();
+          if (expected) {
+            const firstLine = expected.split('\n')[0];
+            spec.push(`${n++}. Print using the exact labels. Expected output:\n   ${expected.split('\n').map(l => l).join('\n   ')}`);
+          } else {
+            spec.push(`${n++}. Print the result using the exact labels required by the challenge.`);
+          }
+
+          item.sit = `PROBLEM STATEMENT:\n${problem}\n\nSPECIFICATIONS:\n${spec.join('\n')}`;
+        });
+      })();
 
       // Trim advanced/OOP and formatted-print tasks from this beginner-focused build. IDs remain stable for saved progress.
       LAB.splice(0, LAB.length, ...LAB.filter(item => {
