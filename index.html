@@ -2261,31 +2261,57 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
           stack = [],
           pairs = { "(": ")", "{": "}", "[": "]" };
         const code = strip(src).toLowerCase();
-        let inString = false,
+        let quote = null,
           escaped = false,
-          line = 1,
-          stringLine = 1;
+          quoteLine = 1,
+          quoteContent = "",
+          line = 1;
         for (let i = 0; i < code.length; i++) {
           const ch = code[i];
           if (ch === "\n") {
             line++;
             continue;
           }
-          if (inString) {
+          if (quote) {
             if (escaped) {
               escaped = false;
+              quoteContent += "\\" + ch;
               continue;
             }
             if (ch === "\\") {
               escaped = true;
               continue;
             }
-            if (ch === '"') inString = false;
+            if (ch === quote) {
+              if (quote === "'" && quoteContent.length !== 1 && !/^\\(?:[btnfr"'\\]|[0-7]{1,3}|u+[0-9a-f]{4})$/i.test(quoteContent)) {
+                errors.push({
+                  type: "Character syntax",
+                  line: quoteLine,
+                  message: "a Java char literal must contain exactly one character or one valid escape",
+                });
+              }
+              quote = null;
+              quoteContent = "";
+              continue;
+            }
+            if (ch === "\n") {
+              errors.push({
+                type: quote === "'" ? "Character syntax" : "Syntax error",
+                line: quoteLine,
+                message: quote === "'" ? "character literal is missing its closing single quote" : "missing closing double quote",
+              });
+              quote = null;
+              quoteContent = "";
+              line++;
+              continue;
+            }
+            quoteContent += ch;
             continue;
           }
-          if (ch === '"') {
-            inString = true;
-            stringLine = line;
+          if (ch === '"' || ch === "'") {
+            quote = ch;
+            quoteLine = line;
+            quoteContent = "";
             continue;
           }
           if (pairs[ch]) stack.push({ ch, line });
@@ -2299,11 +2325,11 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
               });
           }
         }
-        if (inString)
+        if (quote)
           errors.push({
-            type: "Syntax error",
-            line: stringLine,
-            message: "missing closing double quote",
+            type: quote === "'" ? "Character syntax" : "Syntax error",
+            line: quoteLine,
+            message: quote === "'" ? "character literal is missing its closing single quote" : "missing closing double quote",
           });
         stack.forEach((item) =>
           errors.push({
@@ -2312,18 +2338,6 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
             message: item.ch + " is never closed",
           }),
         );
-        // Flag multi-character text wrapped in single quotes (invalid Java String).
-        const singleStr = /'([^'\\]|\\.){2,}'/g;
-        let sm;
-        while ((sm = singleStr.exec(code))) {
-          const before = code.slice(0, sm.index);
-          const ln = before.split("\n").length;
-          errors.push({
-            type: "String syntax",
-            line: ln,
-            message: "multi-character text must use double quotes, not single quotes",
-          });
-        }
         // Every loop and conditional must use an explicit braced body.
         const loopLines = code.split("\n");
         loopLines.forEach((raw, idx) => {
