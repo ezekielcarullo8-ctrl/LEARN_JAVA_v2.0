@@ -113,6 +113,22 @@
         border-color:#a5edff!important;
         box-shadow:0 0 12px #4ccaff44,0 3px 0 #0a1220,inset 0 1px 0 #ffffff33!important;
       }
+      #lab .lab-top-actions .lab-shortcuts-top{
+        display:inline-flex;align-items:center;justify-content:center;gap:6px;
+        min-height:36px;height:36px;padding:0 12px;margin:0;
+        border-radius:11px;border:1px solid #d6a8ff88!important;
+        background:linear-gradient(145deg,#49346e,#2d2550)!important;
+        color:#f7f0ff!important;font-weight:800;font-size:12px;
+        box-shadow:0 3px 0 #160f28,0 0 10px #a855f733,inset 0 1px 0 #ffffff22!important;
+        box-sizing:border-box;
+      }
+      #lab .lab-top-actions .lab-shortcuts-top .i{width:16px;height:16px;flex:none}
+      .shortcut-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+      .shortcut-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff08}
+      .shortcut-info{flex:1;min-width:0}.shortcut-info b{display:block;color:#e9ddff;font:700 12px ui-monospace,monospace}
+      .shortcut-info code{display:block;margin-top:4px;color:#dbeafe;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+      .shortcut-info small{display:block;margin-top:3px;color:var(--mut);font-size:11px}
+      .shortcut-insert{flex:none;padding:7px 9px;border:1px solid #a5f3fc55;border-radius:9px;background:#22d3ee18;color:#cffafe;font-size:11px;font-weight:800}
       /* Consolidated solid bottom action bar (More, Hint, Problem, Expected, Run) */
       #lab .challenge-actions{
         display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
@@ -2466,6 +2482,7 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
         el.innerHTML = `<div class="row sp"><button class=back id=lb>${ic("back")}All tasks</button><span class=mut>Task ${LB + 1} of ${LAB.length}</span></div><h1>${k.t}</h1>
 <div class="lab-top-actions">
   <button type="button" class="tb lab-fs-top" id="btnFs" title="Full screen" aria-label="Full screen">${ic("expand")} Full screen</button>
+  <button type="button" class="tb lab-shortcuts-top" id="btnShortcuts" title="Java code shortcuts" aria-label="Java code shortcuts">⌘ Shortcuts</button>
 </div>
 <div class=ide id=ide>
   <div class=ftab>
@@ -2498,6 +2515,13 @@ ${mode == "pick" ? `<div class=chips id=bank></div>` : ""}<div id=fb></div>
     <div class="row sp"><h2>Line-by-line code review</h2><button type="button" class="tb" id="modalReviewClose" aria-label="Close">${ic("x")}</button></div>
     <p class="mut">Use Previous and Next to review one source line at a time. The active line is also selected in the editor.</p>
     <div id="reviewLines" class="review-walkthrough" aria-live="polite"></div>
+  </div>
+</div>
+<div class="lab-modal-backdrop" id="modalShortcuts" role="dialog" aria-modal="true" aria-label="Java code shortcuts">
+  <div class="lab-modal">
+    <div class="row sp"><h2>Java code shortcuts</h2><button type="button" class="tb" id="modalShortcutsClose" aria-label="Close">${ic("x")}</button></div>
+    <p class="mut">Choose Insert to place a snippet at your cursor in the editor. You can edit the example values afterward.</p>
+    <div class="shortcut-list" id="shortcutList"></div>
   </div>
 </div>
 ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" aria-modal="true" aria-label="Expected output">
@@ -2823,6 +2847,55 @@ ${k.out != "@" ? `<div class="lab-modal-backdrop" id="modalOut" role="dialog" ar
         if ($("#btnOut")) $("#btnOut").onclick = () => openModal("modalOut");
         if ($("#fsProb")) $("#fsProb").onclick = () => openModal("modalProb");
         if ($("#fsOut")) $("#fsOut").onclick = () => openModal("modalOut");
+        const shortcuts = [
+          ["sout", 'System.out.println("text");', "Print a line to the console."],
+          ["souf", 'System.out.printf("%s%n", value);', "Print formatted output."],
+          ["fori", "for (int i = 0; i < limit; i++) {\n  // code\n}", "Index-based for loop."],
+          ["foreach", "for (Type item : items) {\n  // code\n}", "Enhanced for loop over an array or collection."],
+          ["while", "while (condition) {\n  // code\n}", "Repeat while a condition is true."],
+          ["if", "if (condition) {\n  // code\n}", "Run code only when a condition is true."],
+          ["ifelse", "if (condition) {\n  // code\n} else {\n  // other code\n}", "Choose between two branches."],
+          ["main", "public static void main(String[] args) {\n  // code\n}", "Java program entry point."],
+          ["method", "public static void methodName() {\n  // code\n}", "Declare a static method."],
+          ["class", "public class ClassName {\n  // fields and methods\n}", "Declare a public class."],
+          ["trycatch", "try {\n  // code that may fail\n} catch (Exception e) {\n  e.printStackTrace();\n}", "Handle an exception."],
+          ["array", "Type[] values = new Type[size];", "Declare and create an array."]
+        ];
+        const shortcutList = $("#shortcutList");
+        shortcuts.forEach(([name, snippet, description]) => {
+          const item = document.createElement("div");
+          item.className = "shortcut-item";
+          const info = document.createElement("div");
+          info.className = "shortcut-info";
+          const label = document.createElement("b");
+          label.textContent = name;
+          const example = document.createElement("code");
+          example.textContent = snippet;
+          const detail = document.createElement("small");
+          detail.textContent = description;
+          info.append(label, example, detail);
+          const insert = document.createElement("button");
+          insert.type = "button";
+          insert.className = "shortcut-insert";
+          insert.textContent = "Insert";
+          insert.setAttribute("aria-label", "Insert " + name + " snippet");
+          insert.addEventListener("click", () => {
+            const start = src.selectionStart;
+            const end = src.selectionEnd;
+            src.setRangeText(snippet, start, end, "end");
+            src.dispatchEvent(new Event("input", { bubbles: true }));
+            closeModal("modalShortcuts");
+            src.focus();
+          });
+          item.append(info, insert);
+          shortcutList.appendChild(item);
+        });
+        if ($("#btnShortcuts")) $("#btnShortcuts").onclick = () => openModal("modalShortcuts");
+        if ($("#modalShortcutsClose")) $("#modalShortcutsClose").onclick = () => closeModal("modalShortcuts");
+        if ($("#modalShortcuts"))
+          $("#modalShortcuts").onclick = (e) => {
+            if (e.target.id === "modalShortcuts") closeModal("modalShortcuts");
+          };
         if ($("#modalProbClose"))
           $("#modalProbClose").onclick = () => closeModal("modalProb");
         if ($("#modalOutClose"))
